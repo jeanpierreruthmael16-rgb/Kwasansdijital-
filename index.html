@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KWASANS DIJITAL — Plateforme Digitale Premium</title>
+<meta name="description" content="KWASANS DIJITAL : plateforme e-commerce premium, multilingue (FR/EN/ES/HT), espace administrateur, paiements sécurisés." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<!-- ══════════ HEADER ══════════ -->
+<header class="header" id="top">
+  <div class="container header__inner">
+    <a href="#top" class="logo">
+      <span class="logo__mark">K</span>
+      <span class="logo__text">KWASANS <em>DIJITAL</em></span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="#accueil" data-i18n="nav_home">Accueil</a>
+      <a href="#services" data-i18n="nav_services">Services</a>
+      <a href="#boutique" data-i18n="nav_shop">Boutique</a>
+      <a href="#apropos" data-i18n="nav_about">À propos</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </nav>
+
+    <div class="header__actions">
+      <select id="langSelect" class="lang-select" aria-label="Choix de la langue">
+        <option value="fr">🇫🇷 FR</option>
+        <option value="en">🇬🇧 EN</option>
+        <option value="es">🇪🇸 ES</option>
+        <option value="ht">🇭🇹 HT</option>
+      </select>
+      <button class="btn btn--ghost icon-btn" id="cartBtn" aria-label="Panier">
+        🛒 <span class="badge" id="cartCount">0</span>
+      </button>
+      <a href="#contact" class="btn btn--primary" data-i18n="btn_cta">Commencer</a>
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="accueil">
+  <div class="container hero__inner">
+    <div class="hero__content reveal">
+      <span class="pill" data-i18n="hero_pill">⚡ Plateforme digitale premium</span>
+      <h1 data-i18n="hero_title">Le numérique haïtien, <span class="grad">réinventé</span>.</h1>
+      <p class="hero__sub" data-i18n="hero_sub">
+        KWASANS DIJITAL est une plateforme e-commerce nouvelle génération :
+        paiements en ligne, gestion des utilisateurs, espace administrateur
+        sécurisé et interface multilingue — français, anglais, espagnol et créole haïtien.
+      </p>
+      <div class="hero__cta">
+        <a href="#boutique" class="btn btn--primary btn--lg" data-i18n="hero_btn1">Découvrir la boutique</a>
+        <a href="#services" class="btn btn--outline btn--lg" data-i18n="hero_btn2">Nos services</a>
+      </div>
+      <div class="hero__stats">
+        <div><strong>500+</strong><span data-i18n="stat1">Produits</span></div>
+        <div><strong>4</strong><span data-i18n="stat2">Langues</span></div>
+        <div><strong>24/7</strong><span data-i18n="stat3">Support</span></div>
+        <div><strong>100%</strong><span data-i18n="stat4">Sécurisé</span></div>
+      </div>
+    </div>
+    <div class="hero__visual reveal">
+      <div class="glass-card glass-card--main">
+        <div class="gc-row"><span class="dot dot--green"></span><span data-i18n="gc_live">Paiement confirmé</span></div>
+        <div class="gc-amount">$249.00</div>
+        <div class="gc-bar"><i style="width:78%"></i></div>
+        <div class="gc-row small"><span data-i18n="gc_progress">Progression du panier</span><span>78%</span></div>
+      </div>
+      <div class="glass-card glass-card--float1">🔒 <span data-i18n="gc_secu">API paiement sécurisée</span></div>
+      <div class="glass-card glass-card--float2">🌍 FR · EN · ES · HT</div>
+    </div>
+  </div>
+  <svg class="hero__wave" viewBox="0 0 1440 90" preserveAspectRatio="none"><path d="M0,60 C360,110 1080,0 1440,50 L1440,90 L0,90 Z" fill="var(--bg)"/></svg>
+</section>
+
+<!-- ══════════ SERVICES ══════════ -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section__head reveal">
+      <h2 data-i18n="services_title">Nos <span class="grad">services</span></h2>
+      <p data-i18n="services_sub">Une solution complète, du catalogue à la livraison.</p>
+    </div>
+    <div class="grid grid--4">
+      <article class="card reveal"><div class="card__icon">🛍️</div><h3 data-i18n="s1_t">E-commerce</h3><p data-i18n="s1_d">Boutique en ligne fluide avec catalogue dynamique, panier et commandes optimisées.</p></article>
+      <article class="card reveal"><div class="card__icon">💳</div><h3 data-i18n="s2_t">Paiements API</h3><p data-i18n="s2_d">Intégration d'API de paiement locales et internationales, transactions chiffrées.</p></article>
+      <article class="card reveal"><div class="card__icon">🛡️</div><h3 data-i18n="s3_t">Sécurité avancée</h3><p data-i18n="s3_d">Authentification robuste, protection des données et espace administrateur cloisonné.</p></article>
+      <article class="card reveal"><div class="card__icon">👥</div><h3 data-i18n="s4_t">Gestion utilisateurs</h3><p data-i18n="s4_d">Comptes clients, profils, historiques et rôles gérés depuis un dashboard moderne.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ BOUTIQUE ══════════ -->
+<section class="section section--alt" id="boutique">
+  <div class="container">
+    <div class="section__head reveal">
+      <h2 data-i18n="shop_title">La <span class="grad">boutique</span></h2>
+      <p data-i18n="shop_sub">Produits sélectionnés, ajoutés au panier en un clic.</p>
+    </div>
+    <div class="grid grid--3" id="productGrid"><!-- JS products --></div>
+  </div>
+</section>
+
+<!-- ══════════ À PROPOS ══════════ -->
+<section class="section" id="apropos">
+  <div class="container about">
+    <div class="about__text reveal">
+      <h2 data-i18n="about_title">À propos de <span class="grad">nous</span></h2>
+      <p data-i18n="about_p1">
+        KWASANS DIJITAL (« pas vers le numérique » en créole haïtien) accompagne la
+        transformation digitale avec une plateforme pensée pour Haïti et la diaspora :
+        frontend moderne, backend PHP, base de données MySQL.
+      </p>
+      <ul class="checks">
+        <li data-i18n="about_li1">Interface multilingue : FR, EN, ES, HT</li>
+        <li data-i18n="about_li2">Espace administrateur complet</li>
+        <li data-i18n="about_li3">Paiements via API, sécurisés et traçables</li>
+        <li data-i18n="about_li4">Architecture évolutive et performante</li>
+      </ul>
+    </div>
+    <div class="about__tech reveal">
+      <div class="tech-badge">HTML5</div><div class="tech-badge">CSS3</div>
+      <div class="tech-badge">JavaScript</div><div class="tech-badge">PHP</div>
+      <div class="tech-badge">MySQL</div><div class="tech-badge">REST API</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT ══════════ -->
+<section class="section section--alt" id="contact">
+  <div class="container contact">
+    <div class="reveal">
+      <h2 data-i18n="contact_title">Parlons de votre <span class="grad">projet</span></h2>
+      <p data-i18n="contact_sub">Écrivez-nous, nous répondons sous 24 h.</p>
+      <div class="contact__infos">
+        <div>📍 Port-au-Prince, Haïti</div>
+        <div>📧 <a href="mailto:contact@kwasansdijital.com">contact@kwasansdijital.com</a></div>
+        <div>📱 +509 0000 0000</div>
+      </div>
+    </div>
+    <form class="form reveal" id="contactForm">
+      <label><span data-i18n="f_name">Nom</span><input type="text" required placeholder="Votre nom" /></label>
+      <label><span data-i18n="f_email">Email</span><input type="email" required placeholder="vous@exemple.com" /></label>
+      <label><span data-i18n="f_msg">Message</span><textarea rows="4" required placeholder="Décrivez votre besoin…"></textarea></label>
+      <button class="btn btn--primary btn--lg" type="submit" data-i18n="f_send">Envoyer</button>
+      <p class="form__ok" id="formOk" hidden data-i18n="f_ok">✅ Message envoyé ! Merci.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div>
+      <div class="logo"><span class="logo__mark">K</span><span class="logo__text">KWASANS <em>DIJITAL</em></span></div>
+      <p data-i18n="foot_tag">Le digital, sans frontières.</p>
+    </div>
+    <div class="footer__links">
+      <a href="#services" data-i18n="nav_services">Services</a>
+      <a href="#boutique" data-i18n="nav_shop">Boutique</a>
+      <a href="#apropos" data-i18n="nav_about">À propos</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+    </div>
+    <div class="footer__social">
+      <a href="#" aria-label="Facebook">𝕏</a><a href="#" aria-label="Instagram">◎</a><a href="#" aria-label="WhatsApp">✆</a>
+    </div>
+  </div>
+  <div class="footer__bottom"><span data-i18n="foot_copy">© 2026 KWASANS DIJITAL — Tous droits réservés.</span></div>
+</footer>
+
+<!-- ══════════ PANIER (drawer) ══════════ -->
+<div class="drawer" id="cartDrawer">
+  <div class="drawer__box">
+    <div class="drawer__head"><h3 data-i18n="cart_title">Votre panier</h3><button class="icon-btn" id="closeCart">✕</button></div>
+    <ul class="cart-list" id="cartList"></ul>
+    <div class="drawer__foot">
+      <div class="cart-total"><span data-i18n="cart_total">Total</span><strong id="cartTotal">$0.00</strong></div>
+      <button class="btn btn--primary" style="width:100%" data-i18n="cart_pay">Passer au paiement</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
