@@ -184,8 +184,6 @@ body{background:#060606;color:#f8f2e4}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style><!--Luxury black and gold--><style>/* refonte 21:46 */
 .catalog-title{margin:2rem 0 1rem;font-size:1.35rem}.price--htg{color:#e8c97a}.card--promo{border-color:rgba(212,175,99,.55)}
-#consentBanner{position:fixed;left:12px;right:12px;bottom:84px;z-index:90;background:#12100c;border:1px solid rgba(212,175,99,.5);border-radius:14px;padding:14px;color:#f8f2e4;box-shadow:0 20px 60px rgba(0,0,0,.5)}
-#consentBanner[hidden]{display:none}#consentBanner .row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.6rem}
 @media(max-width:900px){.nav{position:fixed;top:0;right:0;left:auto;bottom:0;width:min(320px,85vw);background:var(--bg2);flex-direction:column;padding:5rem 1.4rem 1.4rem;border-left:1px solid var(--border);display:none;z-index:60;overflow:auto}.nav.open{display:flex}.burger{display:block;z-index:61}.wa-support{bottom:84px;right:12px;padding:.65rem .8rem;font-size:.9rem}}
 </style><style id="kd-phase1-structure">
 /* Phase 1 structure/responsive only - no payment, content or identity change */
@@ -213,15 +211,16 @@ table{display:block;max-width:100%;overflow-x:auto}
 <span class="nav__label">Compte</span>
 <button type="button" class="nav__auth" id="navLoginBtn">Se connecter</button>
 <button type="button" class="nav__auth nav__auth--primary" id="navRegisterBtn">Créer un compte</button>
-<button type="button" class="nav__auth" id="navDashboardBtn" hidden>Mon dashboard</button>
+<button type="button" class="nav__auth" id="navDashboardBtn" hidden>Mon dashboard</button><button type="button" class="nav__auth" id="navLogoutBtn" hidden>Se déconnecter</button>
 <a href="#a-propos">À propos</a><a href="#avis">Avis</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
 </nav>
-<div class="header__actions"><select id="langSelect" aria-label="Langue" style="padding:.45rem;border-radius:10px"><option value="fr">FR</option><option value="en">EN</option><option value="es">ES</option><option value="ht">HT</option><option value="pt">PT</option></select><button class="btn btn--ghost icon-btn" id="cartBtn" aria-label="Ouvrir le panier">🛒 <span class="badge" id="cartCount">0</span></button>
+<div class="header__actions"><span class="kd-lang" data-no-i18n><span class="kd-lang__globe" aria-hidden="true">◎</span><select id="langSelect" aria-label="Langue"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="ht">Kreyòl ayisyen</option><option value="pt">Português</option></select><span class="kd-lang__arrow" aria-hidden="true">⌄</span></span><button class="btn btn--ghost icon-btn" id="cartBtn" aria-label="Ouvrir le panier">🛒 <span class="badge" id="cartCount">0</span></button>
 <a href="#services" class="btn btn--primary" data-i18n="Commencer">Commencer</a><button class="icon-btn" id="accountIcon" aria-label="Compte" style="font-size:1.3rem">👤</button><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button></div></div></header>
 
 <section class="hero" id="accueil">
-<video class="hero__video" autoplay muted loop playsinline preload="metadata" onerror="this.remove()" poster="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=80">
-<source src="assets/video/hero.mp4" type="video/mp4"><!-- Vidéo à déposer dans le dépôt : assets/video/hero.mp4, 720p, < 5 MB. Poster affiché en attendant. --></video>
+<img class="hero__poster" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=80" alt="" aria-hidden="true" fetchpriority="high">
+<video class="hero__video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" poster="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=80" onerror="this.hidden=true">
+<source src="assets/video/hero.mp4" type="video/mp4"><!-- Vidéo libre de droits à déposer : assets/video/hero.mp4 (720p, < 5 Mo, muette). Poster de secours affiché si absente ou connexion lente. --></video>
 <div class="hero__overlay"></div><div class="container hero__inner">
 <span class="pill">⚡ Telefòn ou se boutik ou</span>
 <h1>Services digitaux <span class="grad">premium</span> pour votre business.</h1>
@@ -374,7 +373,7 @@ table{display:block;max-width:100%;overflow-x:auto}
 <p>Pri yo parèt an USD ak ekivalan HTG (to BRH 1 USD = 135 HTG), eksepte package piblisite yo ki an HTG sèlman. Peman MonCash ak NatCash fèt an HTG ; peman pa kat Visa/Mastercard fèt an USD, sou paj sekirize pasrèl peman an. Pa janm antre PIN ou, nimewo kat konplè, CVV oswa kòd OTP sou sit la.</p>
 <p>Kòmand la konfime sèlman apre peman an verifye bò sèvè. Dat livrezon an se administratè a ki asiyen l pou chak kòmand ; kliyan an wè dat estime a nan swivi kòmand li. Pou piblisite, kanpay la pa aktif toutotan peman an ak konfigirasyon an pa konfime.</p>
 <p>Kliyan an dwe bay enfòmasyon egzak nan fòm yo epi bay aksè otorize sèlman (Meta Business Manager oswa TikTok Ads Manager) — pa janm pataje modpas.</p>
-<h2 id="confidentialite" style="margin-top:2rem">Politique de confidentialité</h2><p>Données collectées : nom, e-mail, WhatsApp et pays à l'inscription ; détails de commande nécessaires au service. Aucun GPS, aucun champ sexe. Pays/devise peuvent être détectés par IP côté serveur seulement après consentement, avec changement manuel possible. Finalité : traiter commandes, support et livraison digitale. Durée : le temps nécessaire au service et aux obligations légales, puis suppression ou anonymisation. Droit de suppression : kwasansdijital@gmail.com. Refus du consentement = aucune collecte non essentielle.</p>
+<h2 id="confidentialite" style="margin-top:2rem">Politique de confidentialité</h2><p>Données collectées : nom, e-mail, WhatsApp et pays à l'inscription ; détails de commande nécessaires au service. Aucun GPS, aucun champ sexe. Pays/devise peuvent être détectés de façon approximative par IP côté serveur, sans GPS, avec changement manuel possible. Les statistiques de fréquentation agrégées sont réservées à l’administration. Finalité : traiter commandes, support et livraison digitale. Durée : le temps nécessaire au service et aux obligations légales, puis suppression ou anonymisation. Droit de suppression : kwasansdijital@gmail.com. Aucune position GPS ni adresse précise n’est collectée ; les données personnelles des visiteurs ne sont jamais exposées publiquement.</p>
 <p>Nou kolekte sèlman enfòmasyon ki nesesè pou trete kòmand ou : non, email, nimewo WhatsApp, detay sèvis ou chwazi a ak enfòmasyon kanpay la si se piblisite. Nou pa vann done w bay pèsonn.</p>
 <p>Done w yo itilize pou : trete kòmand la, kontakte w sou WhatsApp oswa email, livre sèvis la, epi swiv kòmand ou. Nòt entèn administratè a pa janm parèt pou kliyan. Ou ka mande aksè, koreksyon oswa efasman done w yo nan kwasansdijital@gmail.com.</p>
 <h2 id="remboursement" style="margin-top:2rem">Politique de remboursement</h2>
@@ -384,13 +383,13 @@ table{display:block;max-width:100%;overflow-x:auto}
 <p>Tout sèvis KWASANS DIJITAL yo dijital : livrezon fèt sou email, WhatsApp oswa lyen telechajman, selon sèvis la. Pa gen livrezon fizik ni frè anbake.</p>
 <p>Apre peman konfime, administratè a asiyen dat livrezon estime a, ki parèt nan swivi kòmand kliyan an. Pou templates ak pwodwi dijital enstantane, aksè a bay apre konfimasyon peman bò sèvè.</p>
 </div></div></div><footer class="footer"><div class="container footer__inner">
-<div><p style="display:flex;gap:.7rem;flex-wrap:wrap;align-items:center">
+<div><p class="kd-socials">
 <a href="mailto:kwasansdijital@gmail.com" aria-label="Email" title="kwasansdijital@gmail.com"><img src="https://cdn.simpleicons.org/gmail/EA4335" alt="Email" style="height:30px;width:auto"></a>
 <a href="https://wa.me/50940593573" aria-label="WhatsApp"><img src="https://cdn.simpleicons.org/whatsapp/25D366" alt="WhatsApp" style="height:30px;width:auto"></a>
 <a href="tel:+50940593573" aria-label="Appeler"><img src="https://cdn.simpleicons.org/phone/D4AF63" alt="Appel" style="height:30px;width:auto" onerror="this.outerHTML='📞'"></a>
 <a href="https://www.facebook.com/share/1CQ8kzU7z8/" target="_blank" rel="noopener" aria-label="Facebook"><img src="https://cdn.simpleicons.org/facebook/1877F2" alt="Facebook" style="height:30px;width:auto"></a>
 <a href="https://www.instagram.com/kwasans_dijital" target="_blank" rel="noopener" aria-label="Instagram"><img src="https://cdn.simpleicons.org/instagram/E4405F" alt="Instagram" style="height:30px;width:auto"></a>
-<a href="https://www.tiktok.com/@kwasansdijital" target="_blank" rel="noopener" aria-label="TikTok"><img src="https://cdn.simpleicons.org/tiktok/000000" alt="TikTok" style="height:30px;width:auto"></a>
+<a href="https://www.tiktok.com/@kwasansdijital?_r=1&_t=ZG-9CfGD8tKmcZ" target="_blank" rel="noopener" aria-label="TikTok"><img src="https://cdn.simpleicons.org/tiktok/FFFFFF" alt="TikTok" style="height:30px;width:auto"></a>
 </p></div>
 <div class="footer__links"><a href="#accueil">Accueil</a><a href="#services">Services</a><a href="#produits">Produits</a><a href="#a-propos">À propos</a><a href="#avis">Avis</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
 <a href="#conditions">Conditions générales</a><a href="#confidentialite">Politique de confidentialité</a>
@@ -460,8 +459,8 @@ table{display:block;max-width:100%;overflow-x:auto}
 <div id="svcModalBody"></div></div></div>
 <div class="modal" id="loginModal" hidden><div class="modal__box">
 <div class="drawer__head"><h3>Se connecter</h3><button class="icon-btn" data-close="loginModal">✕</button></div>
-<form class="form" id="loginForm" novalidate><label>Adresse e-mail<input type="email" id="loginEmail" name="email" required autocomplete="email" placeholder="vous@exemple.com"></label>
-<label>Mot de passe<input type="password" id="loginPass" name="password" required autocomplete="current-password"></label>
+<form class="form kd-auth-form" id="loginForm" novalidate><label>Adresse e-mail<input type="email" id="loginEmail" name="email" required autocomplete="email" placeholder="vous@exemple.com"></label>
+<label>Mot de passe<input type="password" id="loginPass" name="password" required autocomplete="current-password" placeholder="Votre mot de passe"></label>
 <a href="#" id="forgotPass">Mot de passe oublié</a>
 <button class="btn btn--primary" type="submit">Se connecter</button>
 <p>Pas encore de compte ? <a href="#" id="goRegister">Créer un compte</a></p>
@@ -470,12 +469,12 @@ table{display:block;max-width:100%;overflow-x:auto}
 <p class="muted small">Aperçu local : la vraie connexion sécurisée (mot de passe vérifié côté serveur) arrive avec le backend. Ne réutilisez pas un mot de passe important ici.</p></form></div></div>
 <div class="modal" id="registerModal" hidden><div class="modal__box" style="max-height:92vh;overflow:auto">
 <div class="drawer__head"><h3>Créer un compte</h3><button class="icon-btn" data-close="registerModal">✕</button></div>
-<form class="form" id="registerForm" novalidate><label>Nom<input id="regLast" name="lastName" required autocomplete="family-name"></label><label>Prénom<input id="regFirst" name="firstName" required autocomplete="given-name"></label>
+<form class="form kd-auth-form" id="registerForm" novalidate><label>Prénom<input id="regFirst" name="firstName" required autocomplete="given-name" placeholder="Votre prénom"></label><label>Nom<input id="regLast" name="lastName" required autocomplete="family-name" placeholder="Votre nom"></label>
 <label>Pays<select id="regCountry" required><option value="">Choisissez votre pays</option></select></label>
 
-<label>Numéro de téléphone<span style="display:flex;gap:.5rem"><select id="regArea" required style="max-width:45%"><option value="">Indicatif</option></select><input type="tel" id="regPhone" name="phone" required autocomplete="tel-national" placeholder="Numéro sans indicatif" style="flex:1"></span></label><label>Adresse e-mail<input type="email" id="regEmail" name="email" required autocomplete="email" placeholder="vous@exemple.com"></label>
-<label>Mot de passe (10 caractères minimum)<input type="password" id="regPass" name="password" required minlength="10" autocomplete="new-password"></label>
-<label>Confirmation du mot de passe<input type="password" id="regPass2" name="password2" required autocomplete="new-password"></label>
+<label>Numéro de téléphone<span style="display:flex;gap:.5rem"><select id="regArea" required style="max-width:45%"><option value="">Indicatif</option></select><input type="tel" id="regPhone" name="phone" required autocomplete="tel-national" placeholder="Votre numéro" style="flex:1"></span></label><label>Adresse e-mail<input type="email" id="regEmail" name="email" required autocomplete="email" placeholder="vous@exemple.com"></label>
+<label>Mot de passe<input type="password" id="regPass" name="password" required minlength="10" autocomplete="new-password" placeholder="10 caractères minimum"></label>
+<label>Confirmation du mot de passe<input type="password" id="regPass2" name="password2" required autocomplete="new-password" placeholder="Confirmez votre mot de passe"></label>
 <label style="display:flex;gap:.5rem"><input type="checkbox" id="regTerms" required style="width:auto">
 <span>J'accepte les <a href="#conditions">conditions générales</a> et la <a href="#confidentialite">politique de confidentialité</a>.</span></label>
 <button class="btn btn--primary" type="submit">Créer un compte</button>
@@ -879,18 +878,7 @@ window.kdOpenClient=function(){
  const photo=$("kdPhotoBtn");
  if(photo)photo.addEventListener("click",function(){const m=$("kdPhotoMsg");if(m)m.textContent=" Photo de profil : disponible avec le compte serveur (backend).";});
 })();
-</script><div id="consentBanner" hidden role="dialog" aria-label="Consentement données"><strong>Vos données</strong>
-<p class="small">Nous pouvons détecter votre pays et votre devise par IP côté serveur pour afficher les bons prix. Aucun GPS. Refus = aucune collecte non essentielle.</p>
-<div class="row"><button class="btn btn--primary" id="consentYes" type="button">Accepter</button><button class="btn btn--ghost" id="consentNo" type="button">Refuser</button>
-<label class="small">Pays <select id="countryManual" aria-label="Pays (manuel)"><option value="HT">Haïti (HTG)</option><option value="US">USA (USD)</option><option value="other">Autre</option></select></label><span class="small" id="countryManualMsg" role="status"></span></div></div>
-<script>(function(){var b=document.getElementById("consentBanner");var c=null;try{c=localStorage.getItem("kd_consent")}catch(e){}
-if(!c&&b)b.hidden=false;
-function set(v){try{localStorage.setItem("kd_consent",v)}catch(e){} if(b)b.hidden=true;}
-var y=document.getElementById("consentYes"),n=document.getElementById("consentNo");
-if(y)y.onclick=function(){set("yes")}; if(n)n.onclick=function(){set("no")};
-var cm=document.getElementById("countryManual");try{var savedC=localStorage.getItem("kd_country_manual");if(cm&&savedC)cm.value=savedC}catch(e){}
- if(cm)cm.onchange=function(){try{localStorage.setItem("kd_country_manual",cm.value)}catch(e){} var m=document.getElementById("countryManualMsg");if(m)m.textContent="Pays enregistré sur cet appareil (aperçu : prix et devise inchangés tant que le backend n'est pas actif)."};
-})();</script><script>
+</script><script>
 /* Mission frontend 2026-12-29 23:23 — branchement backend api/*.php + fallback aperçu local étiqueté.
    Aucune section paiement/checkout modifiée ici. Mot de passe jamais stocké. */
 (function(){
@@ -1486,6 +1474,127 @@ function ensureCountries(){
 ensureCountries();syncAuth();
 setInterval(syncAuth,1500);
 window.kdSyncAuthMenu=syncAuth;
+})();
+</script>
+
+<style id="kd-mission-8-etapes">
+/* Mission ciblée 2026-12-30 — périmètre 8 étapes seulement */
+.kd-lang{position:relative;display:inline-flex;align-items:center;gap:.35rem;background:#12100c;border:1px solid rgba(212,175,99,.55);border-radius:999px;padding:.32rem .65rem;color:#f8f2e4;max-width:150px}
+.kd-lang__globe{color:#d4af63;font-size:1rem;line-height:1}.kd-lang__arrow{color:#d4af63;font-size:.85rem;pointer-events:none}
+.kd-lang select{appearance:none;-webkit-appearance:none;background:transparent;border:0;color:#f8f2e4;font:inherit;font-weight:700;font-size:.86rem;max-width:104px;outline:none;cursor:pointer;padding-right:.1rem}
+.kd-lang select option{background:#12100c;color:#f8f2e4}
+@media(max-width:640px){.kd-lang{max-width:118px;padding:.28rem .5rem}.kd-lang select{max-width:76px;font-size:.8rem}}
+.kd-socials{display:flex;gap:.85rem;flex-wrap:wrap;align-items:center}
+.kd-socials a{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px}
+.kd-socials img{height:30px;width:auto;object-fit:contain}
+/* Auth premium noir/or */
+#loginModal .modal__box,#registerModal .modal__box{background:linear-gradient(160deg,#171410,#080706 70%);border:1px solid rgba(212,175,99,.65);border-radius:24px;color:#fff;box-shadow:0 30px 80px rgba(0,0,0,.65);padding:1.6rem}
+#loginModal h3,#registerModal h3{font-size:clamp(1.5rem,5vw,2rem);line-height:1.15;margin:.4rem 0}
+.kd-auth-brand{display:flex;align-items:center;gap:.7rem;font-weight:900;letter-spacing:.04em}
+.kd-auth-brand img{width:46px;height:46px;object-fit:contain;background:#fff;border-radius:12px;padding:4px}
+.kd-auth-sub{color:#cbbfa5;margin:.2rem 0 1.1rem}
+.kd-auth-form{display:grid;gap:.9rem}.kd-auth-form label{display:grid;gap:.4rem;font-weight:700;color:#f8f2e4}
+.kd-auth-form input,.kd-auth-form select{background:#0d0b08;border:1px solid rgba(212,175,99,.35);border-radius:14px;color:#fff;padding:.9rem 1rem;font:inherit;min-height:52px}
+.kd-auth-form input:focus,.kd-auth-form select:focus{border-color:#d4af63;outline:2px solid rgba(212,175,99,.35)}
+.kd-auth-form .btn--primary{background:#d4af63;color:#171204;border-radius:999px;padding:1rem;font-weight:900}
+.kd-auth-form a{color:#e8c97a}
+/* Accordéon catégories */
+.kd-acc{border:1px solid rgba(212,175,99,.35);border-radius:14px;margin:.35rem 0;overflow:hidden;background:#12100c}
+.kd-acc__btn{width:100%;display:flex;justify-content:space-between;align-items:center;gap:1rem;background:none;border:0;color:#f8f2e4;font:inherit;font-weight:800;text-align:left;padding:.85rem 1rem;cursor:pointer}
+.kd-acc__btn[aria-expanded="true"]{color:#e8c97a}.kd-acc__chev{transition:transform .25s}.kd-acc__btn[aria-expanded="true"] .kd-acc__chev{transform:rotate(180deg)}
+.kd-acc__panel{padding:.2rem .6rem .7rem}.kd-acc__panel[hidden]{display:none}
+.kd-acc__panel a,.kd-acc__panel button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid rgba(212,175,99,.18);color:#e9dfc9;font:inherit;padding:.65rem .5rem;cursor:pointer;text-decoration:none}
+.kd-acc__panel a:hover,.kd-acc__panel button:hover{color:#fff}
+@media(min-width:901px){.nav .kd-acc{border:0;background:transparent;margin:0}.nav .kd-acc__btn{padding:.5rem .35rem}.nav .kd-acc__panel{position:absolute;top:64px;background:#100e0a;border:1px solid rgba(212,175,99,.55);border-radius:16px;min-width:260px;max-height:70vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.55);z-index:70}}
+/* Hero vidéo */
+.hero{background:#080706;isolation:isolate}
+.hero__poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:.55;animation:kdHeroZoom 24s ease-in-out infinite alternate}
+.hero__video{opacity:.72!important;z-index:0}
+.hero__overlay{background:linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.28) 58%,rgba(0,0,0,.12)),linear-gradient(180deg,rgba(0,0,0,.18),rgba(6,6,6,.72))!important;z-index:1}
+.hero__inner{z-index:2;text-shadow:0 2px 18px rgba(0,0,0,.65)}
+@keyframes kdHeroZoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+@media(prefers-reduced-motion:reduce){.hero__poster{animation:none}.hero__video{display:none}}
+</style>
+<script id="kd-mission-8-etapes-js">
+(function(){"use strict";
+function $(id){return document.getElementById(id)}
+/* 1 — marque auth (logo officiel existant cloné, aucun logo externe) */
+["loginModal","registerModal"].forEach(function(id){
+ var box=document.querySelector("#"+id+" .modal__box"); if(!box||box.querySelector(".kd-auth-brand"))return;
+ var brand=document.createElement("div");brand.className="kd-auth-brand";
+ var logo=document.querySelector(".logo__img"); if(logo){var im=logo.cloneNode();im.removeAttribute("class");im.alt="KWASANS DIJITAL";brand.appendChild(im)}
+ var span=document.createElement("span");span.textContent="KWASANS DIJITAL";brand.appendChild(span);
+ box.insertBefore(brand,box.firstChild);
+ var h=box.querySelector("h3");
+ if(h){var sub=document.createElement("p");sub.className="kd-auth-sub";
+  sub.textContent=id==="loginModal"?"Retrouvez votre espace client et vos commandes.":"Créez votre compte pour accéder à votre dashboard personnel.";
+  h.insertAdjacentElement("afterend",sub)}
+});
+/* 4 — accordéon catégories -> services (depuis le catalogue existant, aucun prix/nom modifié) */
+var CATS=[["all","Tous les services"],["web","Sites web"],["cartes","Visa / Mastercard"],["cv","CV & Carrière"],["templates","Templates"],["design","Design graphique"],["promo-meta","Promotions Facebook + Instagram"],["promo-tiktok","Promotions TikTok"]];
+function servicesFor(cat){
+ try{
+  if(typeof PRODUCTS!=="undefined")return PRODUCTS.filter(function(p){return !p.hidden&&(cat==="all"||p.cat===cat)});
+ }catch(e){}
+ return [];
+}
+function buildAccordion(){
+ var nav=$("nav"); if(!nav||nav.querySelector(".kd-acc"))return;
+ var label=[].slice.call(nav.querySelectorAll(".nav__label")).filter(function(x){return /Catégories/.test(x.textContent)})[0];
+ if(!label)return;
+ var old=CATS.map(function(c){return nav.querySelector('[data-kd-cat="'+c[0]+'"]')}).filter(Boolean);
+ var anchor=old[old.length-1];
+ CATS.forEach(function(c){
+  var wrap=document.createElement("div");wrap.className="kd-acc";
+  var btn=document.createElement("button");btn.type="button";btn.className="kd-acc__btn";btn.setAttribute("aria-expanded","false");
+  btn.innerHTML="<span></span><span class=\"kd-acc__chev\" aria-hidden=\"true\">⌄</span>";
+  btn.firstChild.textContent=c[1];
+  var panel=document.createElement("div");panel.className="kd-acc__panel";panel.hidden=true;
+  var list=servicesFor(c[0]);
+  if(list.length){list.forEach(function(p){
+    var a=document.createElement("a");a.href=(p.cat==="promo-meta"||p.cat==="promo-tiktok")?"#promotions":"#services";
+    a.textContent=p.name;a.setAttribute("data-kd-cat",c[0]);a.setAttribute("data-kd-service",p.id);panel.appendChild(a);
+  })}else{
+    var a2=document.createElement("a");a2.href="#services";a2.textContent=c[1];a2.setAttribute("data-kd-cat",c[0]);panel.appendChild(a2);
+  }
+  btn.addEventListener("click",function(){
+   var open=panel.hidden;
+   nav.querySelectorAll(".kd-acc__panel").forEach(function(x){x.hidden=true});
+   nav.querySelectorAll(".kd-acc__btn").forEach(function(x){x.setAttribute("aria-expanded","false")});
+   panel.hidden=!open;btn.setAttribute("aria-expanded",open?"true":"false");
+  });
+  wrap.appendChild(btn);wrap.appendChild(panel);
+  if(anchor&&anchor.parentNode===nav)nav.insertBefore(wrap,anchor.nextSibling);else nav.appendChild(wrap);
+  anchor=wrap;
+ });
+ old.forEach(function(a){a.remove()});
+}
+buildAccordion();
+/* 5 — menu selon statut + déconnexion */
+function logged(){try{return !!localStorage.getItem("kd_user")}catch(e){return false}}
+function syncMenu(){
+ var l=$("navLoginBtn"),r=$("navRegisterBtn"),d=$("navDashboardBtn"),o=$("navLogoutBtn"),on=logged();
+ if(l)l.hidden=on; if(r)r.hidden=on; if(d)d.hidden=!on; if(o)o.hidden=!on;
+}
+syncMenu(); setInterval(syncMenu,1200);
+document.addEventListener("click",function(e){
+ if(e.target.closest&&e.target.closest("#navLogoutBtn")){
+  e.preventDefault();
+  if(window.KD_API&&localStorage.getItem("kd_auth_mode")==="serveur"){try{KD_API.post("api/auth.php?action=logout",{})}catch(_){}}
+  try{localStorage.removeItem("kd_user");localStorage.removeItem("kd_auth_mode")}catch(_){}
+  var dash=$("kdClientDash"); if(dash)dash.hidden=true;
+  syncMenu(); if(window.kdSyncAuthMenu)kdSyncAuthMenu();
+ }
+},true);
+/* 6 — aucune fenêtre intrusive ; stats visiteurs = backend Spaceship (IP serveur, agrégées, admin seulement), rien collecté ici */
+
+/* 7 — économie données / mouvement réduit : poster seul si connexion lente */
+try{
+ var v=document.querySelector(".hero__video"),conn=navigator.connection;
+ if(v&&((conn&&(conn.saveData||/2g/.test(conn.effectiveType||"")))||window.matchMedia("(prefers-reduced-motion: reduce)").matches)){v.removeAttribute("autoplay");v.pause();v.hidden=true}
+ else if(v){v.muted=true;var pr=v.play&&v.play();if(pr&&pr.catch)pr.catch(function(){})}
+}catch(e){}
+window.kdMission8={buildAccordion:buildAccordion,syncMenu:syncMenu};
 })();
 </script>
 <script src="i18n/fr.js"></script><script src="i18n/en.js"></script><script src="i18n/es.js"></script><script src="i18n/pt.js"></script><script src="i18n/ht.js"></script><script src="i18n/i18n.js"></script></body></html>
