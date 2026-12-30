@@ -1110,7 +1110,7 @@ KD_API.get("api/auth.php?action=me").then(function(r){
   localStorage.setItem("kd_profile",JSON.stringify({firstName:u.first_name||"",lastName:u.last_name||"",
    email:u.email||"",phone:u.phone||"",country:u.country_name||"",department:u.department||"",
    city:u.city||"",street:u.street||""}));}catch(e){}
- if(u.role!=="admin")return;
+ if(!u.is_admin&&u.role!=="admin")return;
  var actions=document.querySelector(".header__actions");
  if(!actions||document.getElementById("kdAdminBtn"))return;
  var b=document.createElement("button");b.type="button";b.id="kdAdminBtn";
@@ -1204,9 +1204,12 @@ async function load(tab){
    var aff=(ra.data&&ra.data.affiliates)||[];
    return shell(tab,"<h4>Coupons</h4>"+table(rc.data.coupons,[["id","ID"],["code","Code"],["percent_off","%"],["used_count","Utilisations"],["is_active","Actif"]])+
     '<form data-kdform="coupon"><h5>Nouveau / modifier coupon</h5><input name="id" type="number" placeholder="ID (vide=nouveau)"> <input name="code" required placeholder="CODE"> <input name="percent_off" type="number" min="1" max="90" required placeholder="% remise"> <input name="max_uses" type="number" min="1" placeholder="Max utilisations"> '+sel("is_active",["1","0"],"1")+' <button class="btn btn--outline" type="submit">Enregistrer coupon</button></form>'+
-    "<h4>Affiliés</h4>"+table(aff,[["id","ID"],["user_id","Client ID"],["code","Code"],["commission_percent","Commission %"],["is_active","Actif"]]));
+    "<h4>Affiliés</h4>"+table(aff,[["id","ID"],["user_id","Client ID"],["code","Code"],["commission_percent","Commission %"],["is_active","Actif"]])+
+    '<form data-kdform="affiliate"><h5>Nouveau / modifier affilié</h5><input name="id" type="number" placeholder="ID (vide=nouveau)"> <input name="user_id" type="number" required placeholder="ID client"> <input name="code" required placeholder="CODE"> <input name="commission_percent" type="number" min="0" max="50" value="10"> '+sel("is_active",["1","0"],"1")+' <button class="btn btn--outline" type="submit">Enregistrer affilié</button></form>');
   }
   if(tab==="content"){
+   var rc0=await apiGet("api/admin.php?resource=overview");
+   if(!rc0.backend||!rc0.data||!rc0.data.ok)return offline(tab,rc0);
    return shell(tab,"<h4>Contenu</h4><p class=\"small\">Le contenu public et les traductions du catalogue se gèrent côté serveur :</p>"+
     '<p><button type="button" class="btn btn--outline" data-kdtab="languages">Traductions du catalogue</button> '+
     '<button type="button" class="btn btn--outline" data-kdtab="settings">Paramètres du site</button> '+
@@ -1280,7 +1283,7 @@ async function load(tab){
    html="<h4>Rôles serveur</h4>"+table(roles,[["id","ID"],["slug","Rôle"],["name","Nom"],["users_count","Utilisateurs"]])+
     "<h4>Permissions</h4>"+table(perms,[["slug","Permission"],["name","Description"]])+
     "<h4>Attributions actuelles</h4>"+table(map,[["role_id","Rôle ID"],["slug","Permission"]])+
-    '<form data-kdform="roleassign"><h5>Assigner un rôle à un utilisateur</h5><input name="user_id" type="number" required placeholder="ID utilisateur"> <input name="role" required placeholder="slug du rôle (admin/client)"> <button class="btn btn--outline" type="submit">Assigner</button></form>'+
+    '<form data-kdform="roleassign"><h5>Assigner un rôle à un utilisateur</h5><input name="user_id" type="number" required placeholder="ID utilisateur"> <input name="role" required placeholder="slug du rôle (admin/staff/client)"> <button class="btn btn--outline" type="submit">Assigner</button></form>'+
     '<form data-kdform="roleperms"><h5>Permissions d\'un rôle limité (admin complet verrouillé)</h5><input name="role" required placeholder="slug du rôle"> <input name="permissions" placeholder="permissions séparées par virgules" style="width:100%"> <button class="btn btn--outline" type="submit">Enregistrer permissions</button></form>'+
     '<p class="muted small">Vérification serveur à chaque endpoint ; changer un rôle invalide les sessions de l\'utilisateur ; dernier admin protégé.</p>';
   }else if(tab==="logs"){
@@ -1293,7 +1296,7 @@ function offline(tab,r){
  var st=r&&r.status;
  var msg=st===401?"Backend non connecté : connectez-vous avec le compte administrateur serveur.":
   st===403?"Accès administrateur refusé par le serveur (rôle ou permission insuffisante).":
-  "Backend non connecté : l'hébergement PHP/MySQL n'est pas encore actif ici. Aucune donnée locale n'est affichée à la place.";
+  "Backend non connecté sur cette adresse : le dashboard réel exige le site hébergé (Spaceship, PHP/MySQL) avec api/config.php configuré. Aucune donnée locale n'est affichée à la place.";
  shell(tab,'<p class="muted small">Module indisponible sans serveur : clients, commandes, statistiques, fichiers, rôles et journaux réels exigent la base de données hébergée.</p>',msg);
 }
 async function post(body,tab){
@@ -1315,8 +1318,8 @@ document.addEventListener("submit",async function(e){
  var val=function(k){var v=fd.get(k);return v==null?"":String(v).trim()};
  if(kind==="update"){
   var body={action:"update",resource:f.dataset.resource,id:+f.dataset.id,status:val("status"),
-   priority:val("priority"),admin_notes:val("admin_notes")};
-  if(val("estimated_delivery_date"))body.estimated_delivery_date=val("estimated_delivery_date");
+   priority:val("priority"),admin_notes:val("admin_notes"),
+   estimated_delivery_date:val("estimated_delivery_date")};
   return post(body,tab);
  }
  if(kind==="userstatus")return post({action:"update",resource:"users",id:+f.dataset.id,status:val("status")},tab);
@@ -1336,6 +1339,12 @@ document.addEventListener("submit",async function(e){
   var cp={action:"save",resource:"coupons",code:val("code"),percent_off:+val("percent_off"),is_active:+val("is_active")};
   if(val("id"))cp.id=+val("id");if(val("max_uses"))cp.max_uses=+val("max_uses");
   return post(cp,tab);
+ }
+ if(kind==="affiliate"){
+  var af={action:"save",resource:"affiliates",user_id:+val("user_id"),code:val("code"),
+   commission_percent:+val("commission_percent")||0,is_active:+val("is_active")};
+  if(val("id"))af.id=+val("id");
+  return post(af,tab);
  }
  if(kind==="notify"){
   var n={action:"notify_create",type:val("type"),title:val("title"),body:val("body"),link:val("link")};
@@ -1358,7 +1367,11 @@ document.addEventListener("submit",async function(e){
     headers:{"X-CSRF-Token":token},body:fd});
    var d=null;try{d=await r.json()}catch(_){}
    if(r.ok&&d&&d.ok)return load(tab);
-   return post({action:"__none__"},tab);
+   var bx=box();if(bx){var px=document.createElement("p");px.className="preview-note";
+    px.setAttribute("role","alert");
+    px.textContent="⚠️ Téléversement refusé : "+((d&&(d.message||d.error))||("statut "+r.status))+". Aucun fichier enregistré.";
+    bx.insertBefore(px,bx.children[1]||null)}
+   return;
   }catch(_){return offline(tab,null)}
  }
 });
@@ -1371,7 +1384,7 @@ window.kdAdminLock=function(){var m=document.getElementById("adminModal");if(m)m
 <style>
 #adminModal .modal__box{width:min(1100px,100%)}
 #adminBody .kd-nav button{min-height:44px}
-#adminBody input,#adminBody select,#adminBody textarea{min-height:40px;max-width:100%}
+#adminBody input,#adminBody select,#adminBody textarea{min-height:44px;max-width:100%}
 #adminBody form{margin:.7rem 0;padding:.7rem;border:1px solid rgba(212,175,99,.35);border-radius:12px}
 @media(max-width:640px){#adminBody table{font-size:.78rem}#adminBody form input,#adminBody form select{width:100%;margin:.2rem 0}}
 </style>
