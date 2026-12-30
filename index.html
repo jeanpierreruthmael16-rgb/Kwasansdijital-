@@ -598,9 +598,9 @@ img{max-width:100%}
 <label>Pays<select id="regCountry" required><option value="">Choisissez votre pays</option></select></label>
 
 <label>Numéro de téléphone<span style="display:flex;gap:.5rem"><select id="regArea" required style="max-width:45%"><option value="">Indicatif</option></select><input type="tel" id="regPhone" name="phone" required autocomplete="tel-national" placeholder="Votre numéro" style="flex:1"></span></label><label>Adresse e-mail<input type="email" id="regEmail" name="email" required autocomplete="email" placeholder="vous@exemple.com"></label>
-<label>Mot de passe<input type="password" id="regPass" name="password" required minlength="10" autocomplete="new-password" placeholder="10 caractères minimum"></label>
+<label>Mot de passe<input type="password" id="regPass" name="password" required minlength="8" pattern="(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}" title="8 caractères minimum, avec 1 majuscule, 1 chiffre et 1 caractère spécial" autocomplete="new-password" placeholder="8+ caractères, 1 majuscule, 1 chiffre, 1 spécial"></label>
 <label>Confirmation du mot de passe<input type="password" id="regPass2" name="password2" required autocomplete="new-password" placeholder="Confirmez votre mot de passe"></label>
-<label style="display:flex;gap:.5rem"><input type="checkbox" id="regTerms" required style="width:auto">
+<label>Code de référence (facultatif)<input id="regReferral" name="referral_code" autocomplete="off" placeholder="Ex. KD000001 — laissez vide si vous n'en avez pas"></label><small class="muted">Mot de passe : 8 caractères minimum, avec 1 lettre majuscule, 1 chiffre et 1 caractère spécial.</small><label style="display:flex;gap:.5rem"><input type="checkbox" id="regTerms" required style="width:auto">
 <span>J'accepte les <a href="#conditions">conditions générales</a> et la <a href="#confidentialite">politique de confidentialité</a>.</span></label>
 <button class="btn btn--primary" type="submit">Créer un compte</button>
 <p>Déjà un compte ? <a href="#" id="goLogin">Se connecter</a></p>
@@ -848,7 +848,7 @@ $("#adminBody").addEventListener("click",async e=>{const t=e.target.dataset.tab;
 localStorage.removeItem("kd_admin");
 /* Admin: aucun acces public (ni lien ni taps). Bouton injecte seulement si api/auth.php?action=me renvoie role=admin. */
 render();renderCart();
-</script><script>/* Admin: aucun acces public. Role serveur requis. */</script><div id="kdClientDash" hidden style="position:fixed;inset:0;background:#080706;color:#fff;z-index:9999;overflow:auto;padding:14px;font-family:system-ui"><button onclick="this.parentNode.hidden=true" style="float:right;background:#171410;color:#fff;border:1px solid #D4AF63;border-radius:10px;padding:6px 10px">✕</button><div style="display:flex;gap:12px;align-items:center"><div style="width:72px;height:72px;border:3px solid #D4AF63;border-radius:50%;display:grid;place-items:center;font-size:34px;background:#171410">👤</div><div><h2 style="margin:0">Bonjour, <span id="kdClientName">[Nom de l'utilisateur]</span> ✔</h2><p style="color:#cbbfa5;margin:4px 0">Bienvenue sur votre espace client !</p><button type="button" id="kdPhotoBtn" style="background:#171410;color:#fff;border:1px solid #D4AF63;border-radius:20px;padding:6px 12px">📷 Changer ma photo</button><span id="kdPhotoMsg" style="color:#cbbfa5;font-size:.85rem"></span></div></div><p class="preview-note">⚠️ Aperçu local de votre espace client — ce n'est pas encore une vraie connexion : les données affichées viennent de cet appareil seulement (localStorage). Les vraies commandes, factures et téléchargements arriveront avec le backend sécurisé.</p>
+</script><script>/* Admin: aucun acces public. Role serveur requis. */</script><div id="kdClientDash" hidden style="position:fixed;inset:0;background:#080706;color:#fff;z-index:9999;overflow:auto;padding:14px;font-family:system-ui"><button onclick="this.parentNode.hidden=true" style="float:right;background:#171410;color:#fff;border:1px solid #D4AF63;border-radius:10px;padding:6px 10px">✕</button><div style="display:flex;gap:12px;align-items:center"><div style="width:72px;height:72px;border:3px solid #D4AF63;border-radius:50%;display:grid;place-items:center;font-size:34px;background:#171410;overflow:hidden"><img id="kdAvatarImg" alt="Photo de profil" hidden style="width:100%;height:100%;object-fit:cover"><span id="kdAvatarFallback">👤</span></div><div><h2 style="margin:0">Bonjour, <span id="kdClientName">[Nom de l'utilisateur]</span> ✔</h2><p style="color:#cbbfa5;margin:4px 0">Bienvenue sur votre espace client !</p><button type="button" id="kdPhotoBtn" style="background:#171410;color:#fff;border:1px solid #D4AF63;border-radius:20px;padding:6px 12px">📷 Changer ma photo</button><input type="file" id="kdPhotoInput" accept="image/png,image/jpeg,image/webp" hidden><span id="kdPhotoMsg" style="color:#cbbfa5;font-size:.85rem"></span><div id="kdIdentity" style="color:#cbbfa5;font-size:.9rem;margin-top:6px"></div></div></div><p class="preview-note">⚠️ Aperçu local de votre espace client — ce n'est pas encore une vraie connexion : les données affichées viennent de cet appareil seulement (localStorage). Les vraies commandes, factures et téléchargements arriveront avec le backend sécurisé.</p>
 <div id="kdClientNav" style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0"></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px"><div style="background:#12100c;border:1px solid rgba(212,175,99,.55);border-radius:16px;padding:14px">🛒<h2 id="kdStatOrders">0</h2>Mes commandes</div><div style="background:#12100c;border:1px solid rgba(212,175,99,.55);border-radius:16px;padding:14px">⬇️<h2 id="kdStatDownloads">0</h2>Mes téléchargements</div><div style="background:#12100c;border:1px solid rgba(212,175,99,.55);border-radius:16px;padding:14px">🎧<h2>WhatsApp</h2>Assistance +509 4059 3573</div></div><div id="kdClientBody"></div><div style="border:1px solid #D4AF63;border-radius:16px;padding:16px;text-align:center;margin-top:12px;background:#100e0a">👑<h3 style="color:#D4AF63">Premium</h3><p>Achetez en toute confiance avec KWASANS DIJITAL — support WhatsApp +509 4059 3573</p></div><p style="color:#cbbfa5;text-align:center">kwasansdijital@gmail.com · +509 4059 3573</p></div><script>
 const KD_SECTIONS=[["overview","Tableau de bord"],["orders","Mes commandes"],["services","Mes services"],["requests","Demandes de service"],["tracking","Suivi de commande"],["invoices","Factures"],["downloads","Téléchargements digitaux"],["notifications","Notifications"],["support","Messages / Support"],["reviews","Avis"],["profile","Profil"],["security","Sécurité du compte"],["logout","Déconnexion"]];
 const kdLocal=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(_){return d}};
@@ -860,7 +860,7 @@ function kdSectionHTML(k){
  const empty=t=>`<p>${t}</p>`;
  const orderRows=a=>a.length?`<ul>${a.map(o=>`<li><strong>${kdEscC(o.ref||"Commande")}</strong> — statut : ${kdEscC(o.status||"awaiting_payment")} (en attente de paiement / unpaid)${o.total_usd!=null?` · $${kdEscC(o.total_usd)} · ≈ ${kdEscC(o.total_htg)} HTG`:o.price_htg!=null?` · ${kdEscC(Number(o.price_htg).toLocaleString("fr-FR"))} HTG`:""}</li>`).join("")}</ul>`:"";
  switch(k){
-  case "overview":return `<p>Résumé de votre compte (aperçu local).</p><p>🛒 Commandes locales : <strong>${orders.length+ad.length}</strong> · 🛠️ Demandes : <strong>${svc.length}</strong> · 🔔 Notifications : <strong>${notifs.length}</strong></p>${localStorage.getItem("kd_my_affiliate")?`<p>🏷️ Votre code affiliation (-15%) : <strong>${kdEscC(localStorage.getItem("kd_my_affiliate"))}</strong></p>`:""}<p><a href="#services" onclick="document.getElementById('kdClientDash').hidden=true" style="color:#D4AF63">Voir le catalogue des services et produits</a></p>`;
+  case "overview":return `<p>Résumé de votre compte (aperçu local).</p><p>🛒 Commandes locales : <strong>${orders.length+ad.length}</strong> · 🛠️ Demandes : <strong>${svc.length}</strong> · 🔔 Notifications : <strong>${notifs.length}</strong></p>${kdReferralHTML()}<p><a href="#services" onclick="document.getElementById('kdClientDash').hidden=true" style="color:#D4AF63">Voir le catalogue des services et produits</a></p>`;
   case "orders":return orders.length||ad.length?orderRows([...orders,...ad]):empty("Aucune commande pour le moment (0). Vos commandes apparaîtront ici, d'abord « en attente de paiement » tant que le paiement en ligne n'est pas branché.");
   case "services":return empty("Aucun service actif pour le moment (0). Après confirmation d'une commande, vos services en cours apparaîtront ici.")+`<p><a href="#services" onclick="document.getElementById('kdClientDash').hidden=true" style="color:#D4AF63">Explorer les services</a></p>`;
   case "requests":return svc.length?`<ul>${svc.map(o=>`<li><strong>${kdEscC(o.ref||"Demande")}</strong> — ${kdEscC(o.status||"awaiting_payment")}</li>`).join("")}</ul>`:empty("Aucune demande de service pour le moment (0). Remplissez le formulaire à l'intérieur d'un service pour créer une demande.");
@@ -893,6 +893,13 @@ window.kdLogout=async function(){
  document.getElementById("kdClientDash").hidden=true;
  window.scrollTo({top:0,behavior:"smooth"});
 };
+
+window.kdReferralCode=function(){const p=kdProfile();if(p.referralCode)return p.referralCode;let c=localStorage.getItem("kd_my_affiliate");if(!c){c="KD"+String(Date.now()).slice(-6);try{localStorage.setItem("kd_my_affiliate",c)}catch(_){}}return c};
+window.kdReferralHTML=function(){const p=kdProfile(),code=kdReferralCode(),link=location.origin+location.pathname+"?ref="+encodeURIComponent(code),server=localStorage.getItem("kd_auth_mode")==="serveur",count=(p.referredCount!=null?p.referredCount:null);
+ return `<div style="border:1px solid rgba(212,175,99,.5);border-radius:12px;padding:12px;margin:10px 0"><h4>🤝 Mon lien de référence</h4><p>Mon ID : <strong>${kdEscC(p.id||"aperçu local")}</strong> · Mon code de référence : <strong>${kdEscC(code)}</strong> (-15% pour la personne invitée, conditions du checkout)</p><p style="word-break:break-all">Lien : <a href="${kdEscC(link)}" style="color:#D4AF63">${kdEscC(link)}</a></p><p>Personnes inscrites avec mon lien/code : <strong>${count==null?"— (visible avec le compte serveur Spaceship)":kdEscC(count)}</strong>${server?"":" · Aperçu local : aucun chiffre inventé, le vrai total viendra de la base serveur."}</p><button type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText('${link}')" style="background:#171410;color:#fff;border:1px solid #D4AF63;border-radius:20px;padding:8px 14px;font-weight:600">Copier mon lien</button></div>`};
+window.kdRenderIdentity=function(){const p=kdProfile(),el=document.getElementById("kdIdentity");if(el)el.innerHTML="ID : <strong>"+kdEscC(p.id||"aperçu local")+"</strong> · Code de référence : <strong>"+kdEscC(kdReferralCode())+"</strong>";
+ const img=document.getElementById("kdAvatarImg"),fb=document.getElementById("kdAvatarFallback"),src=p.avatarUrl||localStorage.getItem("kd_avatar_local");
+ if(img&&src){img.src=src;img.hidden=false;if(fb)fb.hidden=true}};
 window.kdOpenClient=function(){
  try{if(!localStorage.getItem("kd_my_affiliate"))localStorage.setItem("kd_my_affiliate","KD-"+Math.random().toString(36).slice(2,7).toUpperCase())}catch(_){}
  const so=document.getElementById("kdStatOrders"),sd=document.getElementById("kdStatDownloads");
@@ -906,7 +913,7 @@ window.kdOpenClient=function(){
  const nav=document.getElementById("kdClientNav");
  nav.innerHTML=KD_SECTIONS.map(([k,label])=>`<button type="button" data-sec="${k}" aria-pressed="false" style="background:#171410;color:#fff;border:1px solid #D4AF63;border-radius:20px;padding:9px 14px;font-weight:600">${kdEscC(label)}</button>`).join("");
  nav.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>kdSec(b.dataset.sec)));
- kdSec("overview");
+ kdRenderIdentity();kdSec("overview");
 };
 </script><script>
 (function(){
@@ -930,7 +937,7 @@ window.kdOpenClient=function(){
      if(window.KD_API){const r=await KD_API.post("api/auth.php?action=login",{email,password:pass});
       if(r.backend&&r.data&&r.data.ok){const u=r.data.user||{};
        try{localStorage.setItem("kd_user","1");localStorage.setItem("kd_auth_mode","serveur");
-        localStorage.setItem("kd_profile",JSON.stringify({firstName:u.first_name||"",lastName:u.last_name||"",email:u.email||email.toLowerCase(),phone:u.phone||"",country:u.country_name||"",department:u.department||"",city:u.city||"",street:u.street||""}))}catch(_){}
+        localStorage.setItem("kd_profile",JSON.stringify({firstName:u.first_name||"",lastName:u.last_name||"",email:u.email||email.toLowerCase(),phone:u.phone||"",country:u.country_name||"",department:u.department||"",city:u.city||"",street:u.street||"",id:u.id||null,referralCode:u.referral_code||null,referredCount:(u.referred_count!=null?u.referred_count:null),avatarUrl:u.avatar_url||null}))}catch(_){}
        $("loginPass").value="";ok.hidden=false;ok.textContent="✅ Connecté au compte serveur. Ouverture de votre espace client…";
        document.querySelectorAll(".modal").forEach(m=>m.hidden=true);if(window.kdOpenClient)window.kdOpenClient();return}
       if(r.backend)return showErr(err,r.data&&r.data.error==="rate_limited"?"Trop de tentatives : réessayez plus tard.":"E-mail ou mot de passe incorrect.",$("loginPass"))}
@@ -956,17 +963,17 @@ window.kdOpenClient=function(){
    ["regArea",!!v("regArea"),"Choisissez l'indicatif téléphonique de votre pays."],
    ["regPhone",/^[0-9\s().-]{6,20}$/.test(v("regPhone"))&&v("regPhone").replace(/\D/g,"").length>=6,"Numéro de téléphone invalide (6 chiffres minimum, sans l'indicatif)."],
    ["regEmail",emailOk(v("regEmail")),"Adresse e-mail invalide : vérifiez le format (ex. vous@exemple.com)."],
-   ["regPass",$("regPass").value.length>=10,"Mot de passe trop court (10 caractères minimum, exigence du serveur)."],
-   ["regPass2",$("regPass2").value===$("regPass").value&&$("regPass2").value.length>=10,"Les mots de passe ne correspondent pas."],
+   ["regPass",/^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test($("regPass").value),"Mot de passe : 8 caractères minimum, avec 1 majuscule, 1 chiffre et 1 caractère spécial."],
+   ["regPass2",$("regPass2").value===$("regPass").value&&$("regPass2").value.length>=8,"Les mots de passe ne correspondent pas."],
    ["regTerms",$("regTerms").checked,"Vous devez accepter les conditions générales et la politique de confidentialité."]
   ];
   for(const[id,valid,msg]of checks){if(!valid)return showErr(err,msg,$(id))}
-   const profile={lastName:v("regLast"),firstName:v("regFirst"),country:v("regCountry"),phone:v("regArea")+" "+v("regPhone"),email:v("regEmail").toLowerCase()};
+   const profile={referralUsed:(($("regReferral")||{}).value||"").trim().toUpperCase(),lastName:v("regLast"),firstName:v("regFirst"),country:v("regCountry"),phone:v("regArea")+" "+v("regPhone"),email:v("regEmail").toLowerCase()};
    const btn=form.querySelector('[type="submit"]');if(btn)btn.disabled=true;
    try{
-    if(window.KD_API){const r=await KD_API.post("api/auth.php?action=register",{email:profile.email,password:$("regPass").value,first_name:profile.firstName,last_name:profile.lastName,phone:profile.phone,country_name:profile.country,accept_terms:true,locale:document.documentElement.lang||"fr"});
+    if(window.KD_API){const r=await KD_API.post("api/auth.php?action=register",{email:profile.email,password:$("regPass").value,first_name:profile.firstName,last_name:profile.lastName,phone:profile.phone,country_name:profile.country,referral_code:(($("regReferral")||{}).value||"").trim().toUpperCase(),accept_terms:true,locale:document.documentElement.lang||"fr"});
      if(r.backend&&r.data&&r.data.ok){const u=r.data.user||{};
-      try{localStorage.setItem("kd_profile",JSON.stringify({...profile,firstName:u.first_name||profile.firstName,lastName:u.last_name||profile.lastName,email:u.email||profile.email}));
+      try{localStorage.setItem("kd_profile",JSON.stringify({...profile,firstName:u.first_name||profile.firstName,lastName:u.last_name||profile.lastName,email:u.email||profile.email,id:u.id||null,referralCode:u.referral_code||null,referredCount:(u.referred_count!=null?u.referred_count:0),avatarUrl:u.avatar_url||null}));
        localStorage.setItem("kd_user","1");localStorage.setItem("kd_auth_mode","serveur")}catch(_){}
       $("regPass").value="";$("regPass2").value="";
       ok.hidden=false;ok.textContent="✅ Compte serveur créé. Ouverture de votre espace client…";
@@ -1000,8 +1007,22 @@ window.kdOpenClient=function(){
  });
  const goLogin=$("goLogin");
  if(goLogin)goLogin.addEventListener("click",function(e){e.preventDefault();$("registerModal").hidden=true;$("loginModal").hidden=false});
- const photo=$("kdPhotoBtn");
- if(photo)photo.addEventListener("click",function(){const m=$("kdPhotoMsg");if(m)m.textContent=" Photo de profil : disponible avec le compte serveur (backend).";});
+ const photo=$("kdPhotoBtn"),photoIn=$("kdPhotoInput");
+ if(photo&&photoIn){photo.addEventListener("click",function(){photoIn.click()});
+  photoIn.addEventListener("change",async function(){const f=photoIn.files&&photoIn.files[0],m=$("kdPhotoMsg");if(!f)return;
+   if(!/^image\/(png|jpeg|webp)$/.test(f.type)||f.size>2097152){if(m)m.textContent=" Photo refusée : PNG/JPEG/WebP, 2 Mo maximum.";return}
+   // Aperçu local immédiat (redimensionné), puis envoi serveur si session backend.
+   const url=URL.createObjectURL(f),im=new Image();
+   im.onload=async function(){const c=document.createElement("canvas"),sc=Math.min(1,256/Math.max(im.width,im.height));c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+    try{localStorage.setItem("kd_avatar_local",c.toDataURL("image/jpeg",.85))}catch(_){}
+    if(window.kdRenderIdentity)kdRenderIdentity();
+    if(window.KD_API&&localStorage.getItem("kd_auth_mode")==="serveur"){try{const t=await KD_API.token(),fd=new FormData();fd.append("photo",f);fd.append("_csrf",t||"");
+      const r=await fetch("api/auth.php?action=upload_photo",{method:"POST",credentials:"same-origin",headers:{"X-CSRF-Token":t||""},body:fd}),d=await r.json();
+      if(d&&d.ok){const p=JSON.parse(localStorage.getItem("kd_profile")||"{}");p.avatarUrl=d.avatar_url;localStorage.setItem("kd_profile",JSON.stringify(p));kdRenderIdentity();if(m)m.textContent=" Photo enregistrée sur le serveur.";return}}catch(_){}}
+    if(m)m.textContent=" Photo affichée en aperçu local (enregistrement serveur sur Spaceship).";};
+   im.src=url;});}
+ // Pré-remplir le code de référence depuis ?ref=CODE
+ try{const ref=new URLSearchParams(location.search).get("ref");if(ref&&$("regReferral"))$("regReferral").value=ref.trim().toUpperCase()}catch(_){}
 })();
 </script><script>
 /* Mission frontend 2026-12-29 23:23 — branchement backend api/*.php + fallback aperçu local étiqueté.
@@ -1145,7 +1166,7 @@ function passFormHTML(){
   '<input name="'+name+'" type="password" autocomplete="'+(name==="current_password"?"current-password":"new-password")+
   '" style="background:#0a0908;border:1px solid rgba(212,175,99,.4);border-radius:10px;padding:.6rem;color:#f8f2e4"></label>'};
  return '<form id="kdPassForm" style="display:grid;gap:.7rem;margin-top:12px"><h4>Changer mon mot de passe</h4>'+
-  f("Mot de passe actuel","current_password")+f("Nouveau mot de passe (10 caractères minimum)","new_password")+
+  f("Mot de passe actuel","current_password")+f("Nouveau mot de passe (8+ caractères, 1 majuscule, 1 chiffre, 1 spécial)","new_password")+
   f("Confirmer le nouveau mot de passe","confirm_password")+
   '<button type="submit" style="background:#D4AF63;color:#080706;border:0;border-radius:20px;padding:10px 18px;font-weight:700">Changer le mot de passe</button>'+
   '<p id="kdPassMsg" role="status"></p></form>';
@@ -1221,7 +1242,7 @@ document.addEventListener("submit",async function(e){
   e.preventDefault();var form2=e.target,btn2=form2.querySelector('[type="submit"]'),msg2=document.getElementById("kdPassMsg");
   var cur=form2.querySelector('[name="current_password"]').value,nw=form2.querySelector('[name="new_password"]').value,cf=form2.querySelector('[name="confirm_password"]').value;
   if(!cur){msg2.textContent="⚠️ Entrez votre mot de passe actuel.";return}
-  if(nw.length<10){msg2.textContent="⚠️ Nouveau mot de passe : 10 caractères minimum.";return}
+  if(!/^(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test(nw)){msg2.textContent="⚠️ Nouveau mot de passe : 8 caractères minimum, 1 majuscule, 1 chiffre, 1 caractère spécial.";return}
   if(nw!==cf){msg2.textContent="⚠️ Les nouveaux mots de passe ne correspondent pas.";return}
   if(btn2)btn2.disabled=true;
   try{
@@ -1241,7 +1262,7 @@ KD_API.get("api/auth.php?action=me").then(function(r){
  try{localStorage.setItem("kd_user","1");localStorage.setItem("kd_auth_mode","serveur");
   localStorage.setItem("kd_profile",JSON.stringify({firstName:u.first_name||"",lastName:u.last_name||"",
    email:u.email||"",phone:u.phone||"",country:u.country_name||"",department:u.department||"",
-   city:u.city||"",street:u.street||""}));}catch(e){}
+   city:u.city||"",street:u.street||"",id:u.id||null,referralCode:u.referral_code||null,referredCount:(u.referred_count!=null?u.referred_count:null),avatarUrl:u.avatar_url||null}));}catch(e){}
  if(!u.is_admin&&u.role!=="admin")return;
  var actions=document.querySelector(".header__actions");
  if(!actions||document.getElementById("kdAdminBtn"))return;
