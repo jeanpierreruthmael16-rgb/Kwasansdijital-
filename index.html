@@ -386,8 +386,8 @@ img{max-width:100%}
 <a href="#services" class="btn btn--primary" data-i18n="Commencer">Commencer</a><button class="icon-btn" id="accountIcon" aria-label="Compte" style="font-size:1.3rem">👤</button><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button></div></div></header>
 
 <section class="hero" id="accueil">
-<img class="hero__poster" src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=80" alt="" aria-hidden="true" fetchpriority="high">
-<!-- CONFIG VIDEO HERO: chemin remplaçable assets/video/hero.mp4 --><video class="hero__video" data-hero-video="assets/video/hero.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true" poster="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1600&q=80" onerror="this.hidden=true">
+<img class="hero__poster" src="assets/video/hero-poster.jpg" alt="" aria-hidden="true" fetchpriority="high">
+<!-- CONFIG VIDEO HERO: chemin remplaçable assets/video/hero.mp4 --><video class="hero__video" data-hero-video="assets/video/hero.mp4" autoplay muted loop playsinline preload="auto" aria-hidden="true" poster="assets/video/hero-poster.jpg" onerror="this.hidden=true">
 <source src="assets/video/hero.mp4" type="video/mp4"><!-- Vidéo libre de droits à déposer : assets/video/hero.mp4 (720p, < 5 Mo, muette). Poster de secours affiché si absente ou connexion lente. --></video>
 <div class="hero__overlay"></div><div class="container hero__inner">
 <span class="pill">⚡ Telefòn ou se boutik ou</span>
@@ -1925,4 +1925,13 @@ var io=new IntersectionObserver(function(entries){
 items.forEach(function(el){io.observe(el)});
 })();
 </script>
+<style id="kd-hero-video-visible">
+/* Hero video tres visible: remplace assets/video/hero.mp4 pour changer */
+.hero__video{opacity:1!important;filter:brightness(1.18) saturate(1.25);z-index:0}
+.hero__poster{opacity:.18!important;z-index:0}
+.hero__overlay{background:radial-gradient(ellipse at 50% 55%,rgba(212,175,99,.10),rgba(0,0,0,.05) 45%,rgba(0,0,0,.38) 100%)!important;z-index:1;pointer-events:none}
+.hero__inner{z-index:2;text-shadow:0 2px 22px rgba(0,0,0,.8)}
+@media(prefers-reduced-motion:reduce){.hero__video{display:none}.hero__poster{opacity:.85!important}}
+</style>
+<script id="kd-hero-video-js">document.addEventListener("DOMContentLoaded",function(){var v=document.querySelector(".hero__video"),p=document.querySelector(".hero__poster");if(!v)return;v.muted=true;v.setAttribute("muted","");function go(){var r=v.play&&v.play();if(r&&r.catch)r.catch(function(){})}v.addEventListener("canplay",function(){if(p)p.style.opacity="0";go()});v.addEventListener("playing",function(){if(p)p.style.opacity="0"});go();});</script>
 </body></html>
