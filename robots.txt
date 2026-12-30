@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jeanpierreruthmael16-rgb.github.io/Kwasansdijital-/sitemap.xml
