@@ -849,9 +849,9 @@ $("#adminBody").addEventListener("click",async e=>{const t=e.target.dataset.tab;
 localStorage.removeItem("kd_admin");
 /* Admin: aucun acces public (ni lien ni taps). Bouton injecte seulement si api/auth.php?action=me renvoie role=admin. */
 render();renderCart();
-</script><script>/* Admin: aucun acces public. Role serveur requis. */</script><div id="kdClientDash" hidden style="position:fixed;inset:0;background:#080706;color:#fff;z-index:9999;overflow:auto;padding:14px;font-family:system-ui"><button onclick="this.parentNode.hidden=true" style="float:right;background:#171410;color:#fff;border:1px solid #D4AF63;border-radius:10px;padding:6px 10px">✕</button><div style="display:flex;gap:12px;align-items:center"><div style="width:72px;height:72px;border:3px solid #D4AF63;border-radius:50%;display:grid;place-items:center;font-size:34px;background:#171410;overflow:hidden"><img id="kdAvatarImg" alt="Photo de profil" hidden style="width:100%;height:100%;object-fit:cover"><span id="kdAvatarFallback">👤</span></div><div><h2 style="margin:0">Bonjour, <span id="kdClientName">[Nom de l'utilisateur]</span> ✔</h2><p style="color:#cbbfa5;margin:4px 0">Bienvenue sur votre espace client !</p><button type="button" id="kdPhotoBtn" style="background:#171410;color:#fff;border:1px solid #D4AF63;border-radius:20px;padding:6px 12px">📷 Changer ma photo</button><input type="file" id="kdPhotoInput" accept="image/png,image/jpeg,image/webp" hidden><span id="kdPhotoMsg" style="color:#cbbfa5;font-size:.85rem"></span><div id="kdIdentity" style="color:#cbbfa5;font-size:.9rem;margin-top:6px"></div></div></div><p class="preview-note">⚠️ Aperçu local de votre espace client — ce n'est pas encore une vraie connexion : les données affichées viennent de cet appareil seulement (localStorage). Les vraies commandes, factures et téléchargements arriveront avec le backend sécurisé.</p>
-<div id="kdClientNav" style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0"></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:12px"><div style="background:#12100c;border:1px solid rgba(212,175,99,.55);border-radius:16px;padding:14px">🛒<h2 id="kdStatOrders">0</h2>Mes commandes</div><div style="background:#12100c;border:1px solid rgba(212,175,99,.55);border-radius:16px;padding:14px">⬇️<h2 id="kdStatDownloads">0</h2>Mes téléchargements</div><div style="background:#12100c;border:1px solid rgba(212,175,99,.55);border-radius:16px;padding:14px">🎧<h2>WhatsApp</h2>Assistance +509 4059 3573</div></div><div id="kdClientBody"></div><div style="border:1px solid #D4AF63;border-radius:16px;padding:16px;text-align:center;margin-top:12px;background:#100e0a">👑<h3 style="color:#D4AF63">Premium</h3><p>Achetez en toute confiance avec KWASANS DIJITAL — support WhatsApp +509 4059 3573</p></div><p style="color:#cbbfa5;text-align:center">kwasansdijital@gmail.com · +509 4059 3573</p></div><script>
-const KD_SECTIONS=[["overview","Tableau de bord"],["orders","Mes commandes"],["services","Mes services"],["requests","Demandes de service"],["tracking","Suivi de commande"],["invoices","Factures"],["downloads","Téléchargements digitaux"],["notifications","Notifications"],["support","Messages / Support"],["reviews","Avis"],["profile","Profil"],["security","Sécurité du compte"],["logout","Déconnexion"]];
+</script><script>/* Admin: aucun acces public. Role serveur requis. */</script><div id="kdClientDash" hidden style="position:fixed;inset:0;background:#080706;color:#fff;z-index:9999;overflow:auto;padding:14px;font-family:system-ui"><span style="float:right;display:flex;gap:8px;align-items:center"><button type="button" id="kdBellBtn" aria-label="Notifications" title="Notifications" onclick="kdSec('notifications')" style="position:relative;background:#171410;color:#fff;border:1px solid #D4AF63;border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer">🔔<span id="kdBellBadge" hidden style="position:absolute;top:-5px;right:-5px;background:#c0392b;color:#fff;border-radius:999px;min-width:18px;height:18px;font-size:11px;line-height:18px;padding:0 4px"></span></button><a href="https://wa.me/50940593573" target="_blank" rel="noopener" aria-label="Support WhatsApp" title="Support WhatsApp" style="display:grid;place-items:center;background:#25D366;border-radius:50%;width:40px;height:40px;text-decoration:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg></a><button onclick="document.getElementById('kdClientDash').hidden=true" aria-label="Fermer" style="background:#171410;color:#fff;border:1px solid #D4AF63;border-radius:10px;padding:6px 10px;cursor:pointer">✕</button></span><div style="display:flex;gap:12px;align-items:center"><div style="width:72px;height:72px;border:3px solid #D4AF63;border-radius:50%;display:grid;place-items:center;font-size:34px;background:#171410;overflow:hidden"><img id="kdAvatarImg" alt="Photo de profil" hidden style="width:100%;height:100%;object-fit:cover"><span id="kdAvatarFallback">👤</span></div><div><h2 style="margin:0">Bonjour, <span id="kdClientName">[Nom de l'utilisateur]</span> ✔</h2><p style="color:#cbbfa5;margin:4px 0">Bienvenue sur votre espace client !</p><button type="button" id="kdPhotoBtn" style="background:#171410;color:#fff;border:1px solid #D4AF63;border-radius:20px;padding:6px 12px">📷 Changer ma photo</button><input type="file" id="kdPhotoInput" accept="image/png,image/jpeg,image/webp" hidden><span id="kdPhotoMsg" style="color:#cbbfa5;font-size:.85rem"></span><div id="kdIdentity" style="color:#cbbfa5;font-size:.9rem;margin-top:6px"></div></div></div><p class="preview-note">⚠️ Aperçu local de votre espace client — ce n'est pas encore une vraie connexion : les données affichées viennent de cet appareil seulement (localStorage). Les vraies commandes, factures et téléchargements arriveront avec le backend sécurisé.</p>
+<div id="kdClientNav" style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0"></div><div id="kdClientBody"></div></div><script>
+const KD_SECTIONS=[["overview","Tableau de bord"],["orders","Mes commandes"],["services","Mes services"],["requests","Demandes de service"],["tracking","Suivi de commande"],["invoices","Factures"],["downloads","Téléchargements digitaux"],["profile","Profil"],["security","Sécurité du compte"],["logout","Déconnexion"]];
 const kdLocal=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(_){return d}};
 const kdEscC=v=>window.kdEscHtml?kdEscHtml(v):String(v??"").replace(/[&<>"']/g,"");
 function kdProfile(){return kdLocal("kd_profile",{})}
@@ -861,7 +861,7 @@ function kdSectionHTML(k){
  const empty=t=>`<p>${t}</p>`;
  const orderRows=a=>a.length?`<ul>${a.map(o=>`<li><strong>${kdEscC(o.ref||"Commande")}</strong> — statut : ${kdEscC(o.status||"awaiting_payment")} (en attente de paiement / unpaid)${o.total_usd!=null?` · $${kdEscC(o.total_usd)} · ≈ ${kdEscC(o.total_htg)} HTG`:o.price_htg!=null?` · ${kdEscC(Number(o.price_htg).toLocaleString("fr-FR"))} HTG`:""}</li>`).join("")}</ul>`:"";
  switch(k){
-  case "overview":return `<p>Résumé de votre compte (aperçu local).</p><p>🛒 Commandes locales : <strong>${orders.length+ad.length}</strong> · 🛠️ Demandes : <strong>${svc.length}</strong> · 🔔 Notifications : <strong>${notifs.length}</strong></p>${kdReferralHTML()}<p><a href="#services" onclick="document.getElementById('kdClientDash').hidden=true" style="color:#D4AF63">Voir le catalogue des services et produits</a></p>`;
+  case "overview":return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px"><div style="border:1px solid rgba(212,175,99,.5);border-radius:14px;padding:14px">🛒<h2 style="margin:6px 0">${orders.length+ad.length}</h2>Commandes</div><div style="border:1px solid rgba(212,175,99,.5);border-radius:14px;padding:14px">🛠️<h2 style="margin:6px 0">${svc.length}</h2>Demandes</div><div style="border:1px solid rgba(212,175,99,.5);border-radius:14px;padding:14px">⬇️<h2 style="margin:6px 0">0</h2>Téléchargements</div></div>${kdReferralHTML()}`;
   case "orders":return orders.length||ad.length?orderRows([...orders,...ad]):empty("Aucune commande pour le moment (0). Vos commandes apparaîtront ici, d'abord « en attente de paiement » tant que le paiement en ligne n'est pas branché.");
   case "services":return empty("Aucun service actif pour le moment (0). Après confirmation d'une commande, vos services en cours apparaîtront ici.")+`<p><a href="#services" onclick="document.getElementById('kdClientDash').hidden=true" style="color:#D4AF63">Explorer les services</a></p>`;
   case "requests":return svc.length?`<ul>${svc.map(o=>`<li><strong>${kdEscC(o.ref||"Demande")}</strong> — ${kdEscC(o.status||"awaiting_payment")}</li>`).join("")}</ul>`:empty("Aucune demande de service pour le moment (0). Remplissez le formulaire à l'intérieur d'un service pour créer une demande.");
@@ -885,7 +885,7 @@ window.kdInvoicePreview=function(ref){
 };
 window.kdSec=function(k){
  document.querySelectorAll("#kdClientNav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.sec===k?"true":"false"));
- const label=(KD_SECTIONS.find(x=>x[0]===k)||[k,k])[1];
+ const label=(KD_SECTIONS.find(x=>x[0]===k)||[k,k==="notifications"?"🔔 Notifications":k])[1];
  document.getElementById("kdClientBody").innerHTML=`<div style="background:#171410;border:1px solid rgba(212,175,99,.5);border-radius:16px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,.35)"><h3>${kdEscC(label)}</h3>${kdSectionHTML(k)}</div>`;
 };
 window.kdLogout=async function(){
@@ -901,11 +901,34 @@ window.kdReferralHTML=function(){const p=kdProfile(),code=kdReferralCode(),link=
 window.kdRenderIdentity=function(){const p=kdProfile(),el=document.getElementById("kdIdentity");if(el)el.innerHTML="ID : <strong>"+kdEscC(p.id||"aperçu local")+"</strong> · Code de référence : <strong>"+kdEscC(kdReferralCode())+"</strong>";
  const img=document.getElementById("kdAvatarImg"),fb=document.getElementById("kdAvatarFallback"),src=p.avatarUrl||localStorage.getItem("kd_avatar_local");
  if(img&&src){img.src=src;img.hidden=false;if(fb)fb.hidden=true}};
+
+window.kdMaybeReviewPrompt=function(){
+ const done=[...kdLocal("kd_orders",[]),...kdLocal("kd_ad_orders",[]),...kdLocal("kd_service_forms",[])].filter(o=>["delivered","completed","termine","terminée"].includes(String(o.status||"").toLowerCase()));
+ const rev=kdLocal("kd_reviews",[]),seen=kdLocal("kd_review_prompted",[]);
+ const target=done.find(o=>o.ref&&!rev.some(r=>r.ref===o.ref)&&!seen.includes(o.ref));
+ if(!target)return;
+ let box=document.getElementById("kdReviewPopup");
+ if(!box){box=document.createElement("div");box.id="kdReviewPopup";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:10000;display:grid;place-items:center;padding:16px";document.body.appendChild(box)}
+ let stars=0;
+ box.innerHTML=`<div style="background:#171410;color:#fff;border:1px solid #D4AF63;border-radius:18px;padding:20px;max-width:420px;width:100%"><h3 style="margin-top:0">⭐ Comment avez-vous trouvé le service ?</h3><p>Votre commande <strong>${kdEscC(target.ref)}</strong> est terminée. Donnez votre avis :</p><div id="kdPopStars" style="display:flex;gap:4px">${[1,2,3,4,5].map(n=>`<button type="button" data-star="${n}" aria-label="${n} étoile(s)" style="background:none;border:0;font-size:32px;color:#ffc531;cursor:pointer">☆</button>`).join("")}</div><textarea id="kdPopText" rows="3" placeholder="Votre avis sur le service…" style="width:100%;box-sizing:border-box;margin:10px 0;border-radius:10px;padding:10px"></textarea><p id="kdPopMsg" style="color:#cbbfa5"></p><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" id="kdPopSend" style="background:#D4AF63;color:#080706;border:0;border-radius:20px;padding:10px 18px;font-weight:700;cursor:pointer">Envoyer mon avis</button><button type="button" id="kdPopLater" style="background:transparent;color:#fff;border:1px solid #D4AF63;border-radius:20px;padding:10px 18px;cursor:pointer">Plus tard</button></div></div>`;
+ box.hidden=false;
+ box.querySelectorAll("[data-star]").forEach(b=>b.onclick=()=>{stars=+b.dataset.star;box.querySelectorAll("[data-star]").forEach(x=>x.textContent=+x.dataset.star<=stars?"★":"☆")});
+ const dismiss=()=>{try{const a=kdLocal("kd_review_prompted",[]);if(!a.includes(target.ref))a.push(target.ref);localStorage.setItem("kd_review_prompted",JSON.stringify(a))}catch(_){}box.hidden=true};
+ box.querySelector("#kdPopLater").onclick=dismiss;
+ box.querySelector("#kdPopSend").onclick=async()=>{
+  const msg=box.querySelector("#kdPopMsg"),text=box.querySelector("#kdPopText").value.trim();
+  if(!stars){msg.textContent="Choisissez une note en étoiles.";return}
+  if(/^\d+$/.test(String(target.ref))&&window.KD_API){try{const r=await KD_API.post("api/reviews.php",{order_id:+target.ref,rating:stars,body:text});
+   if(r.backend&&r.data&&r.data.ok){msg.textContent="Merci ! Avis envoyé : publication après vérification et modération.";setTimeout(dismiss,1200);return}
+   if(r.backend){msg.textContent="Avis refusé par le serveur : seuls les acheteurs vérifiés peuvent publier.";return}}catch(_){}}
+  try{const a=kdLocal("kd_reviews",[]);a.push({at:new Date().toISOString(),ref:target.ref,stars,text,status:"pending_moderation"});localStorage.setItem("kd_reviews",JSON.stringify(a))}catch(_){}
+  msg.textContent="Merci ! Avis enregistré : publication après vérification de l'achat et modération.";setTimeout(dismiss,1200)};
+};
 window.kdOpenClient=function(){
  try{if(!localStorage.getItem("kd_my_affiliate"))localStorage.setItem("kd_my_affiliate","KD-"+Math.random().toString(36).slice(2,7).toUpperCase())}catch(_){}
- const so=document.getElementById("kdStatOrders"),sd=document.getElementById("kdStatDownloads");
- if(so)so.textContent=kdLocal("kd_orders",[]).length+kdLocal("kd_ad_orders",[]).length;
- if(sd)sd.textContent="0";
+ const badge=document.getElementById("kdBellBadge");
+ const nCount=kdLocal("kd_orders",[]).length+kdLocal("kd_ad_orders",[]).length+kdLocal("kd_service_forms",[]).length+kdLocal("kd_reviews",[]).length;
+ if(badge){badge.textContent=nCount;badge.hidden=!nCount}
  document.getElementById("kdClientDash").hidden=false;
  document.querySelectorAll(".modal").forEach(m=>m.hidden=true);
  const p=kdProfile();
@@ -914,7 +937,7 @@ window.kdOpenClient=function(){
  const nav=document.getElementById("kdClientNav");
  nav.innerHTML=KD_SECTIONS.map(([k,label])=>`<button type="button" data-sec="${k}" aria-pressed="false" style="background:#171410;color:#fff;border:1px solid #D4AF63;border-radius:20px;padding:9px 14px;font-weight:600">${kdEscC(label)}</button>`).join("");
  nav.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>kdSec(b.dataset.sec)));
- kdRenderIdentity();kdSec("overview");
+ kdRenderIdentity();kdSec("overview");kdMaybeReviewPrompt();
 };
 </script><script>
 (function(){
@@ -1206,9 +1229,8 @@ async function loadRemote(){
   notifications:ok(res[2])?(res[2].data.notifications||[]):[],
   unread:ok(res[2])?(res[2].data.unread||0):0,
   invoices:ok(res[3])?(res[3].data.invoices||[]):[],files:files};
- var so=document.getElementById("kdStatOrders"),sd=document.getElementById("kdStatDownloads");
- if(so)so.textContent=orders.length;
- if(sd)sd.textContent=files.length;
+ var badge=document.getElementById("kdBellBadge");
+ if(badge&&window.KD_REMOTE){badge.textContent=window.KD_REMOTE.unread||"";badge.hidden=!window.KD_REMOTE.unread}
 }
 if(window.kdOpenClient){var _kdOpen=window.kdOpenClient;
  window.kdOpenClient=function(){_kdOpen();
