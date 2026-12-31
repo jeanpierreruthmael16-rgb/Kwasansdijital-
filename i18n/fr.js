@@ -1,7 +1,7 @@
 /* Kwasans Dijital i18n FR — 837 clés. Traduction à relire/valider par Rutho (non validée). */
 window.KD_I18N=window.KD_I18N||{};
 window.KD_I18N.fr={
- "Kwasans Dijital — Telefòn ou se boutik ou": "Kwasans Dijital — Telefòn ou se boutik ou",
+ "Kwasans Dijital — Telefòn ou se boutik ou": "Kwasans Dijital — Votre téléphone est votre boutique",
  "Accueil": "Accueil",
  "Services": "Services",
  "Produits": "Produits",
@@ -15,7 +15,7 @@ window.KD_I18N.fr={
  "HT": "HT",
  "PT": "PT",
  "Commencer": "Commencer",
- "⚡ Telefòn ou se boutik ou": "⚡ Telefòn ou se boutik ou",
+ "⚡ Telefòn ou se boutik ou": "⚡ Votre téléphone est votre boutique",
  "Services digitaux": "Services digitaux",
  "premium": "premium",
  "pour votre business.": "pour votre business.",
@@ -360,7 +360,7 @@ window.KD_I18N.fr={
  "). Écrivez-nous sur WhatsApp +509 4059 3573.": "). Écrivez-nous sur WhatsApp +509 4059 3573.",
  "📝 Message enregistré en aperçu local (pas encore envoyé au serveur). Pour une réponse rapide : WhatsApp +509 4059 3573 ou kwasansdijital@gmail.com.": "📝 Message enregistré en aperçu local (pas encore envoyé au serveur). Pour une réponse rapide : WhatsApp +509 4059 3573 ou kwasansdijital@gmail.com.",
  "Services digitaux premium pour votre business.": "Services digitaux premium pour votre business.",
- "Akèy": "Akèy",
+ "Akèy": "Accueil",
  "Sèvis": "Sèvis",
  "Sèvis dijital premium pou biznis ou.": "Sèvis dijital premium pou biznis ou.",
  "Gade sèvis yo": "Gade sèvis yo",
@@ -882,4 +882,10 @@ window.KD_I18N.fr={
  "🔒 Paiement confirmé en sécurité avant activation": "🔒 Paiement confirmé en sécurité avant activation",
  "Commande enregistrée en attente de paiement, confirmée en sécurité avant activation du service.": "Commande enregistrée en attente de paiement, confirmée en sécurité avant activation du service.",
  "Kreye, lanse, epi grandi biznis ou sou entènèt — sèvis dijital premium, piblisite ak solisyon pwofesyonèl.": "Créez, lancez et développez votre entreprise en ligne — services numériques premium, publicité et solutions professionnelles.",
+ "Explore Services →": "Explorer les services →",
+ "View Catalogue": "Voir le catalogue",
+ "Premium Digital": "Solutions numériques",
+ "Solutions": "premium",
+ "“Pi bon estrateji, plis rezilta.”": "“Meilleure stratégie, plus de résultats.”",
+ "Marketplace premium pou pwodui ak sèvis dijital.": "Marketplace premium pour produits et services digitaux.",
 };

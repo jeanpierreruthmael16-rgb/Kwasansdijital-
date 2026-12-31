@@ -1,7 +1,7 @@
 /* Kwasans Dijital i18n ES — 837 clés. Traduction à relire/valider par Rutho (non validée). */
 window.KD_I18N=window.KD_I18N||{};
 window.KD_I18N.es={
- "Kwasans Dijital — Telefòn ou se boutik ou": "Kwasans Dijital — Telefòn ou se boutik ou",
+ "Kwasans Dijital — Telefòn ou se boutik ou": "Kwasans Dijital — Tu teléfono es tu tienda",
  "Accueil": "Inicio",
  "Services": "Servicios",
  "Produits": "Productos",
@@ -15,7 +15,7 @@ window.KD_I18N.es={
  "HT": "HT",
  "PT": "PT",
  "Commencer": "Empezar",
- "⚡ Telefòn ou se boutik ou": "⚡ Telefòn ou se boutik ou",
+ "⚡ Telefòn ou se boutik ou": "⚡ Tu teléfono es tu tienda",
  "Services digitaux": "Servicios digitales",
  "premium": "premium",
  "pour votre business.": "para tu negocio.",
@@ -882,4 +882,10 @@ window.KD_I18N.es={
  "🔒 Paiement confirmé en sécurité avant activation": "🔒 Pago confirmado de forma segura antes de la activación",
  "Commande enregistrée en attente de paiement, confirmée en sécurité avant activation du service.": "Pedido registrado en espera de pago, confirmado de forma segura antes de activar el servicio.",
  "Kreye, lanse, epi grandi biznis ou sou entènèt — sèvis dijital premium, piblisite ak solisyon pwofesyonèl.": "Crea, lanza y haz crecer tu negocio en línea — servicios digitales premium, publicidad y soluciones profesionales.",
+ "Explore Services →": "Explora los servicios →",
+ "View Catalogue": "Ver el catálogo",
+ "Premium Digital": "Soluciones digitales",
+ "Solutions": "premium",
+ "“Pi bon estrateji, plis rezilta.”": "“Mejor estrategia, más resultados.”",
+ "Marketplace premium pou pwodui ak sèvis dijital.": "Marketplace premium de productos y servicios digitales.",
 };

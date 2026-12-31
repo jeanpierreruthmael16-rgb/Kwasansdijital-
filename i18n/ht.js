@@ -882,4 +882,10 @@ window.KD_I18N.ht={
  "🔒 Paiement confirmé en sécurité avant activation": "🔒 Peman konfime an sekirite anvan aktivasyon",
  "Commande enregistrée en attente de paiement, confirmée en sécurité avant activation du service.": "Kòmand anrejistre an atant peman, konfime an sekirite anvan sèvis la aktive.",
  "Kreye, lanse, epi grandi biznis ou sou entènèt — sèvis dijital premium, piblisite ak solisyon pwofesyonèl.": "Kreye, lanse, epi grandi biznis ou sou entènèt — sèvis dijital premium, piblisite ak solisyon pwofesyonèl.",
+ "Explore Services →": "Dekouvri sèvis yo →",
+ "View Catalogue": "Wè katalòg la",
+ "Premium Digital": "Solisyon dijital",
+ "Solutions": "premium",
+ "“Pi bon estrateji, plis rezilta.”": "“Pi bon estrateji, plis rezilta.”",
+ "Marketplace premium pou pwodui ak sèvis dijital.": "Marketplace premium pou pwodui ak sèvis dijital.",
 };
