@@ -1,6 +1,7 @@
 /* Kwasans Dijital i18n PT — 837 clés. Traduction à relire/valider par Rutho (non validée). */
 window.KD_I18N=window.KD_I18N||{};
 window.KD_I18N.pt={
+ "Bienvenue à KWASANS DIJITAL": "Bem-vindo à KWASANS DIJITAL",
  "Kwasans Dijital — Telefòn ou se boutik ou": "Kwasans Dijital — O seu telefone é a sua loja",
  "Accueil": "Início",
  "Services": "Serviços",
