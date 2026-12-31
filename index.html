@@ -711,7 +711,47 @@ const kdOldHtgFromUsd=n=>`<s class="kd-price-old kd-price-old--htg">${Math.round
 const kdFmtHtg=n=>Math.round(n).toLocaleString("fr-FR")+" HTG";
 const kdPromoHtg=p=>{const m=String(p.htgRange||"").replace(/[\s\u202f]/g,"").match(/\d+/);return m?+m[0]:Math.round(p.lo*RATE)};
 window.kdEscHtml=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const KD_SVC_ICONS={web:`<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M9 8l-2 2 2 2M15 8l2 2-2 2"/>`,
+const KD_SVC_ICONS={
+s0:`<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M7 15l3-3 3 3M10 12v6M17 15h1"/>`,
+s1:`<circle cx="9" cy="8" r="3"/><path d="M3.5 20c.8-3 2.8-4.5 5.5-4.5s4.7 1.5 5.5 4.5M16 5h5v14h-5"/>`,
+s2:`<path d="M4 21V5a2 2 0 012-2h8a2 2 0 012 2v16M2 21h20M8 7h2m4 0h2M8 11h2m4 0h2M10 21v-4h4v4"/>`,
+s3:`<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M8 10h.01M12 10h.01M16 10h.01"/>`,
+s4:`<circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.5a2 2 0 002 1.5h8.9a2 2 0 002-1.6L22 7H6"/>`,
+s5:`<path d="M4 17h16M5 17a7 7 0 0114 0M12 10V8M10 8h4M3 21h18"/>`,
+s6:`<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4m-5 9l2 2 4-4"/>`,
+s7:`<path d="M4 5h13v14H6a2 2 0 01-2-2V5zM17 9h3v8a2 2 0 01-2 2M7 9h6M7 13h6M7 17h4"/>`,
+s8:`<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18M15.5 16.5a3.5 3.5 0 11.8-4.2M16.5 9v3.5H13"/>`,
+s9:`<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18M7 7l2 8 2-6 2 6 2-8"/>`,
+s10:`<path d="M14.7 6.3a4.5 4.5 0 00-6 6L3 18v3h3l5.7-5.7a4.5 4.5 0 006-6L14 13l-3-3 3.7-3.7z"/>`,
+s11:`<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M7 13v-2m3 2V9m3 4V7"/>`,
+s14:`<path d="M6 2h9l5 5v15H6zM14 2v6h6"/><circle cx="11" cy="12" r="2.4"/><path d="M7.5 19c.7-2 2-3 3.5-3s2.8 1 3.5 3"/>`,
+s15:`<path d="M6 2h9l5 5v15H6zM14 2v6h6"/><path d="m12 10 1.2 2.4 2.6.4-1.9 1.9.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.9 2.6-.4L12 10z"/>`,
+s16:`<path d="M6 2h9l5 5v15H6zM14 2v6h6"/><path d="M8 14l2-5 2 3 2-3 2 5-4 4-4-4zM8 14h8"/>`,
+s17:`<path d="M6 2h9l5 5v15H6zM14 2v6h6"/><path d="M16.5 17a4 4 0 11.9-4.8M17.5 9v3.5H14"/>`,
+s18:`<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>`,
+s19:`<path d="M5 3h10l4 4v14H5zM15 3v4h4"/><path d="m7 15 4 3 4-3"/>`,
+s20:`<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V6a3 3 0 016 0v2M3 13h18M8 17l3-3 2 2 3-4"/>`,
+s21:`<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V7z"/><path d="m12 10 1 2 2.2.3-1.6 1.6.4 2.2-2-1.1-2 1.1.4-2.2L9.8 12.3 12 12l1-2z"/>`,
+s22:`<circle cx="9" cy="8" r="3"/><path d="M3.5 20c.8-3 2.8-4.5 5.5-4.5s4.7 1.5 5.5 4.5M16 4h5v16h-5M16 12h5"/>`,
+s23:`<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M6.5 15c.5-1.7 1.4-2.5 2.5-2.5s2 .8 2.5 2.5M14 8h3M14 12h3M7 18h10"/>`,
+s24:`<rect x="4" y="3" width="16" height="18" rx="2"/><path d="m6 8 6 4 6-4M7 17h10"/>`,
+s25:`<rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5.5 16c.5-1.5 1.4-2.2 2.5-2.2s2 .7 2.5 2.2M14 9h4M14 13h4"/>`,
+s26:`<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="m9 10 6-3v7l-6-2v-2zM9 12v4"/>`,
+s27:`<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L9 18M12 21l-2.5-2.5"/>`,
+s28:`<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><circle cx="12" cy="11" r="3.5"/><path d="M10.5 5h3"/>`,
+s29:`<path d="M6 2h9l5 5v15H6zM14 2v6h6"/><path d="M9 18v-4m3 4V9m3 9v-6"/>`,
+s30:`<path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2z"/><path d="M9 7h6M9 11h6M9 15h4"/>`,
+s31:`<rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/>`,
+s32:`<path d="M6 2h9l5 5v15H6zM14 2v6h6"/><path d="m9 15 2 2 4-5"/>`,
+s33:`<path d="M6 2h9l5 5v15H6zM14 2v6h6"/><path d="M9 17c2-4 4-1 6-4M15 17l2 2"/>`,
+s34:`<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M12 16v3m-4 2h8M7 13v-3m4 3V8m4 5v-4"/>`,
+s35:`<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9"/>`,
+s36:`<circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.7 10.8 6.6-3.6M8.7 13.2l6.6 3.6"/>`,
+s37:`<path d="m12 3 5 9-5 9-5-9 5-9z"/><circle cx="12" cy="12" r="2"/><path d="M7 12H3m18 0h-4"/>`,
+s38:`<rect x="2.5" y="5" width="19" height="14" rx="2"/><circle cx="8" cy="12" r="2.5"/><path d="M13 9h5M13 13h5M13 17h3"/>`,
+s39:`<path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6M9 16h3"/>`,
+s40:`<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="m9.5 8 2.5-1.5L14.5 8v5L12 14.5 9.5 13V8zM9.5 8l2.5 1.5 2.5-1.5M12 9.5v5"/>`,
+web:`<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>`,
 cv:`<circle cx="12" cy="8" r="3.2"/><path d="M5 20c1.4-3.2 4-4.6 7-4.6s5.6 1.4 7 4.6"/>`,
 templates:`<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/>`,
 design:`<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/>`,
@@ -719,11 +759,14 @@ cartes:`<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19
 ebooks:`<path d="M4 19.5A2.5 2.5 0 016.5 17H20V2H6.5A2.5 2.5 0 004 4.5v15z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/>`,
 audio:`<path d="M4 10v4h4l5 5V5L8 10H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/>`};
 function kdServiceVisual(p,mini){
- if(p.cat==="cartes")return `<div class="kd-svc-visual${mini?" kd-svc-visual--mini":""}" aria-hidden="true"><span class="kd-svc-logo kd-svc-logo--wide"><img src="assets/logos/visa-mastercard-amex-transparent.png" alt="" width="512" height="172" loading="lazy" decoding="async"></span></div>`;
- var ic=KD_SVC_ICONS[p.cat]||KD_SVC_ICONS.web;
- return `<div class="kd-svc-visual${mini?" kd-svc-visual--mini":""}" aria-hidden="true"><span class="kd-svc-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">${ic}</svg></span></div>`;
+ var cls="kd-svc-visual"+(mini?" kd-svc-visual--mini":"");
+ if(p.cat==="cartes")return `<div class="${cls}" aria-hidden="true"><span class="kd-svc-logo kd-svc-logo--wide"><img src="assets/logos/visa-mastercard-amex-transparent.png" alt="" width="512" height="172" loading="lazy" decoding="async"></span></div>`;
+ if(p.cat==="promo-tiktok")return `<div class="${cls} kd-promo-visual" aria-hidden="true"><img src="assets/logos/tiktok-transparent.png" alt="" width="256" height="256" loading="lazy" decoding="async"></div>`;
+ if(p.cat==="promo-meta")return `<div class="${cls} kd-promo-visual" aria-hidden="true"><img src="assets/logos/facebook-transparent.png" alt="" width="256" height="256" loading="lazy" decoding="async"><img src="assets/logos/instagram-transparent.png" alt="" width="256" height="256" loading="lazy" decoding="async"></div>`;
+ var ic=KD_SVC_ICONS[p.id]||KD_SVC_ICONS[p.cat]||KD_SVC_ICONS.web;
+ return `<div class="${cls}" aria-hidden="true"><span class="kd-svc-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false">${ic}</svg></span></div>`;
 }
-function cardHTML(p){var visual=p.htgOnly?(p.cat==="promo-tiktok"?`<div class="kd-promo-visual"><img src="assets/logos/tiktok-transparent.png" alt="TikTok" width="256" height="256" loading="lazy" decoding="async"></div>`:`<div class="kd-promo-visual"><img src="assets/logos/facebook-transparent.png" alt="Facebook" width="256" height="256" loading="lazy" decoding="async"><img src="assets/logos/instagram-transparent.png" alt="Instagram" width="256" height="256" loading="lazy" decoding="async"></div>`):kdServiceVisual(p);
+function cardHTML(p){var visual=kdServiceVisual(p);
 return `<article class="card${p.htgOnly?" card--promo":""}">
  ${visual}
  <div class="product__body"><span class="tag">${kdEscHtml(p.catName)}</span><h3>${kdEscHtml(p.name)}</h3>${p.desc?`<p class="muted small">${kdEscHtml(p.desc)}</p>`:""}
@@ -2754,5 +2797,20 @@ button:disabled,input:disabled,select:disabled,textarea:disabled{color:#cbbfa5!i
 .kd-svc-visual img,.kd-promo-visual img{
  background:transparent!important;background-color:transparent!important;background-image:none!important;
  border:0!important;box-shadow:none!important;object-fit:contain!important;filter:none!important}
+</style>
+<style id="kd-logos-originaux-services-2026-12-31">
+/* Chaque produit/service : logo original fourni pour les marques reelles,
+   icone vectorielle specifique sinon. Fond blanc, net, aucune deformation. */
+.kd-svc-visual,.kd-promo-visual{background:#FFFFFF!important;background-image:none!important;color:#141414!important}
+.kd-svc-logo{background:transparent!important;border:0!important;box-shadow:none!important;color:#141414!important}
+.kd-svc-logo svg{width:58px!important;height:58px!important;color:#141414!important;stroke:currentColor}
+.kd-svc-visual--mini .kd-svc-logo svg{width:30px!important;height:30px!important}
+.kd-svc-visual img,.kd-promo-visual img{object-fit:contain!important;object-position:center!important;border-radius:0!important;filter:none!important;image-rendering:auto}
+.kd-promo-visual{gap:18px!important;padding:18px!important}
+.kd-promo-visual img{width:auto!important;height:min(118px,82%)!important;max-width:42%!important}
+.kd-svc-visual--mini.kd-promo-visual{padding:5px!important;gap:3px!important}
+.kd-svc-visual--mini.kd-promo-visual img{height:42px!important;max-width:48%!important}
+.kd-svc-logo--wide{width:min(82%,320px)!important}
+.kd-svc-visual--mini .kd-svc-logo--wide{width:50px!important;padding:2px!important}
 </style>
 </body></html>
