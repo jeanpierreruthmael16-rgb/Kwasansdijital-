@@ -2997,4 +2997,81 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 @media(max-width:430px){.header .logo__img,.logo__img{height:64px!important;max-width:min(170px,46vw)!important;padding:4px!important}}
 @media(max-width:374px){.header .logo__img,.logo__img{height:58px!important;max-width:min(150px,44vw)!important}}
 </style>
+
+<style id="kd-bandeau-bienvenue-gras-italik-2026-12-31">
+/* Bandeau Bienvenue : gras + italique elegant (choix Rutho), texte agrandi
+   qui remplit toute la largeur de la barre sans espace vide, hauteur de
+   barre normale (46px desktop / 42px mobile) jamais depassee.
+   L'espacement des lettres est ajuste par le script ci-dessous selon la
+   largeur reelle et la langue choisie, pour remplir la barre a tout ecran. */
+.kd-topbanner{
+ height:46px!important;min-height:46px!important;max-height:46px!important;
+ padding:0 10px!important;box-sizing:border-box!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ overflow:hidden!important}
+.kd-topbanner__text{
+ display:inline-block!important;width:auto!important;max-width:100%!important;
+ white-space:nowrap!important;text-align:center!important;
+ font-family:Georgia,"Playfair Display","Times New Roman",serif!important;
+ font-style:italic!important;font-weight:800!important;
+ font-size:clamp(16px,4.9vw,28px)!important;line-height:1!important;
+ letter-spacing:.05em!important;text-transform:uppercase!important;
+ color:#171204!important;-webkit-text-fill-color:#171204!important;
+ animation:kd-banner-aller-retour 7s ease-in-out infinite alternate!important;
+ will-change:transform}
+/* Le texte remplit la barre : aller-retour reduit a un leger balancement,
+   sinon les bords seraient rognes. */
+@keyframes kd-banner-aller-retour{from{transform:translateX(-3px)}to{transform:translateX(3px)}}
+@media(max-width:640px){
+ .kd-topbanner{height:42px!important;min-height:42px!important;max-height:42px!important;padding:0 8px!important}
+}
+@media(prefers-reduced-motion:reduce){.kd-topbanner__text{animation:none!important}}
+</style>
+<script id="kd-bandeau-bienvenue-fit-2026-12-31">
+(function(){"use strict";
+/* Remplit la barre : ajuste l'espacement des lettres (et reduit la taille
+   si besoin) pour que le texte occupe toute la largeur, dans les 5 langues,
+   sans jamais depasser la hauteur normale de la barre. */
+var bar=null,txt=null,timer=null;
+function fit(){
+ if(!bar||!txt)return;
+ txt.style.letterSpacing="0px";
+ txt.style.fontSize="";
+ var pad=parseFloat(getComputedStyle(bar).paddingLeft)+parseFloat(getComputedStyle(bar).paddingRight);
+ var avail=bar.clientWidth-pad-6; /* 6px : balancement aller-retour +-3px */
+ if(avail<50)return;
+ var w=txt.scrollWidth;
+ if(w>avail&&w>0){
+  var fs=parseFloat(getComputedStyle(txt).fontSize)||16;
+  txt.style.fontSize=Math.max(13,Math.floor(fs*avail/w*10)/10)+"px";
+  w=txt.scrollWidth;
+ }
+ if(w>0&&w<avail){
+  /* n-1 intervalles entre lettres : les glyphes remplissent exactement
+     la largeur, sans espace vide a droite du a l'espacement final. */
+  var n=Math.max((txt.textContent||"").trim().length-1,1);
+  var ls=Math.min((avail-w)/n,34);
+  if(ls>0)txt.style.letterSpacing=ls.toFixed(2)+"px";
+ }
+}
+function schedule(){clearTimeout(timer);timer=setTimeout(fit,60)}
+function init(){
+ bar=document.querySelector(".kd-topbanner");
+ txt=document.querySelector(".kd-topbanner__text");
+ if(!bar||!txt)return;
+ fit();
+ window.addEventListener("resize",schedule,{passive:true});
+ window.addEventListener("orientationchange",schedule);
+ window.addEventListener("load",schedule);
+ var sel=document.getElementById("langSelect");
+ if(sel)sel.addEventListener("change",function(){setTimeout(fit,80)});
+ document.addEventListener("kd:langchange",function(){setTimeout(fit,80)});
+ if(window.MutationObserver){
+  new MutationObserver(schedule).observe(txt,{childList:true,characterData:true,subtree:true});
+ }
+ setTimeout(fit,350);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
 </body></html>
