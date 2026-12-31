@@ -416,6 +416,11 @@ img{max-width:100%}
 <a class="kd-cat-card" href="#ebooks"><span class="kd-cat-card__icon" aria-hidden="true">📚</span>Ebooks<span class="kd-cat-card__arrow">Découvrir →</span></a>
 <a class="kd-cat-card" href="#livres-audio"><span class="kd-cat-card__icon" aria-hidden="true">🎧</span>Livres audio<span class="kd-cat-card__arrow">Découvrir →</span></a>
 </nav>
+<div class="kd-home-search" role="search">
+<label class="kd-home-search__label" for="kdHomeSearch">Rechercher un service</label>
+<div class="kd-home-search__box"><span aria-hidden="true">🔍</span><input type="search" id="kdHomeSearch" placeholder="Tapez un service ou une catégorie…" autocomplete="off" aria-controls="kdSearchResults" aria-expanded="false"></div>
+<div class="kd-search-results" id="kdSearchResults" hidden aria-live="polite"></div>
+</div>
 </div></section>
 
 <section class="section" id="best-seller"><div class="container">
@@ -437,7 +442,7 @@ img{max-width:100%}
 <button class="chip" data-filter="promo-meta">Promotion Facebook + Instagram</button>
 <button class="chip" data-filter="promo-tiktok">Promotion TikTok</button>
 </div></div>
-<span id="produits"></span><h3 class="catalog-title">Services digitaux <span class="muted small">(prix USD, équivalent HTG en dessous)</span></h3><div class="grid grid--3" id="productGrid"></div>
+<p class="muted kd-catalog-hint" id="kdCatalogHint">Choisissez une catégorie ci-dessus ou utilisez la recherche pour afficher ses services.</p><span id="produits"></span><h3 class="catalog-title">Services digitaux <span class="muted small">(prix USD, équivalent HTG en dessous)</span></h3><div class="grid grid--3" id="productGrid"></div>
 <h3 class="catalog-title" id="promotions">Packages de promotion <span class="muted small">(prix HTG uniquement)</span></h3><div class="grid grid--3 promo-grid" id="promoGrid"></div>
 <h3 class="catalog-title" id="ebooks">Ebooks</h3><p class="muted">Catalogue en préparation : aucun ebook publié pour le moment. Après inscription, vos ebooks achetés apparaîtront dans votre dashboard, rubrique Téléchargements digitaux.</p>
 <h3 class="catalog-title" id="livres-audio">Livres audio</h3><p class="muted">Catalogue en préparation : aucun livre audio publié pour le moment. Après inscription, vos livres audio achetés apparaîtront dans votre dashboard, rubrique Téléchargements digitaux.</p>
@@ -1935,4 +1940,61 @@ items.forEach(function(el){io.observe(el)});
 @media(prefers-reduced-motion:reduce){.hero__video{display:none}.hero__poster{opacity:.85!important}}
 </style>
 <script id="kd-hero-video-js">document.addEventListener("DOMContentLoaded",function(){var v=document.querySelector(".hero__video"),p=document.querySelector(".hero__poster");if(!v)return;v.muted=true;v.setAttribute("muted","");function go(){var r=v.play&&v.play();if(r&&r.catch)r.catch(function(){})}v.addEventListener("canplay",function(){if(p)p.style.opacity="0";go()});v.addEventListener("playing",function(){if(p)p.style.opacity="0"});go();});</script>
+
+<style id="kd-home-search-style">
+.kd-home-search{max-width:760px;margin:1.6rem auto 0;position:relative;text-align:left}
+.kd-home-search__label{display:block;font-weight:800;margin:0 0 .5rem}
+.kd-home-search__box{display:flex;align-items:center;gap:.6rem;background:#fff;border:2px solid rgba(201,162,39,.75);border-radius:999px;padding:.35rem 1rem;box-shadow:0 12px 34px rgba(0,0,0,.22)}
+.kd-home-search__box input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:inherit;padding:.65rem 0;color:#101828}
+.kd-search-results{margin-top:.7rem;background:#fff;color:#101828;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.28);overflow:hidden;max-height:70vh;overflow-y:auto}
+.kd-search-group h3{margin:0;padding:.8rem 1rem .35rem;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:#8a6d14}
+.kd-search-item{display:flex;justify-content:space-between;gap:1rem;align-items:center;width:100%;text-align:left;background:#fff;border:0;border-top:1px solid #eef0f4;padding:.8rem 1rem;font:inherit;cursor:pointer;color:#101828}
+.kd-search-item:hover,.kd-search-item:focus{background:#f7f3e4}
+.kd-search-item small{display:block;color:#667085;margin-top:.15rem}
+.kd-search-price{font-weight:900;white-space:nowrap;color:#0a1f44}
+.kd-search-empty{padding:1rem;color:#475467}
+#services.kd-catalog-closed #productGrid,#services.kd-catalog-closed #promoGrid,#services.kd-catalog-closed .catalog-title{display:none}
+#services:not(.kd-catalog-closed) #kdCatalogHint{display:none}
+@media(max-width:640px){.kd-search-item{align-items:flex-start}.kd-search-price{font-size:.9rem}}
+</style>
+<script id="kd-home-search-js">
+(function(){
+"use strict";
+var input=document.getElementById("kdHomeSearch"),box=document.getElementById("kdSearchResults"),services=document.getElementById("services");
+if(!input||!box||typeof PRODUCTS==="undefined")return;
+function esc(v){return String(v==null?"":v).replace(/[&<>\"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function norm(v){return String(v||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function price(p){return p.htgOnly?p.htgRange:((p.lo===p.hi?"$"+p.lo:"à partir de $"+p.lo)+" · ≈ "+Math.round(p.lo*135).toLocaleString("fr-FR")+" G")}
+function openCategory(cat){
+ if(services)services.classList.remove("kd-catalog-closed");
+ var chip=document.querySelector('#filters [data-filter="'+cat+'"]');
+ if(chip)chip.click();
+ var old=document.getElementById("searchInput");if(old){old.value="";old.dispatchEvent(new Event("input",{bubbles:true}))}
+ if(services)services.scrollIntoView({behavior:"smooth",block:"start"});
+}
+if(services)services.classList.add("kd-catalog-closed");
+document.addEventListener("click",function(e){
+ var cat=e.target.closest&&e.target.closest("[data-kd-home-cat],#filters [data-filter],#kdCatsPanel a[data-cat]");
+ if(cat&&services)services.classList.remove("kd-catalog-closed");
+ var item=e.target.closest&&e.target.closest("[data-kd-search-cat]");
+ if(item){box.hidden=true;input.setAttribute("aria-expanded","false");openCategory(item.getAttribute("data-kd-search-cat"))}
+});
+input.addEventListener("input",function(){
+ var q=norm(input.value.trim());
+ if(q.length<2){box.hidden=true;input.setAttribute("aria-expanded","false");box.innerHTML="";return}
+ var hits=PRODUCTS.filter(function(p){return !p.hidden&&norm(p.name+" "+p.catName+" "+(p.desc||"")).indexOf(q)>-1});
+ box.hidden=false;input.setAttribute("aria-expanded","true");
+ if(!hits.length){box.innerHTML='<p class="kd-search-empty">Aucun service trouvé. Essayez un autre mot ou choisissez une catégorie ci-dessus.</p>';return}
+ var groups={},order=[];
+ hits.forEach(function(p){if(!groups[p.cat]){groups[p.cat]={name:p.catName,items:[]};order.push(p.cat)}groups[p.cat].items.push(p)});
+ box.innerHTML=order.map(function(cat){
+  var g=groups[cat];
+  return '<div class="kd-search-group"><h3>'+esc(g.name)+'</h3>'+g.items.slice(0,8).map(function(p){
+   return '<button type="button" class="kd-search-item" data-kd-search-cat="'+esc(p.cat)+'"><span><strong>'+esc(p.name)+'</strong><small>Voir dans la catégorie '+esc(g.name)+' →</small></span><span class="kd-search-price">'+esc(price(p))+'</span></button>';
+  }).join("")+'</div>';
+ }).join("");
+});
+input.addEventListener("keydown",function(e){if(e.key==="Escape"){box.hidden=true;input.setAttribute("aria-expanded","false")}});
+})();
+</script>
 </body></html>
