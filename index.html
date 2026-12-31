@@ -3207,12 +3207,12 @@ var IMG={};PACKS.forEach(function(p){IMG[p.id]=p.img});
 if(typeof PRODUCTS!=="undefined"){
  PACKS.forEach(function(p){
   if(!PRODUCTS.some(function(x){return x.id===p.id}))
-   PRODUCTS.push({id:p.id,cat:"templates",catName:"Templates",name:p.name,lo:p.lo,hi:p.hi,desc:p.desc,preview:true});
+   PRODUCTS.push({id:p.id,cat:"templates",catName:"Templates",name:p.name,lo:p.lo,hi:p.hi,desc:p.desc,preview:["tpl-cv-lettre","tpl-cv-5"].indexOf(p.id)<0});
  });
  /* 2 pakè ki te deja la : menm aperçu, fichye poko pare */
  PRODUCTS.forEach(function(p){
-  if(p.id==="s35"){p.preview=true;p.desc="Facture + devis + reçu + carte de visite + budget.";IMG[p.id]="modeles-documents.jpg"}
-  if(p.id==="s36"){p.preview=true;p.desc="20 posts + 10 stories prêts à personnaliser.";IMG[p.id]="modeles-publications.jpg"}
+  if(p.id==="s35"){p.preview=false;p.desc="Facture + devis + reçu + carte de visite + budget.";IMG[p.id]="modeles-documents.jpg"}
+  if(p.id==="s36"){p.preview=false;p.desc="20 posts + 10 stories prêts à personnaliser.";IMG[p.id]="modeles-publications.jpg"}
  });
 }
 var prevVisual=window.kdServiceVisual;
@@ -3242,7 +3242,7 @@ function note(){
  var has=list.querySelector(".kd-tpl-badge"),old=document.getElementById("kdTplNote");
  if(has&&!old){
   var d=document.createElement("div");d.id="kdTplNote";d.className="kd-tpl-note";
-  d.textContent="Aperçu des packs Templates : prix proposés, fichiers en préparation, aucun téléchargement pour le moment. Personnalisation en supplément : +10 $ à +20 $ (site web +50 $).";
+  d.textContent="Packs Templates vague 1 disponibles : CV + lettre, 5 CV + 2 lettres, démarrage business, réseaux sociaux. Autres packs en aperçu. Téléchargement dans votre espace client après paiement confirmé. Personnalisation en supplément : +10 $ à +20 $ (site web +50 $).";
   list.parentNode.insertBefore(d,list);
  }else if(!has&&old)old.remove();
 }
