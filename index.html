@@ -3139,4 +3139,58 @@ function init(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 </script>
+
+<style id="kd-images-categories-2026-12-31">
+/* Images fournies par Rutho : format normal 16/9, plein cadre sans deformation */
+.kd-cat-card__img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:14px;margin:0 0 .8rem;background:#0B1F3A}
+.kd-svc-visual--photo{padding:0!important;background:#0B1F3A!important}
+.kd-svc-visual--photo img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important;display:block}
+.kd-books-img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin:0 auto 1rem}
+</style>
+<script id="kd-images-categories-js-2026-12-31">
+(function(){"use strict";
+var A="assets/categories/";
+var CAT={web:"modeles-sites-web.jpg",cv:"creation-cv-lettres.jpg",templates:"modeles-documents.jpg",design:"logo-design.jpg",ebooks:"ebooks-audiobooks.jpg","livres-audio":"audiobooks.jpg"};
+var SVC={};
+["s0","s1","s2","s3","s4","s5","s6","s7","s8","s9","s10","s11"].forEach(function(id){SVC[id]="modeles-sites-web.jpg"});
+["s14","s15","s16","s17","s18","s19","s20","s21","s22","s24"].forEach(function(id){SVC[id]="creation-cv-lettres.jpg"});
+SVC.s23="modeles-cv.jpg";
+["s25","s29","s30","s31","s32","s33","s35"].forEach(function(id){SVC[id]="modeles-documents.jpg"});
+SVC.s34="modeles-presentations.jpg";
+SVC.s26="modeles-affiches.jpg";SVC.s39="modeles-affiches.jpg";
+["s27","s28","s36"].forEach(function(id){SVC[id]="modeles-publications.jpg"});
+["s37","s38","s40"].forEach(function(id){SVC[id]="logo-design.jpg"});
+var orig=window.kdServiceVisual;
+window.kdServiceVisual=function(p,mini){
+ var f=SVC[p.id];
+ if(!f)return orig(p,mini);
+ var cls="kd-svc-visual kd-svc-visual--photo"+(mini?" kd-svc-visual--mini":"");
+ return '<div class="'+cls+'" aria-hidden="true"><img src="'+A+f+'" alt="" width="1200" height="675" loading="lazy" decoding="async"></div>';
+};
+function init(){
+ document.querySelectorAll("[data-kd-home-cat]").forEach(function(card){
+  var f=CAT[card.getAttribute("data-kd-home-cat")];
+  if(!f||card.querySelector(".kd-cat-card__img"))return;
+  var img=document.createElement("img");img.className="kd-cat-card__img";img.src=A+f;img.alt="";img.loading="lazy";img.decoding="async";img.width=1200;img.height=675;
+  card.insertBefore(img,card.firstChild);
+ });
+ if(typeof render==="function")render();
+ if(typeof renderCart==="function")renderCart();
+ var grid=document.getElementById("bestSellerGrid");
+ if(grid&&typeof PRODUCTS!=="undefined"&&typeof cardHTML==="function"){
+  grid.innerHTML=["promo-meta-base","promo-tiktok-base","s2","s12","s15","s37"].map(function(id){return PRODUCTS.filter(function(x){return x.id===id&&!x.hidden})[0]}).filter(Boolean).map(cardHTML).join("");
+ }
+ var books=document.getElementById("kdBooksPanel"),title=document.getElementById("kdCategoryPanelTitle");
+ function bookImg(){
+  if(!books||books.hidden||books.querySelector(".kd-books-img"))return;
+  var t=title?title.textContent.toLowerCase():"";
+  var f=t.indexOf("audio")>-1?"audiobooks.jpg":"ebooks-audiobooks.jpg";
+  var img=document.createElement("img");img.className="kd-books-img";img.src=A+f;img.alt="";img.loading="lazy";img.width=1200;img.height=675;
+  books.insertBefore(img,books.firstChild);
+ }
+ if(books&&window.MutationObserver)new MutationObserver(bookImg).observe(books,{childList:true,attributes:true,attributeFilter:["hidden"]});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
 </body></html>
