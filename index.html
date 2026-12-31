@@ -3074,4 +3074,69 @@ function init(){
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 </script>
+<style id="kd-bandeau-bienvenue-roule-2026-12-31">
+/* Bandeau Bienvenue qui ROULE : defilement continu visible, gras + italique
+   conserve, barre toujours remplie (phrase repetee en boucle sans couture),
+   hauteur normale 46px desktop / 42px mobile jamais depassee. */
+.kd-topbanner{justify-content:flex-start!important;padding:0!important}
+.kd-topbanner__track{
+ display:flex!important;width:max-content!important;max-width:none!important;
+ align-items:center!important;will-change:transform;
+ animation:kd-banner-roule 18s linear infinite!important}
+.kd-topbanner__half{
+ display:flex!important;align-items:center!important;flex:0 0 auto!important}
+.kd-topbanner__text{
+ flex:0 0 auto!important;max-width:none!important;
+ letter-spacing:.06em!important;padding:0 1.4em!important;
+ animation:none!important}
+@keyframes kd-banner-roule{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){
+ .kd-topbanner__track{animation:none!important}
+}
+</style>
+<script id="kd-bandeau-bienvenue-roule-js-2026-12-31">
+(function(){"use strict";
+/* Construit la boucle : 2 moities identiques (2 phrases chacune), le
+   defilement de -50% reboucle sans saut et la barre reste pleine.
+   Les copies suivent le texte original au changement de langue. */
+function init(){
+ var bar=document.querySelector(".kd-topbanner");
+ var txt=document.querySelector(".kd-topbanner__text");
+ if(!bar||!txt||bar.querySelector(".kd-topbanner__track"))return;
+ txt.style.letterSpacing="";txt.style.fontSize="";
+ var track=document.createElement("div");
+ track.className="kd-topbanner__track";
+ var copies=[];
+ for(var h=0;h<2;h++){
+  var half=document.createElement("div");
+  half.className="kd-topbanner__half";
+  if(h===1)half.setAttribute("aria-hidden","true");
+  for(var i=0;i<2;i++){
+   var c;
+   if(h===0&&i===0){c=txt;}
+   else{
+    c=txt.cloneNode(true);
+    c.removeAttribute("data-i18n");
+    c.setAttribute("aria-hidden","true");
+    copies.push(c);
+   }
+   half.appendChild(c);
+  }
+  track.appendChild(half);
+ }
+ bar.appendChild(track);
+ function sync(){
+  var t=txt.textContent;
+  copies.forEach(function(c){if(c.textContent!==t)c.textContent=t;});
+ }
+ if(window.MutationObserver){
+  new MutationObserver(sync).observe(txt,{childList:true,characterData:true,subtree:true});
+ }
+ document.addEventListener("kd:langchange",function(){setTimeout(sync,90)});
+ var sel=document.getElementById("langSelect");
+ if(sel)sel.addEventListener("change",function(){setTimeout(sync,90)});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
 </body></html>
