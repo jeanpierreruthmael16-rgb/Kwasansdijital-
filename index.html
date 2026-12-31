@@ -1954,7 +1954,7 @@ if(bestBtn&&bestPanel){
 syncAuthBtn();setInterval(syncAuthBtn,1200);
 window.kdOpenAuthTabs=openAuth;
 })();
-</script><script src="i18n/fr.js?v=20261231-logo-lang1"></script><script src="i18n/en.js?v=20261231-logo-lang1"></script><script src="i18n/es.js?v=20261231-logo-lang1"></script><script src="i18n/pt.js?v=20261231-logo-lang1"></script><script src="i18n/ht.js?v=20261231-logo-lang1"></script><script src="i18n/i18n.js?v=20261231-logo-lang1"></script>
+</script><script src="i18n/fr.js?v=20261231-templates1"></script><script src="i18n/en.js?v=20261231-templates1"></script><script src="i18n/es.js?v=20261231-templates1"></script><script src="i18n/pt.js?v=20261231-templates1"></script><script src="i18n/ht.js?v=20261231-templates1"></script><script src="i18n/i18n.js?v=20261231-logo-lang1"></script>
 <script id="kd-i18n-exact-fallback">
 /* Traduction exacte menu/hero/slogan : sélecteurs précis, indépendante des dictionnaires.
    Corrige Akèy/Telefòn/Pi bon/Explore/View restés affichés en mode FR. */
@@ -3174,6 +3174,65 @@ function init(){
  if(books&&window.MutationObserver)new MutationObserver(bookImg).observe(books,{childList:true,attributes:true,attributeFilter:["hidden"]});
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
+</script>
+
+<style id="kd-pake-templates-style-2026-12-31">
+.kd-tpl-badge{display:inline-block;margin:.35rem 0;padding:.25rem .6rem;border:1px solid #D4A95A;border-radius:999px;color:#E8C97A;font-size:.85rem;font-weight:700}
+.kd-tpl-note{margin:0 0 1rem;padding:1rem 1.1rem;border:1px solid #D4A95A;border-radius:14px;background:#141414;color:#F5EFE0;font-size:1rem;line-height:1.5}
+.btn[disabled]{opacity:.65;cursor:not-allowed}
+</style>
+<script id="kd-pake-templates-js-2026-12-31">
+(function(){"use strict";
+/* Pakè Templates (lis 2026-12-31) : aperçu pou Rutho valide.
+   Fichye yo poko pare : pa gen telechajman, pa gen Ajouter/panye pou pakè sa yo. */
+var PACKS=[{"id": "tpl-cv-lettre", "name": "Pack CV + Lettre de motivation", "lo": 7, "hi": 7, "img": "modeles-cv.jpg", "desc": "1 modèle CV + 1 lettre, même style (Word + PDF)."}, {"id": "tpl-cv-5", "name": "Pack 5 modèles CV + 2 lettres", "lo": 12, "hi": 12, "img": "modeles-cv.jpg", "desc": "5 modèles CV + 2 lettres de motivation (Word + PDF)."}, {"id": "tpl-cv-10", "name": "Pack 10 modèles CV + 3 lettres", "lo": 19, "hi": 19, "img": "modeles-cv.jpg", "desc": "10 modèles CV + 3 lettres de motivation (Word + PDF)."}, {"id": "tpl-carriere", "name": "Pack Carrière", "lo": 15, "hi": 15, "img": "modeles-cv.jpg", "desc": "5 modèles CV + 2 lettres + checklist carrière."}, {"id": "tpl-docs-pro", "name": "Pack Business Pro — documents", "lo": 39, "hi": 39, "img": "modeles-documents.jpg", "desc": "Démarrage + proposition + contrat + rapport d'activité."}, {"id": "tpl-docs-complet", "name": "Pack Business Complet — documents", "lo": 49, "hi": 49, "img": "modeles-documents.jpg", "desc": "Tous les documents principaux de l'entreprise."}, {"id": "tpl-finances", "name": "Pack Finances", "lo": 29, "hi": 29, "img": "modeles-documents.jpg", "desc": "Budget + facture + devis + suivi stock + suivi dépenses."}, {"id": "tpl-posts-30", "name": "Pack 30 posts réseaux sociaux", "lo": 25, "hi": 25, "img": "modeles-publications.jpg", "desc": "30 posts prêts à personnaliser (1 mois de contenu)."}, {"id": "tpl-posts-60", "name": "Pack 60 posts + 20 stories", "lo": 39, "hi": 39, "img": "modeles-publications.jpg", "desc": "60 posts + 20 stories prêts à personnaliser."}, {"id": "tpl-local", "name": "Pack Business Local — réseaux sociaux", "lo": 29, "hi": 29, "img": "modeles-publications.jpg", "desc": "Posts + stories + flyer + carte de visite."}, {"id": "tpl-secteur", "name": "Pack réseaux sociaux par secteur", "lo": 25, "hi": 25, "img": "modeles-publications.jpg", "desc": "20 posts + 10 stories : restaurant, salon, boutique, église ou immobilier."}, {"id": "tpl-pres-3", "name": "Pack 3 thèmes de présentation", "lo": 29, "hi": 29, "img": "modeles-presentations.jpg", "desc": "3 thèmes de présentation (PowerPoint + Google Slides + PDF)."}, {"id": "tpl-pres-5", "name": "Pack 5 thèmes de présentation", "lo": 39, "hi": 39, "img": "modeles-presentations.jpg", "desc": "5 thèmes de présentation (PowerPoint + Google Slides + PDF)."}, {"id": "tpl-pres-complet", "name": "Pack Présentations Complet", "lo": 49, "hi": 49, "img": "modeles-presentations.jpg", "desc": "5 thèmes + graphiques + tableaux."}, {"id": "tpl-flyers-5", "name": "Pack 5 flyers / affiches", "lo": 25, "hi": 25, "img": "modeles-affiches.jpg", "desc": "5 modèles flyers ou affiches modifiables."}, {"id": "tpl-flyers-10", "name": "Pack 10 flyers / affiches", "lo": 39, "hi": 39, "img": "modeles-affiches.jpg", "desc": "10 modèles flyers ou affiches modifiables."}, {"id": "tpl-evenement", "name": "Pack Événement — affiches", "lo": 29, "hi": 29, "img": "modeles-affiches.jpg", "desc": "Affiche + flyer + post + story pour un événement."}, {"id": "tpl-commerce", "name": "Pack Commerce — affiches", "lo": 29, "hi": 29, "img": "modeles-affiches.jpg", "desc": "Soldes + produits + prix + livraison."}, {"id": "tpl-sites-3", "name": "Pack 3 modèles de site web", "lo": 79, "hi": 79, "img": "modeles-sites-web.jpg", "desc": "Landing page + portfolio + site business (HTML/CSS, sans installation)."}, {"id": "tpl-sites-5", "name": "Pack 5 modèles de site web", "lo": 119, "hi": 119, "img": "modeles-sites-web.jpg", "desc": "5 modèles de site HTML/CSS, sans installation."}];
+var IMG={};PACKS.forEach(function(p){IMG[p.id]=p.img});
+if(typeof PRODUCTS!=="undefined"){
+ PACKS.forEach(function(p){
+  if(!PRODUCTS.some(function(x){return x.id===p.id}))
+   PRODUCTS.push({id:p.id,cat:"templates",catName:"Templates",name:p.name,lo:p.lo,hi:p.hi,desc:p.desc,preview:true});
+ });
+ /* 2 pakè ki te deja la : menm aperçu, fichye poko pare */
+ PRODUCTS.forEach(function(p){
+  if(p.id==="s35"){p.preview=true;p.desc="Facture + devis + reçu + carte de visite + budget.";IMG[p.id]="modeles-documents.jpg"}
+  if(p.id==="s36"){p.preview=true;p.desc="20 posts + 10 stories prêts à personnaliser.";IMG[p.id]="modeles-publications.jpg"}
+ });
+}
+var prevVisual=window.kdServiceVisual;
+if(typeof prevVisual==="function")window.kdServiceVisual=function(p,mini){
+ var f=IMG[p.id]; if(!f)return prevVisual(p,mini);
+ var cls="kd-svc-visual kd-svc-visual--photo"+(mini?" kd-svc-visual--mini":"");
+ return '<div class="'+cls+'" aria-hidden="true"><img src="assets/categories/'+f+'" alt="" width="1200" height="675" loading="lazy" decoding="async"></div>';
+};
+var prevCard=window.cardHTML;
+if(typeof prevCard==="function")window.cardHTML=function(p){
+ var html=prevCard(p);
+ if(!p.preview)return html;
+ html=html.replace('<div class="stars-line">','<p class="kd-tpl-badge">Aperçu — en préparation</p><div class="stars-line">');
+ html=html.replace(/<button class="btn btn--primary" onclick="add\('[^']*'\)">[^<]*<\/button>/,
+  '<button class="btn btn--primary" type="button" disabled aria-disabled="true">Aperçu — en préparation</button>');
+ return html;
+};
+var prevAdd=window.add;
+if(typeof prevAdd==="function")window.add=function(id){
+ var p=(typeof PRODUCTS!=="undefined"?PRODUCTS:[]).filter(function(x){return x.id===id})[0];
+ if(p&&p.preview)return false;
+ return prevAdd.apply(this,arguments);
+};
+function note(){
+ var list=document.getElementById("kdCategoryList"),panel=document.getElementById("kdCategoryPanel");
+ if(!list||!panel||panel.hidden)return;
+ var has=list.querySelector(".kd-tpl-badge"),old=document.getElementById("kdTplNote");
+ if(has&&!old){
+  var d=document.createElement("div");d.id="kdTplNote";d.className="kd-tpl-note";
+  d.textContent="Aperçu des packs Templates : prix proposés, fichiers en préparation, aucun téléchargement pour le moment. Personnalisation en supplément : +10 $ à +20 $ (site web +50 $).";
+  list.parentNode.insertBefore(d,list);
+ }else if(!has&&old)old.remove();
+}
+var listEl=document.getElementById("kdCategoryList");
+if(listEl&&window.MutationObserver)new MutationObserver(note).observe(listEl,{childList:true});
+if(typeof render==="function")render();
 })();
 </script>
 </body></html>
