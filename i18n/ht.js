@@ -889,4 +889,7 @@ window.KD_I18N.ht={
  "Solutions": "premium",
  "“Pi bon estrateji, plis rezilta.”": "“Pi bon estrateji, plis rezilta.”",
  "Marketplace premium pou pwodui ak sèvis dijital.": "Marketplace premium pou pwodui ak sèvis dijital.",
+ "Confirmation sécurisée": "Konfimasyon sekirize",
+ "Qualité premium": "Kalite premium",
+ "Assistance WhatsApp": "Asistans WhatsApp",
 };

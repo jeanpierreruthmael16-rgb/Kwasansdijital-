@@ -889,4 +889,7 @@ window.KD_I18N.en={
  "Solutions": "Solutions",
  "“Pi bon estrateji, plis rezilta.”": "“Better strategy, more results.”",
  "Marketplace premium pou pwodui ak sèvis dijital.": "Premium marketplace for digital products and services.",
+ "Confirmation sécurisée": "Secure confirmation",
+ "Qualité premium": "Premium quality",
+ "Assistance WhatsApp": "WhatsApp support",
 };
