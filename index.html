@@ -619,8 +619,8 @@ img{max-width:100%}
 <div class="drawer" id="cartDrawer"><div class="drawer__box">
 <div class="drawer__head"><h3>Votre panier</h3><button class="icon-btn" id="closeCart">✕</button></div>
 <ul class="cart-list" id="cartList"></ul>
-<div class="drawer__foot"><div class="cart-total"><span>Total USD</span><strong id="cartTotal">$0</strong></div>
-<div class="cart-total small"><span>Équivalent HTG</span><span id="cartTotalHtg">0 G</span></div>
+<div class="drawer__foot"><div class="cart-total"><span>Total USD</span><span class="kd-price-line"><strong id="cartTotal">$0</strong><s class="kd-price-old" id="cartTotalOld" hidden></s></span></div>
+<div class="cart-total small"><span>Équivalent HTG</span><span class="kd-price-line kd-price-line--htg"><span id="cartTotalHtg">0 G</span><s class="kd-price-old kd-price-old--htg" id="cartTotalHtgOld" hidden></s></span></div>
 <div style="display:flex;gap:.4rem;margin:.5rem 0"><input id="promoCode" placeholder="Code promo / afilyasyon" style="flex:1;padding:.6rem;border-radius:10px"><button class="btn" id="promoApply">Aplike</button></div><p class="small" id="promoMsg"></p><button class="btn btn--primary" style="width:100%" id="checkoutBtn">Passer au checkout</button></div>
 </div></div>
 
@@ -668,6 +668,7 @@ img{max-width:100%}
 </form></div></div>
 <div class="modal" id="svcModal" hidden><div class="modal__box" style="max-height:92vh;overflow:auto">
 <div class="drawer__head"><h3 id="svcModalTitle">Formulaire</h3><button class="icon-btn" id="closeSvc">✕</button></div>
+<p class="kd-detail-price" id="svcModalPrice"></p>
 <div id="svcModalBody"></div></div></div>
 <div class="modal" id="loginModal" hidden><div class="modal__box">
 <div class="drawer__head"><h3>Se connecter</h3><button class="icon-btn" data-close="loginModal">✕</button></div><div class="kd-auth-tabs" role="tablist" aria-label="Connexion"><button type="button" role="tab" aria-selected="false" class="kd-auth-tab" data-kd-auth-tab="register">Inscription</button><button type="button" role="tab" aria-selected="true" class="kd-auth-tab is-active" data-kd-auth-tab="login">Se connecter</button></div>
@@ -703,6 +704,13 @@ const $=s=>document.querySelector(s);
 const usd=p=>p.lo===p.hi?"$"+p.lo:"à partir de $"+p.lo;
 const htg=n=>Math.round(n*RATE).toLocaleString("fr-FR")+" G";
 const htgRange=p=>p.lo===p.hi?"≈ "+htg(p.lo):"à partir de ≈ "+htg(p.lo);
+/* Prix barré d'affichage seulement : prix réel x 1,5. Jamais utilisé dans total(), panier payable ou checkout. */
+const kdOldPrice=n=>Math.round(n*1.5*100)/100;
+const kdFmtUsd=n=>"$"+(Number.isInteger(n)?n:n.toFixed(2));
+const kdOldUsd=n=>`<s class="kd-price-old">${kdFmtUsd(kdOldPrice(n))}</s>`;
+const kdOldHtgFromUsd=n=>`<s class="kd-price-old kd-price-old--htg">${Math.round(n*RATE*1.5).toLocaleString("fr-FR")} G</s>`;
+const kdFmtHtg=n=>Math.round(n).toLocaleString("fr-FR")+" HTG";
+const kdPromoHtg=p=>{const m=String(p.htgRange||"").replace(/[\s\u202f]/g,"").match(/\d+/);return m?+m[0]:Math.round(p.lo*RATE)};
 window.kdEscHtml=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const KD_SVC_ICONS={web:`<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M9 8l-2 2 2 2M15 8l2 2-2 2"/>`,
 cv:`<circle cx="12" cy="8" r="3.2"/><path d="M5 20c1.4-3.2 4-4.6 7-4.6s5.6 1.4 7 4.6"/>`,
@@ -721,7 +729,7 @@ return `<article class="card${p.htgOnly?" card--promo":""}">
  ${visual}
  <div class="product__body"><span class="tag">${kdEscHtml(p.catName)}</span><h3>${kdEscHtml(p.name)}</h3>${p.desc?`<p class="muted small">${kdEscHtml(p.desc)}</p>`:""}
  <div class="stars-line">☆☆☆☆☆ <span>Pas encore d'avis</span></div>
- <div class="product__foot"><span>${p.htgOnly?`<span class="price price--htg">${p.htgRange}</span>`:`<span class="price">${usd(p)}</span><span class="price-htg">${htgRange(p)}</span>`}</span>
+ <div class="product__foot"><span>${p.htgOnly?`<span class="kd-price-line"><span class="price price--htg">${p.htgRange}</span><s class="kd-price-old">${kdFmtHtg(kdPromoHtg(p)*1.5)}</s></span>`:`<span class="kd-price-line"><span class="price">${usd(p)}</span>${kdOldUsd(p.lo)}</span><span class="kd-price-line kd-price-line--htg"><span class="price-htg">${htgRange(p)}</span>${kdOldHtgFromUsd(p.lo)}</span>`}</span>
  <button class="btn btn--primary" onclick="add('${p.id}')">＋ Ajouter</button></div></div></article>`}
 function render(){
  const match=p=>!p.hidden&&(FILTER==="all"||p.cat===FILTER)&&(p.name+" "+p.catName+" "+(p.desc||"")).toLowerCase().includes(QUERY);
@@ -734,9 +742,12 @@ function total(){const t=CART.reduce((s,i)=>{const p=PRODUCTS.find(x=>x.id===i.i
 function renderCart(){
  $("#cartCount").textContent=CART.reduce((s,i)=>s+i.qty,0);
  $("#cartList").innerHTML=CART.length?CART.map(i=>{const p=PRODUCTS.find(x=>x.id===i.id);
-  return `<li class="cart-item">${kdServiceVisual(p,true)}<span>${kdEscHtml(p.name)} × ${i.qty}</span><span><strong>$${p.lo*i.qty}</strong> <button type="button" aria-label="Diminuer la quantité" onclick="kdQty('${i.id}',-1)">−</button> <button type="button" aria-label="Augmenter la quantité" onclick="kdQty('${i.id}',1)">＋</button> <button type="button" aria-label="Retirer du panier" onclick="removeItem('${i.id}')">✕</button></span></li>`}).join("")
+  return `<li class="cart-item">${kdServiceVisual(p,true)}<span>${kdEscHtml(p.name)} × ${i.qty}</span><span class="kd-cart-price"><span class="kd-price-line"><strong>${kdFmtUsd(p.lo*i.qty)}</strong>${kdOldUsd(p.lo*i.qty)}</span><span class="kd-price-line kd-price-line--htg"><span>${htg(p.lo*i.qty)}</span>${kdOldHtgFromUsd(p.lo*i.qty)}</span></span><span><button type="button" aria-label="Diminuer la quantité" onclick="kdQty('${i.id}',-1)">−</button> <button type="button" aria-label="Augmenter la quantité" onclick="kdQty('${i.id}',1)">＋</button> <button type="button" aria-label="Retirer du panier" onclick="removeItem('${i.id}')">✕</button></span></li>`}).join("")
   :'<li class="cart-empty">'+((window.KD_T||{}).empty||'Votre panier est vide.')+'</li>';
- $("#cartTotal").textContent="$"+total(); $("#cartTotalHtg").textContent=htg(total());
+ const kdT=total(); $("#cartTotal").textContent=kdFmtUsd(kdT); $("#cartTotalHtg").textContent=htg(kdT);
+ const kdTO=$("#cartTotalOld"),kdTHO=$("#cartTotalHtgOld");
+ if(kdTO){kdTO.textContent=kdFmtUsd(kdOldPrice(kdT));kdTO.hidden=!(kdT>0)}
+ if(kdTHO){kdTHO.textContent=Math.round(kdT*RATE*1.5).toLocaleString("fr-FR")+" G";kdTHO.hidden=!(kdT>0)}
 }
 function save(){localStorage.setItem("kd_cart2",JSON.stringify(CART));renderCart()}
 
@@ -744,6 +755,7 @@ const SVC_FORMS={web:0,cv:1,design:2,cartes:3};
 function openSvcForm(prod){const forms=document.querySelectorAll("#formulaires-services details");
  const d=forms[SVC_FORMS[prod.cat]]; if(d)d.open=true;
  $("#svcModalTitle").textContent=prod.name;
+ const kdDP=$("#svcModalPrice"); if(kdDP)kdDP.innerHTML=`<span class="kd-price-line"><span class="price">${usd(prod)}</span>${kdOldUsd(prod.lo)}</span><span class="kd-price-line kd-price-line--htg"><span class="price-htg">${htgRange(prod)}</span>${kdOldHtgFromUsd(prod.lo)}</span>`;
  const body=$("#svcModalBody"),cur=body.querySelector("form"),target=d?d.querySelector("form"):null;
  if(cur&&target&&cur!==target){const empty=[...forms].find(x=>!x.querySelector("form"));if(empty)empty.appendChild(cur)}
  if(target)body.appendChild(target);
@@ -759,7 +771,7 @@ function updatePackages(){const cat=PENDING_AD?PENDING_AD.cat:"promo-meta";
  const reachBase=[[16800,48300],[33600,98000],[50400,147000],[67200,196000],[77000,231000],[105000,301000],[119000,336000],[136000,384000]];
  $("#adPackage").innerHTML=prices.map((price,i)=>{const mult=$("#adDuration").value==="30"?4:1;
   const lo=reachBase[i][0]*mult, hi=reachBase[i][1]*mult;
-  return `<option value="${i+1}">Plan ${i+1} — ${price.toLocaleString("fr-FR")} HTG · pòte estime ${lo.toLocaleString("fr-FR")} – ${hi.toLocaleString("fr-FR")} moun</option>`}).join("");
+  return `<option value="${i+1}">Plan ${i+1} — ${price.toLocaleString("fr-FR")} HTG (barré ${kdFmtHtg(price*1.5)}) · pòte estime ${lo.toLocaleString("fr-FR")} – ${hi.toLocaleString("fr-FR")} moun</option>`}).join("");
  $("#adPackageInfo").textContent="Pri an HTG sèlman. Jesyon kanpay enkli (kreyasyon, targeting, optimizasyon, rapò)."}
 $("#adDuration").onchange=updatePackages;
 function add(id){if(!localStorage.getItem("kd_user")){$("#registerModal").hidden=false;return}localStorage.setItem("kd_cart_adds",(+localStorage.getItem("kd_cart_adds")||0)+1);const prod=PRODUCTS.find(x=>x.id===id);
@@ -768,7 +780,7 @@ function add(id){if(!localStorage.getItem("kd_user")){$("#registerModal").hidden
  const i=CART.find(x=>x.id===id);i?i.qty++:CART.push({id,qty:1});save();$("#cartDrawer").classList.add("open")}
 function openAdForm(prod){const tiktok=prod.cat==="promo-tiktok";
  $("#adModalTitle").textContent=tiktok?"Commande publicité TikTok":"Commande publicité Facebook & Instagram";
- $("#adPlanInfo").textContent=prod.name+" — "+prod.desc;
+ $("#adPlanInfo").innerHTML=kdEscHtml(prod.name)+" — "+kdEscHtml(prod.desc)+`<span class="kd-detail-price"><span class="kd-price-line"><span class="price price--htg">${prod.htgRange}</span><s class="kd-price-old">${kdFmtHtg(kdPromoHtg(prod)*1.5)}</s></span></span>`;
  $("#waObjective").style.display=tiktok?"none":"";
  if(tiktok)$("#waObjective input").checked=false;
  $("#followersLabel").textContent=tiktok?"Plus d'abonnés TikTok":"Plus d'abonnés Facebook / Instagram";
@@ -2480,5 +2492,15 @@ table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:to
 @media (min-width:1280px){.grid--3{grid-template-columns:repeat(3,minmax(0,1fr))!important}.kd-categories-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.kd-footer-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}.container{width:min(1240px,100% - 48px)!important}}
 @media (min-width:1600px){.container{width:min(1400px,100% - 64px)!important}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+<style id="kd-prix-barre-2026-12-30">
+/* Prix barré +50% : affichage seulement, checkout au prix réel */
+.kd-price-line{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.kd-price-line .price{display:inline}
+.kd-price-old{color:var(--kd-texte-2,#C9D6EA)!important;text-decoration:line-through!important;text-decoration-thickness:2px;font-weight:700;font-size:16px!important;line-height:1.4;white-space:nowrap}
+.kd-detail-price{display:grid;gap:.15rem;margin:.25rem 0 1rem}
+#adPlanInfo .kd-detail-price{margin:.5rem 0 0}
+.cart-item{flex-wrap:wrap}
+.kd-cart-price{display:grid;gap:.15rem}
 </style>
 </body></html>
