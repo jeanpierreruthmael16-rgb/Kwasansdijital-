@@ -391,7 +391,7 @@ img{max-width:100%}
 <source src="assets/video/hero.mp4" type="video/mp4"><!-- Vidéo libre de droits à déposer : assets/video/hero.mp4 (720p, < 5 Mo, muette). Poster de secours affiché si absente ou connexion lente. --></video>
 <div class="hero__overlay"></div><div class="container hero__inner">
 <span class="pill" data-i18n="⚡ Telefòn ou se boutik ou">⚡ Telefòn ou se boutik ou</span>
-<h1><span data-i18n="Premium Digital">Premium Digital</span> <span class="grad" data-i18n="Solutions">Solutions</span></h1>
+<h1 class="kd-hero-title" data-no-i18n><span class="kd-hero-title__main">Premium Digital</span> <span class="grad kd-hero-title__accent">Solutions</span></h1>
 <p class="hero__sub" data-i18n="Kreye, lanse, epi grandi biznis ou sou entènèt — sèvis dijital premium, piblisite ak solisyon pwofesyonèl.">Kreye, lanse, epi grandi biznis ou sou entènèt — sèvis dijital premium, piblisite ak solisyon pwofesyonèl.</p>
 <div class="hero__cta"><a href="#services" class="btn btn--outline btn--lg kd-hero-discover" data-i18n="Découvrir nos services">Découvrir nos services</a></div><p class="kd-footer-slogan" data-i18n="“Pi bon estrateji, plis rezilta.”">“Pi bon estrateji, plis rezilta.”</p>
 <div class="trust"><span>🔒 Paiement confirmé en sécurité avant activation</span><span>📱 MonCash / NatCash en HTG</span><span>💳 Visa / Mastercard en USD</span><span>⭐ Avis d'acheteurs vérifiés</span></div>
@@ -2933,6 +2933,53 @@ document.addEventListener("click",function(e){
  if(!e.target.closest||!e.target.closest("#nav"))close();
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+})();
+</script>
+
+<style id="kd-nav-tiroir-hero-logos-2026-12-31">
+/* Menu : jamais de rangee nav permanente, sur aucun ecran.
+   Le menu n'existe visuellement qu'en tiroir lateral, au clic hamburger (PC + mobile).
+   La langue reste en bas a gauche du header. */
+.header__inner{grid-template-areas:"left logo actions" "lang lang lang"!important}
+.header .nav:not(.open){display:none!important;visibility:hidden!important}
+.header .burger{display:inline-flex!important;align-items:center!important;justify-content:center!important}
+/* Hero : un seul titre, aucun doublon, retour a la ligne propre. */
+.hero h1.kd-hero-title{max-width:100%!important;text-wrap:balance;overflow-wrap:normal!important;word-break:normal!important}
+.hero h1.kd-hero-title span{display:inline!important}
+/* Logos promo Facebook/Instagram/TikTok : fond blanc, contain, carres,
+   aucun fond noir en pilule, aucune deformation (miniature panier incluse). */
+.kd-svc-visual,.kd-promo-visual{background:#FFFFFF!important;background-color:#FFFFFF!important;background-image:none!important}
+.kd-promo-visual{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:22px!important;padding:20px!important}
+.kd-promo-visual img,
+.kd-promo-visual img[src*="facebook"],
+.kd-promo-visual img[src*="instagram"],
+.kd-promo-visual img[src*="tiktok"]{
+ width:min(118px,38%)!important;height:auto!important;aspect-ratio:1/1!important;
+ max-width:38%!important;max-height:82%!important;flex:0 1 auto!important;
+ object-fit:contain!important;object-position:center!important;
+ background:transparent!important;background-color:transparent!important;background-image:none!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;filter:none!important}
+.kd-svc-visual--mini.kd-promo-visual{gap:4px!important;padding:5px!important}
+.kd-svc-visual--mini.kd-promo-visual img{width:min(42px,46%)!important;max-width:46%!important;max-height:90%!important}
+.kd-cat-card__logo,.kd-cat-card__logos img{background:#FFFFFF!important;object-fit:contain!important;border-radius:0!important;padding:2px!important}
+</style>
+<script id="kd-hero-title-js-2026-12-31">
+(function(){"use strict";
+/* Titre hero en 2 morceaux traduits une seule fois : aucun doublon possible. */
+var T={fr:["Solutions numériques","premium"],en:["Premium Digital","Solutions"],es:["Soluciones digitales","premium"],pt:["Soluções digitais","premium"],ht:["Solisyon dijital","premium"]};
+function lang(){var l=null;try{l=localStorage.getItem("kd_lang")}catch(e){}
+ var sel=document.getElementById("langSelect");if(sel&&sel.value)l=sel.value;
+ if(window.KD_I18N_ENGINE&&window.KD_I18N_ENGINE.getLang)l=window.KD_I18N_ENGINE.getLang();
+ return T[l]?l:"fr"}
+function apply(){var a=document.querySelector(".kd-hero-title__main"),b=document.querySelector(".kd-hero-title__accent");
+ if(!a||!b)return;var t=T[lang()];
+ if(a.textContent!==t[0])a.textContent=t[0];
+ if(b.textContent!==t[1])b.textContent=t[1];}
+function init(){apply();
+ var sel=document.getElementById("langSelect");
+ if(sel)sel.addEventListener("change",function(){setTimeout(apply,0)});
+ document.addEventListener("kd:langchange",apply);}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
 </script>
 </body></html>
