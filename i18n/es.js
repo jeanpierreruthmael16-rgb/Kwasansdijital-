@@ -881,4 +881,5 @@ window.KD_I18N.es={
  "Assistance": "Ayuda",
  "🔒 Paiement confirmé en sécurité avant activation": "🔒 Pago confirmado de forma segura antes de la activación",
  "Commande enregistrée en attente de paiement, confirmée en sécurité avant activation du service.": "Pedido registrado en espera de pago, confirmado de forma segura antes de activar el servicio.",
+ "Kreye, lanse, epi grandi biznis ou sou entènèt — sèvis dijital premium, piblisite ak solisyon pwofesyonèl.": "Crea, lanza y haz crecer tu negocio en línea — servicios digitales premium, publicidad y soluciones profesionales.",
 };

@@ -881,4 +881,5 @@ window.KD_I18N.en={
  "Commande enregistrée en attente de paiement, confirmée en sécurité avant activation du service.": "Order recorded as awaiting payment, securely confirmed before the service is activated.",
  "CV & Career": "CV & Career",
  "Graphic Design": "Graphic Design",
+ "Kreye, lanse, epi grandi biznis ou sou entènèt — sèvis dijital premium, piblisite ak solisyon pwofesyonèl.": "Create, launch, and grow your business online — premium digital services, advertising and professional solutions.",
 };
