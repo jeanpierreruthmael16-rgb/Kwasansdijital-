@@ -1995,4 +1995,17 @@ input.addEventListener("input",function(){
 input.addEventListener("keydown",function(e){if(e.key==="Escape"){box.hidden=true;input.setAttribute("aria-expanded","false")}});
 })();
 </script>
+<style id="kd-retrait-sous-categories">
+/* Sous Nos catégories : rien d'affiché au départ, seulement les cartes catégories.
+   Le catalogue réapparaît uniquement quand une catégorie/recherche est choisie. */
+#services .shop-tools,#services #kdCatalogHint{display:none!important}
+#services.kd-catalog-closed .catalog-title,#services.kd-catalog-closed #productGrid,#services.kd-catalog-closed #promoGrid,#services.kd-catalog-closed #ebooks+p,#services.kd-catalog-closed #livres-audio+p{display:none!important}
+#services .kd-categories-grid{margin-bottom:0}
+</style>
+<script id="kd-retrait-sous-categories-js">
+document.addEventListener("click",function(e){
+ var a=e.target.closest&&e.target.closest('a[href="#ebooks"],a[href="#livres-audio"]');
+ if(a){var s=document.getElementById("services");if(s)s.classList.remove("kd-catalog-closed");}
+});
+</script>
 </body></html>
