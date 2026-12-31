@@ -55,7 +55,7 @@
       var tail = (src.match(/\s*$/) || [""])[0];
       return lead + d[norm] + tail;
     }
-    if (current === "fr") return src;
+    /* FR aussi : remplacer les phrases sources HT/EN via le dictionnaire fr. */
     if (!longKeys) {
       longKeys = Object.keys(dict("fr")).filter(function (k) { return k.length >= 4; })
         .sort(function (a, b) { return b.length - a.length; });
@@ -87,7 +87,7 @@
       tagged.forEach(function (el) {
         if (excluded(el)) return;
         var key = el.getAttribute("data-i18n");
-        if (key) el.textContent = t(key);
+        if (key && el.textContent !== t(key)) el.textContent = t(key);
         var spec = el.getAttribute("data-i18n-attr");
         if (spec) spec.split(";").forEach(function (pair) {
           var p = pair.split(":");
