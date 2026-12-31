@@ -882,4 +882,10 @@ window.KD_I18N.en={
  "CV & Career": "CV & Career",
  "Graphic Design": "Graphic Design",
  "Kreye, lanse, epi grandi biznis ou sou entènèt — sèvis dijital premium, piblisite ak solisyon pwofesyonèl.": "Create, launch, and grow your business online — premium digital services, advertising and professional solutions.",
+ "Explore Services →": "Explore Services →",
+ "View Catalogue": "View Catalogue",
+ "Premium Digital": "Premium Digital",
+ "Solutions": "Solutions",
+ "“Pi bon estrateji, plis rezilta.”": "“Better strategy, more results.”",
+ "Marketplace premium pou pwodui ak sèvis dijital.": "Premium marketplace for digital products and services.",
 };
