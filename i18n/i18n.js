@@ -10,7 +10,17 @@
   var current = "fr";
   var applying = false;
 
-  function dict(lang) { return DICTS[lang] || {}; }
+  function dict(lang) { return (window.KD_I18N || DICTS)[lang] || {}; }
+  var loading = {};
+  function ensureDict(lang, done) {
+    if (dict(lang) && Object.keys(dict(lang)).length) { done(); return; }
+    if (loading[lang]) { loading[lang].push(done); return; }
+    loading[lang] = [done];
+    var sc = document.createElement("script");
+    sc.src = "i18n/" + lang + ".js?v=20261231-retrait-cat";
+    sc.onload = sc.onerror = function () { var q = loading[lang] || []; delete loading[lang]; q.forEach(function (f) { f(); }); };
+    document.head.appendChild(sc);
+  }
   function t(key) {
     var d = dict(current);
     if (Object.prototype.hasOwnProperty.call(d, key)) return d[key];
@@ -123,6 +133,7 @@
 
   function setLang(lang, save) {
     if (LANGS.indexOf(lang) < 0) lang = "fr";
+    if (!Object.keys(dict(lang)).length) { ensureDict(lang, function () { setLang(lang, save); }); return; }
     current = lang;
     document.documentElement.lang = lang;
     if (save !== false) { try { localStorage.setItem("kd_lang", lang); } catch (e) {} }
