@@ -1957,7 +1957,7 @@ if(bestBtn&&bestPanel){
 syncAuthBtn();setInterval(syncAuthBtn,1200);
 window.kdOpenAuthTabs=openAuth;
 })();
-</script><script>/* Vitesse: charger seulement FR + langue choisie/détectée; autres dictionnaires à la demande (moteur i18n). Aucun changement visible. */(function(){var L=["fr","en","es","pt","ht"],lang="fr";try{lang=localStorage.getItem("kd_lang")||""}catch(e){}if(L.indexOf(lang)<0){var ns=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"fr"];lang="fr";for(var i=0;i<ns.length;i++){var c=String(ns[i]||"").slice(0,2).toLowerCase();if(L.indexOf(c)>=0){lang=c;break}}}document.write('<script src="i18n/fr.js?v=20261231-payer1"><\/script>');if(lang!=="fr")document.write('<script src="i18n/'+lang+'.js?v=20261231-payer1"><\/script>');})();</script><script src="i18n/i18n.js?v=20261231-acces-sexe1"></script>
+</script><script>/* Vitesse: charger seulement FR + langue choisie/détectée; autres dictionnaires à la demande (moteur i18n). Aucun changement visible. */(function(){var L=["fr","en","es","pt","ht"],lang="fr";try{lang=localStorage.getItem("kd_lang")||""}catch(e){}if(L.indexOf(lang)<0){var ns=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"fr"];lang="fr";for(var i=0;i<ns.length;i++){var c=String(ns[i]||"").slice(0,2).toLowerCase();if(L.indexOf(c)>=0){lang=c;break}}}document.write('<script src="i18n/fr.js?v=20270101-sill1"><\/script>');if(lang!=="fr")document.write('<script src="i18n/'+lang+'.js?v=20270101-sill1"><\/script>');})();</script><script src="i18n/i18n.js?v=20261231-acces-sexe1"></script>
 <script id="kd-i18n-exact-fallback">
 /* Traduction exacte menu/hero/slogan : sélecteurs précis, indépendante des dictionnaires.
    Corrige Akèy/Telefòn/Pi bon/Explore/View restés affichés en mode FR. */
@@ -3654,6 +3654,114 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 document.addEventListener("kd:langchange",update);
 if(sel)sel.addEventListener("change",update);
 update();
+})();
+</script>
+
+<style id="kd-sill-forme-2027-01-01">
+/* Fom The Sill (referans Rutho): ba anle rechèch/ke/panye + katalog ki defile orizontal.
+   Fom selman: pri, sevis, video hero ak tout modifikasyon anvan yo pa chanje. */
+body{font-size:16px;line-height:1.55}
+.header__actions{display:flex;align-items:center;gap:2px}
+.kd-top-icon{position:relative;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:0;border-radius:50%;background:transparent;color:#F5EFE0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.kd-top-icon svg{width:23px;height:23px;display:block}
+.kd-top-icon:hover,.kd-top-icon:focus-visible{color:#D4A95A;outline:2px solid #D4A95A;outline-offset:1px}
+.kd-top-icon .kd-fav-count{position:absolute;top:2px;right:0;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:#D4A95A;color:#171204;font-size:11px;font-weight:800;line-height:18px;text-align:center}
+.kd-fav-count[hidden]{display:none!important}
+/* Katalog ki defile orizontal, menm fom ranje kat The Sill */
+#bestSellerGrid,#kdCategoryList{display:flex!important;overflow-x:auto;overflow-y:hidden;gap:14px;padding:4px 2px 16px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#D4A95A #141414}
+#bestSellerGrid::-webkit-scrollbar,#kdCategoryList::-webkit-scrollbar,.kd-categories-grid::-webkit-scrollbar,.kd-search-results::-webkit-scrollbar{height:6px}
+#bestSellerGrid::-webkit-scrollbar-thumb,#kdCategoryList::-webkit-scrollbar-thumb,.kd-categories-grid::-webkit-scrollbar-thumb,.kd-search-results::-webkit-scrollbar-thumb{background:#D4A95A;border-radius:999px}
+#bestSellerGrid>.card,#kdCategoryList>.card{flex:0 0 min(78vw,320px);scroll-snap-align:start}
+@media(min-width:1024px){#bestSellerGrid>.card,#kdCategoryList>.card{flex-basis:330px}}
+.kd-categories-grid{display:flex!important;overflow-x:auto;overflow-y:hidden;gap:12px;padding:4px 2px 14px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#D4A95A #141414}
+.kd-categories-grid>.kd-cat-card{flex:0 0 148px;scroll-snap-align:start}
+@media(min-width:768px){.kd-categories-grid>.kd-cat-card{flex-basis:176px}}
+.kd-scroll-nav{display:flex;justify-content:flex-end;gap:8px;margin:0 0 8px}
+.kd-scroll-nav button{width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;border:1px solid #D4A95A;background:#141414;color:#F5EFE0;font-size:20px;line-height:1;cursor:pointer}
+.kd-scroll-nav button:hover,.kd-scroll-nav button:focus-visible{background:#D4A95A;color:#171204;outline:none}
+/* Ke favori sou chak kat */
+.card{position:relative}
+.kd-fav-btn{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border-radius:50%;border:1px solid rgba(212,169,90,.65);background:rgba(11,11,11,.72);color:#F5EFE0;cursor:pointer;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent}
+.kd-fav-btn svg{width:21px;height:21px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+.kd-fav-btn[aria-pressed="true"]{color:#E5484D;border-color:#E5484D}
+.kd-fav-btn[aria-pressed="true"] svg{fill:#E5484D}
+.kd-fav-btn:focus-visible{outline:2px solid #D4A95A;outline-offset:2px}
+/* Pano rechèch / favori */
+.kd-search-panel{position:fixed;inset:0;z-index:10005;background:rgba(0,0,0,.66)}
+.kd-search-panel[hidden]{display:none!important}
+.kd-search-sheet{background:#0B0B0B;border-bottom:2px solid #D4A95A;padding:16px max(16px,env(safe-area-inset-left)) 20px;max-height:88dvh;overflow:auto;-webkit-overflow-scrolling:touch}
+.kd-search-row{display:flex;align-items:center;gap:10px;max-width:860px;margin:0 auto}
+.kd-search-box{flex:1;display:flex;align-items:center;gap:10px;background:#141414;border:1px solid #D4A95A;border-radius:999px;padding:0 16px;min-height:50px}
+.kd-search-box svg{flex:0 0 20px;width:20px;height:20px;color:#D4A95A}
+.kd-search-box input{flex:1;min-width:0;border:0;background:transparent;color:#F5EFE0;font:inherit;font-size:16px;padding:12px 0;outline:none}
+.kd-search-box input::placeholder{color:#D8D0BC}
+.kd-search-close{flex:0 0 44px;width:44px;height:44px;border-radius:50%;border:1px solid #D4A95A;background:#141414;color:#F5EFE0;font-size:18px;cursor:pointer}
+.kd-search-title{max-width:860px;margin:14px auto 4px;color:#F5EFE0;font-size:18px;font-weight:800}
+.kd-search-results{display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;padding:10px 2px 16px;max-width:1180px;margin:0 auto;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#D4A95A #141414}
+.kd-search-results>.card{flex:0 0 min(78vw,300px);scroll-snap-align:start}
+.kd-search-empty{max-width:860px;margin:10px auto;color:#D8D0BC;font-size:16px}
+@media(prefers-reduced-motion:reduce){#bestSellerGrid,#kdCategoryList,.kd-categories-grid,.kd-search-results{scroll-behavior:auto}}
+@media print{.kd-search-panel,.kd-scroll-nav,.kd-fav-btn{display:none!important}}
+</style>
+<script id="kd-sill-forme-js">
+(function(){
+"use strict";
+var HEART='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg>';
+var SEARCH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>';
+function lang(){var l="fr";try{l=localStorage.getItem("kd_lang")||document.documentElement.lang||"fr"}catch(e){}return (window.KD_I18N&&window.KD_I18N[l])?l:"fr"}
+function t(k){var d=(window.KD_I18N||{})[lang()]||{},f=(window.KD_I18N||{}).fr||{};return d[k]||f[k]||k}
+function favs(){try{var a=JSON.parse(localStorage.getItem("kd_favs")||"[]");return Array.isArray(a)?a:[]}catch(e){return[]}}
+function saveFavs(a){try{localStorage.setItem("kd_favs",JSON.stringify(a))}catch(e){}}
+var actions=document.querySelector(".header__actions"),cart=document.getElementById("cartBtn");
+if(!actions)return;
+var searchBtn=document.createElement("button");searchBtn.type="button";searchBtn.className="kd-top-icon";searchBtn.id="kdSearchBtn";searchBtn.innerHTML=SEARCH;
+var favBtn=document.createElement("button");favBtn.type="button";favBtn.className="kd-top-icon";favBtn.id="kdFavBtn";
+favBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg><span class="kd-fav-count" id="kdFavCount" hidden>0</span>';
+actions.insertBefore(searchBtn,cart||null);actions.insertBefore(favBtn,cart||null);
+var panel=document.createElement("div");panel.className="kd-search-panel";panel.id="kdSearchPanel";panel.hidden=true;
+panel.innerHTML='<div class="kd-search-sheet" role="dialog" aria-modal="true"><div class="kd-search-row"><label class="kd-search-box">'+SEARCH+'<input type="search" id="kdSearchInput" autocomplete="off" enterkeyhint="search"></label><button type="button" class="kd-search-close" id="kdSearchClose" aria-label="Fermer">✕</button></div><p class="kd-search-title" id="kdSearchTitle"></p><div class="kd-search-results" id="kdSearchResults"></div><p class="kd-search-empty" id="kdSearchEmpty" hidden></p></div>';
+document.body.appendChild(panel);
+var input=panel.querySelector("#kdSearchInput"),results=panel.querySelector("#kdSearchResults"),empty=panel.querySelector("#kdSearchEmpty"),title=panel.querySelector("#kdSearchTitle"),mode="search";
+function products(){return (typeof PRODUCTS!=="undefined")?PRODUCTS.filter(function(p){return !p.hidden}):[]}
+function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")}
+function renderCards(list,emptyText){results.innerHTML=(typeof cardHTML==="function")?list.map(cardHTML).join(""):"";empty.hidden=list.length>0;empty.textContent=emptyText;decorate(results)}
+function doSearch(){var q=norm(input.value.trim());title.textContent=t("Recherche");if(!q){renderCards(products().slice(0,12),"");return}
+ var list=products().filter(function(p){return norm(p.name+" "+p.catName+" "+(p.desc||"")).indexOf(q)>=0});
+ renderCards(list,t("Aucun service trouvé."))}
+function doFavs(){title.textContent=t("Favoris");var ids=favs(),list=products().filter(function(p){return ids.indexOf(p.id)>=0});
+ renderCards(list,t("Aucun favori pour le moment. Touchez le cœur d'un service pour l'ajouter ici."))}
+function open(m){mode=m;panel.hidden=false;document.body.style.overflow="hidden";input.value="";input.placeholder=t("Rechercher un service…");if(m==="fav")doFavs();else{doSearch();setTimeout(function(){input.focus()},30)}}
+function close(){panel.hidden=true;document.body.style.overflow=""}
+searchBtn.addEventListener("click",function(){open("search")});
+favBtn.addEventListener("click",function(){open("fav")});
+panel.querySelector("#kdSearchClose").addEventListener("click",close);
+panel.addEventListener("click",function(e){if(e.target===panel)close()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden)close()});
+input.addEventListener("input",function(){mode="search";doSearch()});
+function updateCount(){var n=favs().length,c=document.getElementById("kdFavCount");if(c){c.textContent=n;c.hidden=n===0}}
+function decorate(root){var cards=(root||document).querySelectorAll(".card");for(var i=0;i<cards.length;i++){(function(card){
+ if(card.querySelector(".kd-fav-btn"))return;var add=card.querySelector('button[onclick^="add("]');if(!add)return;
+ var m=/add\('([^']+)'\)/.exec(add.getAttribute("onclick")||"");if(!m)return;var id=m[1];
+ var b=document.createElement("button");b.type="button";b.className="kd-fav-btn";b.innerHTML=HEART;
+ function sync(){var on=favs().indexOf(id)>=0;b.setAttribute("aria-pressed",on?"true":"false");b.setAttribute("aria-label",t(on?"Retirer des favoris":"Ajouter aux favoris"))}
+ b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();var a=favs(),ix=a.indexOf(id);if(ix>=0)a.splice(ix,1);else a.push(id);saveFavs(a);updateCount();
+  var all=document.querySelectorAll(".kd-fav-btn");for(var j=0;j<all.length;j++)if(all[j].getAttribute("data-fav-id")===id){var on=a.indexOf(id)>=0;all[j].setAttribute("aria-pressed",on?"true":"false");all[j].setAttribute("aria-label",t(on?"Retirer des favoris":"Ajouter aux favoris"))}
+  if(mode==="fav"&&!panel.hidden)doFavs()});
+ b.setAttribute("data-fav-id",id);sync();card.appendChild(b)})(cards[i])}}
+function labels(){searchBtn.setAttribute("aria-label",t("Recherche"));favBtn.setAttribute("aria-label",t("Favoris"));input.placeholder=t("Rechercher un service…");
+ var all=document.querySelectorAll(".kd-fav-btn");for(var i=0;i<all.length;i++)all[i].setAttribute("aria-label",t(all[i].getAttribute("aria-pressed")==="true"?"Retirer des favoris":"Ajouter aux favoris"));
+ if(!panel.hidden){if(mode==="fav")doFavs();else doSearch()}}
+/* Flech defile katalog la */
+["bestSellerGrid","kdCategoryList"].forEach(function(id){var g=document.getElementById(id);if(!g||!g.parentNode)return;
+ var nav=document.createElement("div");nav.className="kd-scroll-nav";
+ nav.innerHTML='<button type="button" aria-label="‹">‹</button><button type="button" aria-label="›">›</button>';
+ g.parentNode.insertBefore(nav,g);
+ nav.children[0].addEventListener("click",function(){g.scrollBy({left:-Math.round(g.clientWidth*0.85),behavior:"smooth"})});
+ nav.children[1].addEventListener("click",function(){g.scrollBy({left:Math.round(g.clientWidth*0.85),behavior:"smooth"})})});
+var pending=false;
+if(window.MutationObserver){new MutationObserver(function(){if(pending)return;pending=true;setTimeout(function(){pending=false;decorate(document)},120)}).observe(document.body,{childList:true,subtree:true})}
+document.addEventListener("kd:langchange",labels);
+labels();updateCount();decorate(document);
 })();
 </script>
 </body></html>
