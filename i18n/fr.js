@@ -991,4 +991,9 @@ window.KD_I18N.fr={
  "Homme": "Homme",
  "Femme": "Femme",
  "Choisissez votre sexe.": "Choisissez votre sexe.",
+ "Favoris": "Favoris",
+ "Aucun favori pour le moment. Touchez le cœur d'un service pour l'ajouter ici.": "Aucun favori pour le moment. Touchez le cœur d'un service pour l'ajouter ici.",
+ "Aucun service trouvé.": "Aucun service trouvé.",
+ "Ajouter aux favoris": "Ajouter aux favoris",
+ "Retirer des favoris": "Retirer des favoris",
 };

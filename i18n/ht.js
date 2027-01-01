@@ -991,4 +991,9 @@ window.KD_I18N.ht={
  "Homme": "Gason",
  "Femme": "Fi",
  "Choisissez votre sexe.": "Chwazi sèks ou.",
+ "Favoris": "Favori",
+ "Aucun favori pour le moment. Touchez le cœur d'un service pour l'ajouter ici.": "Ou poko gen favori. Peze kè yon sèvis pou w ajoute l isit la.",
+ "Aucun service trouvé.": "Nou pa jwenn okenn sèvis.",
+ "Ajouter aux favoris": "Ajoute nan favori",
+ "Retirer des favoris": "Retire nan favori",
 };

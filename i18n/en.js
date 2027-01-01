@@ -991,4 +991,9 @@ window.KD_I18N.en={
  "Homme": "Male",
  "Femme": "Female",
  "Choisissez votre sexe.": "Choose your sex.",
+ "Favoris": "Favorites",
+ "Aucun favori pour le moment. Touchez le cœur d'un service pour l'ajouter ici.": "No favorites yet. Tap the heart on a service to add it here.",
+ "Aucun service trouvé.": "No service found.",
+ "Ajouter aux favoris": "Add to favorites",
+ "Retirer des favoris": "Remove from favorites",
 };

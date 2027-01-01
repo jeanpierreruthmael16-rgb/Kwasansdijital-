@@ -17,7 +17,7 @@
     if (loading[lang]) { loading[lang].push(done); return; }
     loading[lang] = [done];
     var sc = document.createElement("script");
-    sc.src = "i18n/" + lang + ".js?v=20261231-retrait-cat";
+    sc.src = "i18n/" + lang + ".js?v=20270101-sill1";
     sc.onload = sc.onerror = function () { var q = loading[lang] || []; delete loading[lang]; q.forEach(function (f) { f(); }); };
     document.head.appendChild(sc);
   }

@@ -991,4 +991,9 @@ window.KD_I18N.pt={
  "Homme": "Homem",
  "Femme": "Mulher",
  "Choisissez votre sexe.": "Escolha seu sexo.",
+ "Favoris": "Favoritos",
+ "Aucun favori pour le moment. Touchez le cœur d'un service pour l'ajouter ici.": "Ainda sem favoritos. Toque no coração de um serviço para adicioná-lo aqui.",
+ "Aucun service trouvé.": "Nenhum serviço encontrado.",
+ "Ajouter aux favoris": "Adicionar aos favoritos",
+ "Retirer des favoris": "Remover dos favoritos",
 };
