@@ -982,4 +982,13 @@ window.KD_I18N.ht={
  "Aperçu des packs Templates : prix proposés, fichiers en préparation, aucun téléchargement pour le moment. Personnalisation en supplément : +10 $ à +20 $ (site web +50 $).": "Aperçu pakè Templates yo : pri pwopoze, fichye an preparasyon, pa gen telechajman pou kounye a. Personnalisation anplis : +10 $ a +20 $ (sit web +50 $).",
  "Facture + devis + reçu + carte de visite + budget.": "Fakti + devi + resi + kat vizit + bidjè.",
  "20 posts + 10 stories prêts à personnaliser.": "20 posts + 10 stories pare pou personnaliser.",
+ "Accès à votre page": "Aksè ak paj ou a",
+ "Pour lancer votre publicité, donnez accès à votre page à notre compte. Cliquez sur le bouton ci-dessous pour ouvrir notre compte Facebook et nous donner accès. Si vous ne savez pas comment faire, cliquez sur le bouton Support et nous vous guiderons.": "Pou nou lanse piblisite w la, bay kont nou an aksè ak paj ou a. Peze bouton anba a pou louvri kont Facebook nou an epi ban nou aksè. Si w pa konn kijan pou w fè l, peze bouton Support la epi n ap gide w.",
+ "Donner accès à ma page": "Bay aksè ak paj mwen an",
+ "Support — je ne sais pas comment faire": "Support — m pa konn kijan pou m fè l",
+ "Sexe": "Sèks",
+ "Choisissez votre sexe": "Chwazi sèks ou",
+ "Homme": "Gason",
+ "Femme": "Fi",
+ "Choisissez votre sexe.": "Chwazi sèks ou.",
 };

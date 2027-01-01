@@ -982,4 +982,13 @@ window.KD_I18N.pt={
  "Aperçu des packs Templates : prix proposés, fichiers en préparation, aucun téléchargement pour le moment. Personnalisation en supplément : +10 $ à +20 $ (site web +50 $).": "Pré-visualização dos pacotes Templates: preços propostos, arquivos em preparação, sem download por enquanto. Personalização extra: +10 $ a +20 $ (site +50 $).",
  "Facture + devis + reçu + carte de visite + budget.": "Fatura + orçamento de venda + recibo + cartão de visita + orçamento.",
  "20 posts + 10 stories prêts à personnaliser.": "20 posts + 10 stories prontos para personalizar.",
+ "Accès à votre page": "Acesso à sua página",
+ "Pour lancer votre publicité, donnez accès à votre page à notre compte. Cliquez sur le bouton ci-dessous pour ouvrir notre compte Facebook et nous donner accès. Si vous ne savez pas comment faire, cliquez sur le bouton Support et nous vous guiderons.": "Para lançar sua publicidade, dê acesso à sua página à nossa conta. Clique no botão abaixo para abrir nossa conta do Facebook e nos dar acesso. Se não souber como fazer, clique no botão Suporte e nós o guiaremos.",
+ "Donner accès à ma page": "Dar acesso à minha página",
+ "Support — je ne sais pas comment faire": "Suporte — não sei como fazer",
+ "Sexe": "Sexo",
+ "Choisissez votre sexe": "Escolha seu sexo",
+ "Homme": "Homem",
+ "Femme": "Mulher",
+ "Choisissez votre sexe.": "Escolha seu sexo.",
 };

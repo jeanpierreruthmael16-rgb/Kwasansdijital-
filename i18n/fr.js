@@ -982,4 +982,13 @@ window.KD_I18N.fr={
  "Aperçu des packs Templates : prix proposés, fichiers en préparation, aucun téléchargement pour le moment. Personnalisation en supplément : +10 $ à +20 $ (site web +50 $).": "Aperçu des packs Templates : prix proposés, fichiers en préparation, aucun téléchargement pour le moment. Personnalisation en supplément : +10 $ à +20 $ (site web +50 $).",
  "Facture + devis + reçu + carte de visite + budget.": "Facture + devis + reçu + carte de visite + budget.",
  "20 posts + 10 stories prêts à personnaliser.": "20 posts + 10 stories prêts à personnaliser.",
+ "Accès à votre page": "Accès à votre page",
+ "Pour lancer votre publicité, donnez accès à votre page à notre compte. Cliquez sur le bouton ci-dessous pour ouvrir notre compte Facebook et nous donner accès. Si vous ne savez pas comment faire, cliquez sur le bouton Support et nous vous guiderons.": "Pour lancer votre publicité, donnez accès à votre page à notre compte. Cliquez sur le bouton ci-dessous pour ouvrir notre compte Facebook et nous donner accès. Si vous ne savez pas comment faire, cliquez sur le bouton Support et nous vous guiderons.",
+ "Donner accès à ma page": "Donner accès à ma page",
+ "Support — je ne sais pas comment faire": "Support — je ne sais pas comment faire",
+ "Sexe": "Sexe",
+ "Choisissez votre sexe": "Choisissez votre sexe",
+ "Homme": "Homme",
+ "Femme": "Femme",
+ "Choisissez votre sexe.": "Choisissez votre sexe.",
 };
