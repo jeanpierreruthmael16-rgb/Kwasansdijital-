@@ -577,7 +577,7 @@ img{max-width:100%}
 <p>Pri yo parèt an USD ak ekivalan HTG (to BRH 1 USD = 135 HTG), eksepte package piblisite yo ki an HTG sèlman. Peman MonCash ak NatCash fèt an HTG ; peman pa kat Visa/Mastercard fèt an USD, sou paj sekirize pasrèl peman an. Pa janm antre PIN ou, nimewo kat konplè, CVV oswa kòd OTP sou sit la.</p>
 <p>Kòmand la konfime sèlman apre peman an verifye bò sèvè. Dat livrezon an se administratè a ki asiyen l pou chak kòmand ; kliyan an wè dat estime a nan swivi kòmand li. Pou piblisite, kanpay la pa aktif toutotan peman an ak konfigirasyon an pa konfime.</p>
 <p>Kliyan an dwe bay enfòmasyon egzak nan fòm yo epi bay aksè otorize sèlman (Meta Business Manager oswa TikTok Ads Manager) — pa janm pataje modpas.</p>
-<h2 id="confidentialite" style="margin-top:2rem">Politique de confidentialité</h2><p>Données collectées : nom, e-mail, WhatsApp et pays à l'inscription ; détails de commande nécessaires au service. Aucun GPS, aucun champ sexe. Pays/devise peuvent être détectés de façon approximative par IP côté serveur, sans GPS, avec changement manuel possible. Les statistiques de fréquentation agrégées sont réservées à l’administration. Finalité : traiter commandes, support et livraison digitale. Durée : le temps nécessaire au service et aux obligations légales, puis suppression ou anonymisation. Droit de suppression : kwasansdijital@gmail.com. Aucune position GPS ni adresse précise n’est collectée ; les données personnelles des visiteurs ne sont jamais exposées publiquement.</p>
+<h2 id="confidentialite" style="margin-top:2rem">Politique de confidentialité</h2><p>Données collectées : nom, e-mail, WhatsApp et pays à l'inscription ; détails de commande nécessaires au service. Aucun GPS. Pays/devise peuvent être détectés de façon approximative par IP côté serveur, sans GPS, avec changement manuel possible. Les statistiques de fréquentation agrégées sont réservées à l’administration. Finalité : traiter commandes, support et livraison digitale. Durée : le temps nécessaire au service et aux obligations légales, puis suppression ou anonymisation. Droit de suppression : kwasansdijital@gmail.com. Aucune position GPS ni adresse précise n’est collectée ; les données personnelles des visiteurs ne sont jamais exposées publiquement.</p>
 <p>Nou kolekte sèlman enfòmasyon ki nesesè pou trete kòmand ou : non, email, nimewo WhatsApp, detay sèvis ou chwazi a ak enfòmasyon kanpay la si se piblisite. Nou pa vann done w bay pèsonn.</p>
 <p>Done w yo itilize pou : trete kòmand la, kontakte w sou WhatsApp oswa email, livre sèvis la, epi swiv kòmand ou. Nòt entèn administratè a pa janm parèt pou kliyan. Ou ka mande aksè, koreksyon oswa efasman done w yo nan kwasansdijital@gmail.com.</p>
 <h2 id="remboursement" style="margin-top:2rem">Politique de remboursement</h2>
@@ -643,10 +643,10 @@ img{max-width:100%}
 <label>Numéro WhatsApp *<input name="phone" type="tel" required placeholder="+509 …"></label>
 <label>Email<input name="email" type="email"></label>
 <fieldset><legend>Objectifs publicitaires (plusieurs choix possibles)</legend>
-<label id="waObjective"><input type="checkbox" name="objective" value="Messages WhatsApp"> Messages WhatsApp — recevoir plus de messages</label>
 <label><input type="checkbox" name="objective" value="Plus de vues"> Plus de vues</label>
 <label><input type="checkbox" name="objective" value="Plus de likes"> Plus de likes et d'engagement</label>
 <label id="followersWrap"><input type="checkbox" name="objective" value="Plus d'abonnés"> <span id="followersLabel">Plus d'abonnés Facebook / Instagram</span></label></fieldset>
+<fieldset><legend>Accès à votre page</legend><p class="muted small">Pour lancer votre publicité, donnez accès à votre page à notre compte. Cliquez sur le bouton ci-dessous pour ouvrir notre compte Facebook et nous donner accès. Si vous ne savez pas comment faire, cliquez sur le bouton Support et nous vous guiderons.</p><a class="btn btn--outline" style="width:100%;text-align:center" target="_blank" rel="noopener" href="https://www.facebook.com/profile.php?id=61577210061258&mibextid=ZbWKwL">Donner accès à ma page</a><a class="btn btn--primary" style="width:100%;text-align:center" target="_blank" rel="noopener" href="https://wa.me/50940593573?text=Bonjour%20Kwasans%20Dijital%2C%20je%20ne%20sais%20pas%20comment%20donner%20acc%C3%A8s%20%C3%A0%20ma%20page%2C%20pouvez-vous%20me%20guider%20%3F">Support — je ne sais pas comment faire</a></fieldset>
 <label>URL de la publication *<input name="url" type="url" required placeholder="https://…"></label>
 <label>Pays ciblé<input name="country" placeholder="Haïti"></label>
 <label>Département, ville, commune ou zone géographique exacte<input name="area" placeholder="Ex. Ouest, Port-au-Prince, Delmas"></label>
@@ -677,7 +677,7 @@ img{max-width:100%}
 <div class="modal" id="registerModal" hidden><div class="modal__box" style="max-height:92vh;overflow:auto">
 <div class="drawer__head"><h3>Créer un compte</h3><button class="icon-btn" data-close="registerModal">✕</button></div><div class="kd-auth-tabs" role="tablist" aria-label="Connexion"><button type="button" role="tab" aria-selected="true" class="kd-auth-tab is-active" data-kd-auth-tab="register">Inscription</button><button type="button" role="tab" aria-selected="false" class="kd-auth-tab" data-kd-auth-tab="login">Se connecter</button></div>
 <form class="form kd-auth-form" id="registerForm" novalidate><label>Prénom<input id="regFirst" name="firstName" required autocomplete="given-name" placeholder="Votre prénom"></label><label>Nom<input id="regLast" name="lastName" required autocomplete="family-name" placeholder="Votre nom"></label>
-<label>Pays<select id="regCountry" required><option value="">Choisissez votre pays</option></select></label>
+<label>Sexe<select id="regSex" name="sex" required><option value="">Choisissez votre sexe</option><option value="Homme">Homme</option><option value="Femme">Femme</option></select></label><label>Pays<select id="regCountry" required><option value="">Choisissez votre pays</option></select></label>
 
 <label>Numéro de téléphone<span style="display:flex;gap:.5rem"><select id="regArea" required style="max-width:45%"><option value="">Indicatif</option></select><input type="tel" id="regPhone" name="phone" required autocomplete="tel-national" placeholder="Votre numéro" style="flex:1"></span></label><label>Adresse e-mail<input type="email" id="regEmail" name="email" required autocomplete="email" placeholder="vous@exemple.com"></label>
 <label>Mot de passe<input type="password" id="regPass" name="password" required minlength="8" pattern="(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}" title="8 caractères minimum, avec 1 majuscule, 1 chiffre et 1 caractère spécial" autocomplete="new-password" placeholder="8+ caractères, 1 majuscule, 1 chiffre, 1 spécial"></label>
@@ -803,8 +803,6 @@ function add(id){if(!localStorage.getItem("kd_user")){$("#registerModal").hidden
 function openAdForm(prod){const tiktok=prod.cat==="promo-tiktok";
  $("#adModalTitle").textContent=tiktok?"Commande publicité TikTok":"Commande publicité Facebook & Instagram";
  $("#adPlanInfo").innerHTML=kdEscHtml(prod.name)+" — "+kdEscHtml(prod.desc)+`<span class="kd-detail-price"><span class="kd-price-line"><span class="price price--htg">${prod.htgRange}</span><s class="kd-price-old">${kdFmtHtg(kdPromoHtg(prod)*1.5)}</s></span></span>`;
- $("#waObjective").style.display=tiktok?"none":"";
- if(tiktok)$("#waObjective input").checked=false;
  $("#followersLabel").textContent=tiktok?"Plus d'abonnés TikTok":"Plus d'abonnés Facebook / Instagram";
  $("#adDuration").value="7"; updatePackages();
  $("#adModal").hidden=false}
@@ -1115,6 +1113,7 @@ window.kdOpenClient=function(){
   const checks=[
    ["regLast",v("regLast").length>=2,"Entrez votre nom (2 caractères minimum)."],
    ["regFirst",v("regFirst").length>=2,"Entrez votre prénom (2 caractères minimum)."],
+   ["regSex",!!v("regSex"),"Choisissez votre sexe."],
    ["regCountry",!!v("regCountry"),"Choisissez votre pays."],
    ["regArea",!!v("regArea"),"Choisissez l'indicatif téléphonique de votre pays."],
    ["regPhone",/^[0-9\s().-]{6,20}$/.test(v("regPhone"))&&v("regPhone").replace(/\D/g,"").length>=6,"Numéro de téléphone invalide (6 chiffres minimum, sans l'indicatif)."],
@@ -1124,10 +1123,10 @@ window.kdOpenClient=function(){
    ["regTerms",$("regTerms").checked,"Vous devez accepter les conditions générales et la politique de confidentialité."]
   ];
   for(const[id,valid,msg]of checks){if(!valid)return showErr(err,msg,$(id))}
-   const profile={referralUsed:(($("regReferral")||{}).value||"").trim().toUpperCase(),lastName:v("regLast"),firstName:v("regFirst"),country:v("regCountry"),phone:v("regArea")+" "+v("regPhone"),email:v("regEmail").toLowerCase()};
+   const profile={referralUsed:(($("regReferral")||{}).value||"").trim().toUpperCase(),lastName:v("regLast"),firstName:v("regFirst"),sex:v("regSex"),country:v("regCountry"),phone:v("regArea")+" "+v("regPhone"),email:v("regEmail").toLowerCase()};
    const btn=form.querySelector('[type="submit"]');if(btn)btn.disabled=true;
    try{
-    if(window.KD_API){const r=await KD_API.post("api/auth.php?action=register",{email:profile.email,password:$("regPass").value,first_name:profile.firstName,last_name:profile.lastName,phone:profile.phone,country_name:profile.country,referral_code:(($("regReferral")||{}).value||"").trim().toUpperCase(),accept_terms:true,locale:document.documentElement.lang||"fr"});
+    if(window.KD_API){const r=await KD_API.post("api/auth.php?action=register",{email:profile.email,password:$("regPass").value,first_name:profile.firstName,last_name:profile.lastName,sex:profile.sex,phone:profile.phone,country_name:profile.country,referral_code:(($("regReferral")||{}).value||"").trim().toUpperCase(),accept_terms:true,locale:document.documentElement.lang||"fr"});
      if(r.backend&&r.data&&r.data.ok){const u=r.data.user||{};
       try{localStorage.setItem("kd_profile",JSON.stringify({...profile,firstName:u.first_name||profile.firstName,lastName:u.last_name||profile.lastName,email:u.email||profile.email,id:u.id||null,referralCode:u.referral_code||null,referredCount:(u.referred_count!=null?u.referred_count:0),avatarUrl:u.avatar_url||null}));
        localStorage.setItem("kd_user","1");localStorage.setItem("kd_auth_mode","serveur")}catch(_){}
@@ -1952,7 +1951,7 @@ if(bestBtn&&bestPanel){
 syncAuthBtn();setInterval(syncAuthBtn,1200);
 window.kdOpenAuthTabs=openAuth;
 })();
-</script><script>/* Vitesse: charger seulement FR + langue choisie/détectée; autres dictionnaires à la demande (moteur i18n). Aucun changement visible. */(function(){var L=["fr","en","es","pt","ht"],lang="fr";try{lang=localStorage.getItem("kd_lang")||""}catch(e){}if(L.indexOf(lang)<0){var ns=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"fr"];lang="fr";for(var i=0;i<ns.length;i++){var c=String(ns[i]||"").slice(0,2).toLowerCase();if(L.indexOf(c)>=0){lang=c;break}}}document.write('<script src="i18n/fr.js?v=20261231-retrait-cat"><\/script>');if(lang!=="fr")document.write('<script src="i18n/'+lang+'.js?v=20261231-retrait-cat"><\/script>');})();</script><script src="i18n/i18n.js?v=20261231-vitesse1"></script>
+</script><script>/* Vitesse: charger seulement FR + langue choisie/détectée; autres dictionnaires à la demande (moteur i18n). Aucun changement visible. */(function(){var L=["fr","en","es","pt","ht"],lang="fr";try{lang=localStorage.getItem("kd_lang")||""}catch(e){}if(L.indexOf(lang)<0){var ns=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"fr"];lang="fr";for(var i=0;i<ns.length;i++){var c=String(ns[i]||"").slice(0,2).toLowerCase();if(L.indexOf(c)>=0){lang=c;break}}}document.write('<script src="i18n/fr.js?v=20261231-acces-sexe1"><\/script>');if(lang!=="fr")document.write('<script src="i18n/'+lang+'.js?v=20261231-retrait-cat"><\/script>');})();</script><script src="i18n/i18n.js?v=20261231-acces-sexe1"></script>
 <script id="kd-i18n-exact-fallback">
 /* Traduction exacte menu/hero/slogan : sélecteurs précis, indépendante des dictionnaires.
    Corrige Akèy/Telefòn/Pi bon/Explore/View restés affichés en mode FR. */
