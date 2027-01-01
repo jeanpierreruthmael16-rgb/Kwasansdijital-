@@ -630,7 +630,7 @@ img{max-width:100%}
 <button type="button" class="chip" data-method="natcash">NatCash · HTG</button>
 <button type="button" class="chip" data-method="carte">Visa / Mastercard · USD</button></div>
 <div id="checkoutSummary" class="checkout-summary"></div>
-<button class="btn btn--primary btn--lg" type="submit" style="width:100%">Confirmer la commande (en attente de paiement)</button>
+<button class="btn btn--primary btn--lg" type="submit" style="width:100%">Payer</button>
 <p class="muted small">Paiement en ligne pas encore actif sur cette version : la commande est enregistrée « en attente de paiement » (unpaid / awaiting payment), sans aucun débit. MonCash/NatCash en HTG, carte en USD quand le paiement sera branché côté serveur. Ne partagez jamais PIN, numéro de carte complet, CVV ou OTP.</p>
 <p class="form__ok" id="checkoutOk" hidden></p></form></div></div>
 
@@ -1952,7 +1952,7 @@ if(bestBtn&&bestPanel){
 syncAuthBtn();setInterval(syncAuthBtn,1200);
 window.kdOpenAuthTabs=openAuth;
 })();
-</script><script>/* Vitesse: charger seulement FR + langue choisie/détectée; autres dictionnaires à la demande (moteur i18n). Aucun changement visible. */(function(){var L=["fr","en","es","pt","ht"],lang="fr";try{lang=localStorage.getItem("kd_lang")||""}catch(e){}if(L.indexOf(lang)<0){var ns=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"fr"];lang="fr";for(var i=0;i<ns.length;i++){var c=String(ns[i]||"").slice(0,2).toLowerCase();if(L.indexOf(c)>=0){lang=c;break}}}document.write('<script src="i18n/fr.js?v=20261231-acces-sexe1"><\/script>');if(lang!=="fr")document.write('<script src="i18n/'+lang+'.js?v=20261231-retrait-cat"><\/script>');})();</script><script src="i18n/i18n.js?v=20261231-acces-sexe1"></script>
+</script><script>/* Vitesse: charger seulement FR + langue choisie/détectée; autres dictionnaires à la demande (moteur i18n). Aucun changement visible. */(function(){var L=["fr","en","es","pt","ht"],lang="fr";try{lang=localStorage.getItem("kd_lang")||""}catch(e){}if(L.indexOf(lang)<0){var ns=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"fr"];lang="fr";for(var i=0;i<ns.length;i++){var c=String(ns[i]||"").slice(0,2).toLowerCase();if(L.indexOf(c)>=0){lang=c;break}}}document.write('<script src="i18n/fr.js?v=20261231-payer1"><\/script>');if(lang!=="fr")document.write('<script src="i18n/'+lang+'.js?v=20261231-payer1"><\/script>');})();</script><script src="i18n/i18n.js?v=20261231-acces-sexe1"></script>
 <script id="kd-i18n-exact-fallback">
 /* Traduction exacte menu/hero/slogan : sélecteurs précis, indépendante des dictionnaires.
    Corrige Akèy/Telefòn/Pi bon/Explore/View restés affichés en mode FR. */
