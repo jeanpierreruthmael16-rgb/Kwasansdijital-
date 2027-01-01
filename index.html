@@ -354,7 +354,7 @@ img{max-width:100%}
 <style>.kd-cat-card__logo{width:44px;height:44px;object-fit:contain;border-radius:10px;background:var(--kd-fond);padding:4px}.kd-cat-card__logos{display:flex;gap:6px}.kd-cat-card__logos img{width:34px;height:34px;object-fit:contain;border-radius:8px;background:var(--kd-fond);padding:3px}</style><style id="kd-nos-categories">.kd-cat-card__badge{display:grid;place-items:center;width:56px;height:56px;border-radius:16px;background:linear-gradient(145deg,var(--kd-nuit),var(--kd-bleu));color:var(--kd-vert);border:1px solid color-mix(in srgb,var(--kd-vert) 55%,transparent);box-shadow:0 10px 24px color-mix(in srgb,var(--kd-nuit) 25%,transparent)}.kd-cat-card__badge svg{width:28px;height:28px}#services .kd-categories__head h2{color:var(--kd-nuit)}#services .kd-categories__head p{color:color-mix(in srgb,var(--kd-nuit) 72%,var(--kd-fond))}#services .kd-categories-grid{margin-bottom:1.8rem}</style></head><body>
 <div class="kd-topbanner" role="banner" aria-label="Bienvenue"><span class="kd-topbanner__text" data-i18n="Bienvenue à KWASANS DIJITAL">Bienvenue à KWASANS DIJITAL</span></div>
 <header class="header"><div class="container header__inner">
-<div class="header__left"><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button><button class="icon-btn" id="accountIcon" aria-label="Compte" style="font-size:1.3rem">👤</button></div><a href="#accueil" class="logo"><img class="logo__img" src="assets/logos/kd-logo-transparent.png" alt="Logo Kwasans Dijital" width="256" height="256" decoding="async"></a>
+<div class="header__left"><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button></div><a href="#accueil" class="logo kd-logo-slot" aria-label="Kwasans Dijital — Accueil"><img class="kd-logo-senp" src="assets/logos/kwasans-dijital-logo-senp.png" alt="Kwasans Dijital" width="560" height="212" decoding="async"></a>
 <nav class="nav" id="nav" aria-label="Menu principal">
 <a href="#accueil" data-i18n="Akèy">Akèy</a><a href="#services" data-i18n="Boutik">Boutik</a>
 <div class="kd-cats"><button type="button" class="kd-cats__btn" id="kdCatsBtn" aria-expanded="false" aria-haspopup="true">Catégories</button>
@@ -387,7 +387,7 @@ img{max-width:100%}
 </div></div>
 <!-- menu: Commencer deplie dans le menu Inscription / Se connecter (comme Categories); connecte = Se deconnecter, non connecte = Se connecter -->
 </nav>
-<div class="header__actions"><button class="btn btn--ghost icon-btn" id="cartBtn" aria-label="Ouvrir le panier">🛒 <span class="badge" id="cartCount">0</span></button></div><div class="header__lang"><span class="kd-lang" data-no-i18n><span class="kd-lang__globe" aria-hidden="true">◎</span><select id="langSelect" aria-label="Langue"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="ht">Kreyòl ayisyen</option><option value="pt">Português</option></select><span class="kd-lang__arrow" aria-hidden="true">⌄</span></span></div></div></header>
+<div class="header__actions"><button class="kd-top-icon kd-cart-btn" id="cartBtn" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 4h2l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h8.9a1.5 1.5 0 0 0 1.5-1.2L21 8H6"/><circle cx="10" cy="21" r="1"/><circle cx="18" cy="21" r="1"/></svg><span class="badge kd-cart-count" id="cartCount">0</span></button></div><div class="header__lang"><span class="kd-lang" data-no-i18n><span class="kd-lang__globe" aria-hidden="true">◎</span><select id="langSelect" aria-label="Langue"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="ht">Kreyòl ayisyen</option><option value="pt">Português</option></select><span class="kd-lang__arrow" aria-hidden="true">⌄</span></span></div></div></header>
 
 <section class="hero" id="accueil">
 <img class="hero__poster" src="assets/video/hero-poster.jpg?v=20270101-v2" alt="" aria-hidden="true" width="736" height="414" fetchpriority="high" decoding="async">
@@ -3717,7 +3717,7 @@ if(!actions)return;
 var searchBtn=document.createElement("button");searchBtn.type="button";searchBtn.className="kd-top-icon";searchBtn.id="kdSearchBtn";searchBtn.innerHTML=SEARCH;
 var favBtn=document.createElement("button");favBtn.type="button";favBtn.className="kd-top-icon";favBtn.id="kdFavBtn";
 favBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 20.7C6.4 16.9 3 13.6 3 9.9 3 7.2 5 5 7.6 5c1.7 0 3.4.9 4.4 2.4C13 5.9 14.7 5 16.4 5 19 5 21 7.2 21 9.9c0 3.7-3.4 7-9 10.8z"/></svg><span class="kd-fav-count" id="kdFavCount" hidden>0</span>';
-actions.insertBefore(searchBtn,cart||null);actions.insertBefore(favBtn,cart||null);
+actions.insertBefore(searchBtn,cart||null);
 var panel=document.createElement("div");panel.className="kd-search-panel";panel.id="kdSearchPanel";panel.hidden=true;
 panel.innerHTML='<div class="kd-search-sheet" role="dialog" aria-modal="true"><div class="kd-search-row"><label class="kd-search-box">'+SEARCH+'<input type="search" id="kdSearchInput" autocomplete="off" enterkeyhint="search"></label><button type="button" class="kd-search-close" id="kdSearchClose" aria-label="Fermer">✕</button></div><p class="kd-search-title" id="kdSearchTitle"></p><div class="kd-search-results" id="kdSearchResults"></div><p class="kd-search-empty" id="kdSearchEmpty" hidden></p></div>';
 document.body.appendChild(panel);
@@ -3739,7 +3739,7 @@ panel.addEventListener("click",function(e){if(e.target===panel)close()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!panel.hidden)close()});
 input.addEventListener("input",function(){mode="search";doSearch()});
 function updateCount(){var n=favs().length,c=document.getElementById("kdFavCount");if(c){c.textContent=n;c.hidden=n===0}}
-function decorate(root){var cards=(root||document).querySelectorAll(".card");for(var i=0;i<cards.length;i++){(function(card){
+function decorate(root){return;var cards=(root||document).querySelectorAll(".card");for(var i=0;i<cards.length;i++){(function(card){
  if(card.querySelector(".kd-fav-btn"))return;var add=card.querySelector('button[onclick^="add("]');if(!add)return;
  var m=/add\('([^']+)'\)/.exec(add.getAttribute("onclick")||"");if(!m)return;var id=m[1];
  var b=document.createElement("button");b.type="button";b.className="kd-fav-btn";b.innerHTML=HEART;
@@ -3764,4 +3764,24 @@ document.addEventListener("kd:langchange",labels);
 labels();updateCount();decorate(document);
 })();
 </script>
+<style id="kd-header-rechech-panye-2027-01-01">
+/* Header: kont kliyan retire, logo retire (espas pare), ke retire.
+   Selman ba rechech + panye, menm kote, menm dimansyon, menm koulè, san kare/kad. */
+.header__actions{display:flex!important;align-items:center!important;gap:2px!important}
+.header__actions .kd-top-icon,.header__actions #kdSearchBtn,.header__actions #cartBtn{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important;color:#F5EFE0!important;-webkit-text-fill-color:#F5EFE0!important;position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important;-webkit-tap-highlight-color:transparent}
+.header__actions .kd-top-icon svg,.header__actions #kdSearchBtn svg,.header__actions #cartBtn svg{width:23px!important;height:23px!important;display:block!important;flex:0 0 23px}
+.header__actions .kd-top-icon:hover,.header__actions .kd-top-icon:focus-visible{color:#D4A95A!important;-webkit-text-fill-color:#D4A95A!important;outline:2px solid #D4A95A!important;outline-offset:1px}
+.header__actions #cartCount{position:absolute!important;top:2px!important;right:0!important;min-width:18px!important;height:18px!important;padding:0 4px!important;border:0!important;border-radius:999px!important;background:#D4A95A!important;color:#171204!important;-webkit-text-fill-color:#171204!important;font-size:11px!important;font-weight:800!important;line-height:18px!important;text-align:center!important}
+.kd-logo-slot{display:block;width:clamp(96px,28vw,180px);height:56px;flex:0 1 auto}
+@media(max-width:430px){.kd-logo-slot{height:48px}}
+.kd-fav-btn,#kdFavBtn{display:none!important}
+@media print{.header__actions{display:none!important}}
+</style>
+<style id="kd-nouvo-logo-senp-2027-01-01">
+/* Nouvo logo senp Rutho, optimize pou ba anle: plak blan lizib sou fon nwa, san defomasyon */
+.kd-logo-slot{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:auto!important;height:auto!important;background:#FFFFFF!important;border:1px solid #D4A95A!important;border-radius:12px!important;padding:4px 10px!important;box-sizing:border-box!important;text-decoration:none!important}
+.kd-logo-senp{display:block!important;height:46px!important;width:auto!important;max-width:min(44vw,210px)!important;object-fit:contain!important}
+@media(max-width:430px){.kd-logo-senp{height:40px!important;max-width:42vw!important}.kd-logo-slot{padding:3px 8px!important;border-radius:10px!important}}
+@media(max-width:359px){.kd-logo-senp{height:36px!important;max-width:38vw!important}}
+</style>
 </body></html>
