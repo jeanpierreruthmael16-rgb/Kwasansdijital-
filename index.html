@@ -357,7 +357,7 @@ img{max-width:100%}
 <div class="header__left"><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav">☰</button><button class="icon-btn" id="accountIcon" aria-label="Compte" style="font-size:1.3rem">👤</button></div><a href="#accueil" class="logo"><img class="logo__img" src="assets/logos/kd-logo-transparent.png" alt="Logo Kwasans Dijital" width="256" height="256" decoding="async"></a>
 <nav class="nav" id="nav" aria-label="Menu principal">
 <a href="#accueil" data-i18n="Akèy">Akèy</a><a href="#services" data-i18n="Boutik">Boutik</a>
-<div class="kd-cats"><button type="button" class="kd-cats__btn" id="kdCatsBtn" aria-expanded="false" aria-haspopup="true">Catégories <span aria-hidden="true">▾</span></button>
+<div class="kd-cats"><button type="button" class="kd-cats__btn" id="kdCatsBtn" aria-expanded="false" aria-haspopup="true">Catégories</button>
 <div class="kd-cats__panel" id="kdCatsPanel" hidden>
 <a href="#services" data-kd-cat="web">Sites web</a>
 <a href="#services" data-kd-cat="cartes">Visa / Mastercard</a>
@@ -368,7 +368,7 @@ img{max-width:100%}
 <a href="#services" data-kd-cat="ebooks">Ebooks</a>
 <a href="#services" data-kd-cat="livres-audio">Livres audio</a>
 </div></div>
-<div class="kd-cats kd-best"><button type="button" class="kd-cats__btn" id="kdBestBtn" aria-expanded="false" aria-haspopup="true">Best-seller <span aria-hidden="true">▾</span></button>
+<div class="kd-cats kd-best"><button type="button" class="kd-cats__btn" id="kdBestBtn" aria-expanded="false" aria-haspopup="true">Best-seller</button>
 <div class="kd-cats__panel" id="kdBestPanel" hidden>
 <a href="#best-seller">Promotion Facebook + Instagram</a>
 <a href="#best-seller">Promotion TikTok</a>
@@ -3171,4 +3171,9 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 </script>
 
+<style id="kd-menu-sans-cadre-fleche-2026-12-31">
+/* Menu drawer : Categories et Best-seller sans cadre/carre autour. */
+.header .nav.open .kd-cats__btn{border:0!important;border-radius:0!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important}
+.header .nav.open .kd-cats__btn:hover,.header .nav.open .kd-cats__btn:focus-visible{border:0!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important}
+</style>
 </body></html>
