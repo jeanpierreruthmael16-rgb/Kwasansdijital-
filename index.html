@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=1200&q=80">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/logos/kd-logo-transparent.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/video/hero-poster.jpg?v=20270101-v2" fetchpriority="high"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>:root{--bg:var(--kd-nuit);--bg2:var(--kd-nuit);--surface:color-mix(in srgb,var(--kd-fond) 5.5%,transparent);--border:color-mix(in srgb,var(--kd-vert) 30%,transparent);--txt:var(--kd-fond);--muted:var(--kd-vert);--green:var(--kd-vert);--blue:var(--kd-vert);--grad:linear-gradient(135deg,var(--kd-vert),var(--kd-vert));--radius:18px;--shadow:0 20px 60px color-mix(in srgb,var(--kd-nuit) 45%,transparent)}
 *{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
 body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--txt);line-height:1.6}
@@ -385,9 +385,9 @@ img{max-width:100%}
 <div class="header__actions"><button class="btn btn--ghost icon-btn" id="cartBtn" aria-label="Ouvrir le panier">🛒 <span class="badge" id="cartCount">0</span></button></div><div class="header__lang"><span class="kd-lang" data-no-i18n><span class="kd-lang__globe" aria-hidden="true">◎</span><select id="langSelect" aria-label="Langue"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="ht">Kreyòl ayisyen</option><option value="pt">Português</option></select><span class="kd-lang__arrow" aria-hidden="true">⌄</span></span></div></div></header>
 
 <section class="hero" id="accueil">
-<img class="hero__poster" src="assets/video/hero-poster.jpg" alt="" aria-hidden="true" width="736" height="414" fetchpriority="high" decoding="async">
-<!-- VIDEO HERO RUTHO 2026-12-31 : assets/video/hero.mp4 telle quelle, contain, aucun crop. --><video class="hero__video" data-hero-video="assets/video/hero.mp4" muted loop playsinline preload="none" aria-hidden="true" poster="assets/video/hero-poster.jpg" onerror="this.hidden=true">
-<source src="assets/video/hero.mp4" type="video/mp4"><!-- Vidéo fournie par Rutho : 736x414, muette en hero, poster de secours si connexion lente. --></video>
+<img class="hero__poster" src="assets/video/hero-poster.jpg?v=20270101-v2" alt="" aria-hidden="true" width="736" height="414" fetchpriority="high" decoding="async">
+<!-- VIDEO HERO RUTHO 2026-12-31 : assets/video/hero.mp4 telle quelle, contain, aucun crop. --><video class="hero__video" data-hero-video="assets/video/hero.mp4?v=20270101-v2" muted loop playsinline preload="none" aria-hidden="true" poster="assets/video/hero-poster.jpg?v=20270101-v2" onerror="this.hidden=true">
+<source src="assets/video/hero.mp4?v=20270101-v2" type="video/mp4"><!-- Vidéo fournie par Rutho : 736x414, muette en hero, poster de secours si connexion lente. --></video>
 <div class="hero__overlay"></div><div class="container hero__inner">
 <span class="pill" data-i18n="⚡ Telefòn ou se boutik ou">⚡ Telefòn ou se boutik ou</span>
 <h1 class="kd-hero-title" data-no-i18n><span class="kd-hero-title__main">Premium Digital</span> <span class="grad kd-hero-title__accent">Solutions</span></h1>
@@ -2049,7 +2049,7 @@ items.forEach(function(el){io.observe(el)});
 .hero__inner{z-index:2;text-shadow:0 2px 22px color-mix(in srgb,var(--kd-nuit) 80%,transparent)}
 @media(prefers-reduced-motion:reduce){.hero__video{display:none}.hero__poster{opacity:.85!important}}
 </style>
-<script id="kd-hero-video-js">/* Vitesse: poster d'abord (stable, aucun saut), vidéo chargée en différé après load/idle. */(function(){function start(){var v=document.querySelector(".hero__video"),p=document.querySelector(".hero__poster");if(!v)return;var c=navigator.connection;if((c&&(c.saveData||/2g/.test(c.effectiveType||"")))||window.matchMedia("(prefers-reduced-motion: reduce)").matches){v.hidden=true;return}v.muted=true;v.setAttribute("muted","");function go(){var r=v.play&&v.play();if(r&&r.catch)r.catch(function(){})}v.addEventListener("canplay",function(){if(p)p.style.opacity="0";go()});v.addEventListener("playing",function(){if(p)p.style.opacity="0"});v.preload="auto";v.load();go()}function idle(){if(window.requestIdleCallback)requestIdleCallback(start,{timeout:2500});else setTimeout(start,800)}if(document.readyState==="complete")idle();else window.addEventListener("load",idle);})();</script>
+<script id="kd-hero-video-js">/* Vitesse 2: poster immediat, video demarre tot (idle court), pause hors ecran/onglet cache. */(function(){var v=document.querySelector(".hero__video"),p=document.querySelector(".hero__poster");if(!v)return;var c=navigator.connection;if((c&&(c.saveData||/2g/.test(c.effectiveType||"")))||window.matchMedia("(prefers-reduced-motion: reduce)").matches){v.hidden=true;return}v.muted=true;v.setAttribute("muted","");var started=false,visible=true;function go(){if(!visible||document.hidden)return;var r=v.play&&v.play();if(r&&r.catch)r.catch(function(){})}function start(){if(started)return;started=true;v.addEventListener("canplay",function(){if(p)p.style.opacity="0";go()});v.addEventListener("playing",function(){if(p)p.style.opacity="0"});v.preload="auto";v.load();go()}if("IntersectionObserver" in window){new IntersectionObserver(function(e){visible=e[0].isIntersecting;if(visible)go();else if(started)v.pause()},{threshold:.05}).observe(v)}document.addEventListener("visibilitychange",function(){if(document.hidden){if(started)v.pause()}else go()});if(window.requestIdleCallback)requestIdleCallback(start,{timeout:600});else setTimeout(start,150);})();</script>
 
 <style id="kd-category-panel-style">
 /* Catalogue sous Nos catégories : rien d'affiché en permanence.
@@ -3142,13 +3142,13 @@ window.kdServiceVisual=function(p,mini){
  var f=SVC[p.id];
  if(!f)return orig(p,mini);
  var cls="kd-svc-visual kd-svc-visual--photo"+(mini?" kd-svc-visual--mini":"");
- return '<div class="'+cls+'" aria-hidden="true"><img src="'+A+f+'" alt="" width="1200" height="675" loading="lazy" decoding="async"></div>';
+ return '<div class="'+cls+'" aria-hidden="true"><img src="'+A+f.replace('.jpg','.webp')+'?v=20270101-v2" onerror="this.onerror=null;this.src=\''+A+f+'?v=20270101-v2\'" alt="" width="720" height="405" loading="lazy" decoding="async" fetchpriority="low"></div>';
 };
 function init(){
  document.querySelectorAll("[data-kd-home-cat]").forEach(function(card){
   var f=CAT[card.getAttribute("data-kd-home-cat")];
   if(!f||card.querySelector(".kd-cat-card__img"))return;
-  var img=document.createElement("img");img.className="kd-cat-card__img";img.src=A+f;img.alt="";img.loading="lazy";img.decoding="async";img.width=1200;img.height=675;
+  var img=document.createElement("img");img.className="kd-cat-card__img";img.src=A+f.replace(".jpg",".webp")+"?v=20270101-v2";img.onerror=function(){img.onerror=null;img.src=A+f+"?v=20270101-v2"};img.alt="";img.loading="lazy";img.decoding="async";img.width=720;img.height=405;try{img.fetchPriority="low"}catch(e){}
   card.insertBefore(img,card.firstChild);
  });
  if(typeof render==="function")render();
@@ -3162,7 +3162,7 @@ function init(){
   if(!books||books.hidden||books.querySelector(".kd-books-img"))return;
   var t=title?title.textContent.toLowerCase():"";
   var f=t.indexOf("audio")>-1?"audiobooks.jpg":"ebooks-audiobooks.jpg";
-  var img=document.createElement("img");img.className="kd-books-img";img.src=A+f;img.alt="";img.loading="lazy";img.width=1200;img.height=675;
+  var img=document.createElement("img");img.className="kd-books-img";img.src=A+f.replace(".jpg",".webp")+"?v=20270101-v2";img.onerror=function(){img.onerror=null;img.src=A+f+"?v=20270101-v2"};img.alt="";img.loading="lazy";img.decoding="async";img.width=720;img.height=405;try{img.fetchPriority="low"}catch(e){}
   books.insertBefore(img,books.firstChild);
  }
  if(books&&window.MutationObserver)new MutationObserver(bookImg).observe(books,{childList:true,attributes:true,attributeFilter:["hidden"]});
@@ -3195,4 +3195,4 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 .hero h1 .grad{color:#e8c97a!important;-webkit-text-fill-color:#e8c97a!important}
 @media(prefers-reduced-motion:reduce){.hero__video{display:none!important}.hero__poster{opacity:1!important;animation:none!important}}
 </style>
-</body></html>
+<style id="kd-vitesse2-2026-12-31">.header{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}</style></body></html>
