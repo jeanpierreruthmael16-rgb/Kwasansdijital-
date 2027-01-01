@@ -3609,4 +3609,51 @@ button,.btn,a,input,select,textarea{touch-action:manipulation}
 @media print{.header,.kd-topbanner{display:none!important}body{background:#fff!important;color:#000!important}}
 </style>
 <style id="kd-accueil-espace-2027-01-01">.header .nav.open{padding-top:110px!important}.header .nav.open>a:first-of-type{margin-top:18px!important}</style>
+
+<style id="kd-lang-boul-2027-01-01">
+/* Lang an fom boul anlè bouton WhatsApp la; WhatsApp pa chanje. */
+.header__lang{display:none!important}
+.kd-lang-ball{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:calc(max(20px,env(safe-area-inset-bottom)) + 68px);z-index:10002}
+.kd-lang-ball__btn{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;padding:0!important;border-radius:50%;border:2px solid #D4A95A;background:#141414;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.5);transition:transform .2s ease,box-shadow .2s ease}
+.kd-lang-ball__btn:hover,.kd-lang-ball__btn:focus-visible{transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.55);outline:none}
+.kd-lang-ball__flag{display:block;width:100%;height:100%;border-radius:50%}
+.kd-lang-ball__flag svg{display:block;width:100%;height:100%}
+.kd-lang-ball__menu{position:absolute;right:0;bottom:58px;width:196px;background:#141414;border:1px solid #2A2A2A;border-radius:16px;padding:6px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.kd-lang-ball__menu[hidden]{display:none!important}
+.kd-lang-ball__opt{display:flex!important;align-items:center;gap:10px;width:100%;min-height:44px!important;padding:6px 10px!important;border:0;border-radius:10px;background:transparent;color:#F5EFE0;font:inherit;font-size:15px;font-weight:700;text-align:left;cursor:pointer}
+.kd-lang-ball__opt:hover,.kd-lang-ball__opt:focus-visible{background:#0B0B0B;color:#D4A95A;outline:none}
+.kd-lang-ball__opt[aria-checked="true"]{background:#0B0B0B;color:#D4A95A;box-shadow:inset 0 0 0 1px #D4A95A}
+.kd-lang-ball__opt .kd-lang-ball__mini{flex:0 0 30px;width:30px;height:20px;border-radius:4px;overflow:hidden;display:block}
+.kd-lang-ball__opt .kd-lang-ball__mini svg{display:block;width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){.kd-lang-ball__btn{transition:none}.kd-lang-ball__btn:hover{transform:none}}
+@media print{.kd-lang-ball{display:none!important}}
+</style>
+<div class="kd-lang-ball" data-no-i18n>
+<button type="button" class="kd-lang-ball__btn" id="kdLangBallBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Langue"><span class="kd-lang-ball__flag" id="kdLangBallFlag" aria-hidden="true"></span></button>
+<div class="kd-lang-ball__menu" id="kdLangBallMenu" role="menu" hidden></div>
+</div>
+<script>
+(function(){
+var FLAGS={
+fr:'<svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="20" height="40" fill="#0055A4"/><rect x="20" width="20" height="40" fill="#FFFFFF"/><rect x="40" width="20" height="40" fill="#EF4135"/></svg>',
+en:'<svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="40" fill="#FFFFFF"/><g fill="#B22234"><rect width="60" height="4"/><rect y="8" width="60" height="4"/><rect y="16" width="60" height="4"/><rect y="24" width="60" height="4"/><rect y="32" width="60" height="4"/></g><rect width="26" height="20" fill="#3C3B6E"/><g fill="#FFFFFF"><circle cx="5" cy="5" r="1.6"/><circle cx="13" cy="5" r="1.6"/><circle cx="21" cy="5" r="1.6"/><circle cx="9" cy="10" r="1.6"/><circle cx="17" cy="10" r="1.6"/><circle cx="5" cy="15" r="1.6"/><circle cx="13" cy="15" r="1.6"/><circle cx="21" cy="15" r="1.6"/></g></svg>',
+es:'<svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="40" fill="#F1BF00"/><rect width="60" height="10" fill="#AA151B"/><rect y="30" width="60" height="10" fill="#AA151B"/></svg>',
+ht:'<svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="60" height="20" fill="#00209F"/><rect y="20" width="60" height="20" fill="#D21034"/></svg>',
+pt:'<svg viewBox="0 0 60 40" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="24" height="40" fill="#046A38"/><rect x="24" width="36" height="40" fill="#DA291C"/><circle cx="24" cy="20" r="8" fill="#FFE900"/></svg>'
+};
+var LANGS=[["fr","Français"],["en","English"],["es","Español"],["ht","Kreyòl ayisyen"],["pt","Português"]];
+var btn=document.getElementById("kdLangBallBtn"),menu=document.getElementById("kdLangBallMenu"),flag=document.getElementById("kdLangBallFlag"),sel=document.getElementById("langSelect");
+if(!btn||!menu||!flag)return;
+function current(){var l="";try{l=localStorage.getItem("kd_lang")||""}catch(e){}if(!FLAGS[l])l=(sel&&sel.value)||document.documentElement.lang||"fr";return FLAGS[l]?l:"fr"}
+function update(){var l=current();flag.innerHTML=FLAGS[l];var name=l;for(var i=0;i<LANGS.length;i++)if(LANGS[i][0]===l)name=LANGS[i][1];btn.setAttribute("aria-label","Langue : "+name);var opts=menu.querySelectorAll(".kd-lang-ball__opt");for(var j=0;j<opts.length;j++)opts[j].setAttribute("aria-checked",opts[j].getAttribute("data-lang")===l?"true":"false")}
+LANGS.forEach(function(pair){var b=document.createElement("button");b.type="button";b.className="kd-lang-ball__opt";b.setAttribute("role","menuitemradio");b.setAttribute("data-lang",pair[0]);b.innerHTML='<span class="kd-lang-ball__mini" aria-hidden="true">'+FLAGS[pair[0]]+'</span><span>'+pair[1]+'</span>';b.addEventListener("click",function(){close();if(sel){sel.value=pair[0];sel.dispatchEvent(new Event("change",{bubbles:true}))}else if(window.KD_I18N_ENGINE){window.KD_I18N_ENGINE.setLang(pair[0])}try{localStorage.setItem("kd_lang",pair[0])}catch(e){}update()});menu.appendChild(b)});
+function close(){menu.hidden=true;btn.setAttribute("aria-expanded","false")}
+btn.addEventListener("click",function(e){e.stopPropagation();var open=menu.hidden;menu.hidden=!open;btn.setAttribute("aria-expanded",open?"true":"false")});
+document.addEventListener("click",function(e){if(!menu.hidden&&!menu.contains(e.target))close()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+document.addEventListener("kd:langchange",update);
+if(sel)sel.addEventListener("change",update);
+update();
+})();
+</script>
 </body></html>
