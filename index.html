@@ -386,7 +386,7 @@ img{max-width:100%}
 
 <section class="hero" id="accueil">
 <img class="hero__poster" src="assets/video/hero-poster.jpg" alt="" aria-hidden="true" width="1280" height="720" fetchpriority="high" decoding="async">
-<!-- CONFIG VIDEO HERO: chemin remplaçable assets/video/hero.mp4 --><video class="hero__video" data-hero-video="assets/video/hero.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true" poster="assets/video/hero-poster.jpg" onerror="this.hidden=true">
+<!-- CONFIG VIDEO HERO: chemin remplaçable assets/video/hero.mp4 --><video class="hero__video" data-hero-video="assets/video/hero.mp4" muted loop playsinline preload="none" aria-hidden="true" poster="assets/video/hero-poster.jpg" onerror="this.hidden=true">
 <source src="assets/video/hero.mp4" type="video/mp4"><!-- Vidéo libre de droits à déposer : assets/video/hero.mp4 (720p, < 5 Mo, muette). Poster de secours affiché si absente ou connexion lente. --></video>
 <div class="hero__overlay"></div><div class="container hero__inner">
 <span class="pill" data-i18n="⚡ Telefòn ou se boutik ou">⚡ Telefòn ou se boutik ou</span>
@@ -1893,7 +1893,7 @@ document.addEventListener("click",function(e){
 try{
  var v=document.querySelector(".hero__video"),conn=navigator.connection;
  if(v&&((conn&&(conn.saveData||/2g/.test(conn.effectiveType||"")))||window.matchMedia("(prefers-reduced-motion: reduce)").matches)){v.removeAttribute("autoplay");v.pause();v.hidden=true}
- else if(v){v.muted=true;var pr=v.play&&v.play();if(pr&&pr.catch)pr.catch(function(){})}
+ else if(v){v.muted=true}
 }catch(e){}
 window.kdMission8={buildAccordion:buildAccordion,syncMenu:syncMenu};
 })();
@@ -1952,7 +1952,7 @@ if(bestBtn&&bestPanel){
 syncAuthBtn();setInterval(syncAuthBtn,1200);
 window.kdOpenAuthTabs=openAuth;
 })();
-</script><script src="i18n/fr.js?v=20261231-retrait-cat"></script><script src="i18n/en.js?v=20261231-retrait-cat"></script><script src="i18n/es.js?v=20261231-retrait-cat"></script><script src="i18n/pt.js?v=20261231-retrait-cat"></script><script src="i18n/ht.js?v=20261231-retrait-cat"></script><script src="i18n/i18n.js?v=20261231-logo-lang1"></script>
+</script><script>/* Vitesse: charger seulement FR + langue choisie/détectée; autres dictionnaires à la demande (moteur i18n). Aucun changement visible. */(function(){var L=["fr","en","es","pt","ht"],lang="fr";try{lang=localStorage.getItem("kd_lang")||""}catch(e){}if(L.indexOf(lang)<0){var ns=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"fr"];lang="fr";for(var i=0;i<ns.length;i++){var c=String(ns[i]||"").slice(0,2).toLowerCase();if(L.indexOf(c)>=0){lang=c;break}}}document.write('<script src="i18n/fr.js?v=20261231-retrait-cat"><\/script>');if(lang!=="fr")document.write('<script src="i18n/'+lang+'.js?v=20261231-retrait-cat"><\/script>');})();</script><script src="i18n/i18n.js?v=20261231-vitesse1"></script>
 <script id="kd-i18n-exact-fallback">
 /* Traduction exacte menu/hero/slogan : sélecteurs précis, indépendante des dictionnaires.
    Corrige Akèy/Telefòn/Pi bon/Explore/View restés affichés en mode FR. */
@@ -2049,7 +2049,7 @@ items.forEach(function(el){io.observe(el)});
 .hero__inner{z-index:2;text-shadow:0 2px 22px color-mix(in srgb,var(--kd-nuit) 80%,transparent)}
 @media(prefers-reduced-motion:reduce){.hero__video{display:none}.hero__poster{opacity:.85!important}}
 </style>
-<script id="kd-hero-video-js">document.addEventListener("DOMContentLoaded",function(){var v=document.querySelector(".hero__video"),p=document.querySelector(".hero__poster");if(!v)return;v.muted=true;v.setAttribute("muted","");function go(){var r=v.play&&v.play();if(r&&r.catch)r.catch(function(){})}v.addEventListener("canplay",function(){if(p)p.style.opacity="0";go()});v.addEventListener("playing",function(){if(p)p.style.opacity="0"});go();});</script>
+<script id="kd-hero-video-js">/* Vitesse: poster d'abord (stable, aucun saut), vidéo chargée en différé après load/idle. */(function(){function start(){var v=document.querySelector(".hero__video"),p=document.querySelector(".hero__poster");if(!v)return;var c=navigator.connection;if((c&&(c.saveData||/2g/.test(c.effectiveType||"")))||window.matchMedia("(prefers-reduced-motion: reduce)").matches){v.hidden=true;return}v.muted=true;v.setAttribute("muted","");function go(){var r=v.play&&v.play();if(r&&r.catch)r.catch(function(){})}v.addEventListener("canplay",function(){if(p)p.style.opacity="0";go()});v.addEventListener("playing",function(){if(p)p.style.opacity="0"});v.preload="auto";v.load();go()}function idle(){if(window.requestIdleCallback)requestIdleCallback(start,{timeout:2500});else setTimeout(start,800)}if(document.readyState==="complete")idle();else window.addEventListener("load",idle);})();</script>
 
 <style id="kd-category-panel-style">
 /* Catalogue sous Nos catégories : rien d'affiché en permanence.
