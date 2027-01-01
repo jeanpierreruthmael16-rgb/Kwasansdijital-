@@ -3257,4 +3257,160 @@ document.addEventListener("click",function(e){
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closePanel()});
 sync();setInterval(sync,1200);
 })();
-</script></body></html>
+</script><style id="kd-mobile-identique-pc-2027-01-01">
+/* Rutho 2027-01-01 : jan l paret sou PC, se konsa li dwe paret sou portable.
+   Menm lod, menm konpozisyon, menm koule, menm menu tiroir, menm hero,
+   menm kat yo sou tout ekran/modèl. Selman echèl la adapte ak laje ekran an
+   pou teks la rete lizib 100% : anyen pa koupe, anyen pa defome, anyen pa
+   disparèt sou mobil, pa gen debodman orizontal. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:hidden;overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+body{font-size:16px;line-height:1.6;min-width:0}
+main,section,header,footer,.container,.grid,.kd-categories-grid,.kd-trust-bar__inner,
+.kd-footer-grid,.kd-stats,.kd-journey,.card,.kd-cat-card,.product{min-width:0;max-width:100%}
+.container{width:min(1240px,100% - clamp(24px,6vw,64px))!important;margin-inline:auto!important}
+img,video,iframe,canvas,svg{max-width:100%}
+img,video{height:auto}
+.logo__img,.kd-cat-card__logo,.kd-cat-card__logos img,.kd-footer-pay img,
+.kd-footer-social img,.kd-svc-logo,.kd-promo-visual img{object-fit:contain!important}
+.kd-cat-card__img,.kd-books-img,.kd-svc-visual--photo img{width:100%!important;aspect-ratio:16/9;object-fit:cover!important;display:block}
+h1,h2,h3,h4,p,li,a,button,label,td,th{overflow-wrap:break-word}
+p,li{font-size:max(16px,1rem)}
+.small,small{font-size:max(14px,.875rem)!important;line-height:1.5}
+.btn,button{min-height:44px}
+input,select,textarea{max-width:100%!important;font-size:16px!important;min-height:44px}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+pre,code{max-width:100%;overflow-x:auto}
+
+/* Header : menm fòm tout ekran — hamburger+kont agoch, logo sant,
+   panye adwat, lang anba agoch. */
+.header__inner{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;
+ grid-template-areas:"left logo actions" "lang lang lang"!important;align-items:center!important;
+ column-gap:clamp(6px,2vw,16px)!important;row-gap:2px!important;min-width:0!important}
+.header .logo{grid-area:logo;justify-self:center!important;min-width:0!important}
+.header .logo__img,.logo__img{height:clamp(56px,14vw,84px)!important;width:auto!important;
+ max-width:min(220px,40vw)!important;object-fit:contain!important}
+.header__lang{grid-area:lang;justify-self:start!important}
+.header__left .burger,.header__left #accountIcon,.header__actions #cartBtn{
+ width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+.header__actions #cartBtn{width:auto!important;min-width:52px!important}
+
+/* Menu tiroir : EGZAKTEMAN menm aparans PC ak portable, selman le w peze hamburger. */
+.header .nav:not(.open){display:none!important;visibility:hidden!important}
+.header .nav.open{display:flex!important;position:fixed!important;top:0!important;left:0!important;
+ right:auto!important;bottom:0!important;width:min(380px,92vw)!important;height:100vh!important;
+ height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;
+ -webkit-overflow-scrolling:touch;flex-direction:column!important;align-items:stretch!important;
+ justify-content:flex-start!important;gap:6px!important;
+ padding:84px 22px calc(26px + env(safe-area-inset-bottom))!important;
+ background:#0B0B0B!important;background-image:none!important;color:#F5EFE0!important;
+ border-right:1px solid #2A2A2A!important;border-left:0!important;
+ box-shadow:24px 0 60px rgba(0,0,0,.6)!important;z-index:1001!important;
+ white-space:normal!important;text-align:left!important}
+.header .nav.open>a,.header .nav.open .kd-cats,.header .nav.open .kd-commencer,
+.header .nav.open .nav__auth{width:100%!important;flex:0 0 auto!important}
+.header .nav.open>a:not(.btn--primary){display:flex!important;align-items:center!important;
+ min-height:52px!important;padding:12px 14px!important;border-radius:12px!important;
+ font-size:18px!important;font-weight:700!important;line-height:1.35!important;text-align:left!important;
+ color:#F5EFE0!important;-webkit-text-fill-color:#F5EFE0!important;text-decoration:none!important}
+.header .nav.open .kd-cats__btn{display:flex!important;width:100%!important;min-height:52px!important;
+ align-items:center!important;justify-content:flex-start!important;gap:10px!important;
+ padding:12px 14px!important;border:0!important;border-radius:12px!important;background:transparent!important;
+ box-shadow:none!important;font-size:18px!important;font-weight:700!important;text-align:left!important;
+ color:#F5EFE0!important;-webkit-text-fill-color:#F5EFE0!important;cursor:pointer}
+.header .nav.open .kd-cats__panel,.header .nav.open .kd-commencer__panel{position:static!important;
+ width:100%!important;min-width:0!important;max-height:none!important;margin:6px 0 4px!important;
+ padding:6px!important;background:#141414!important;border:1px solid #2A2A2A!important;
+ border-radius:12px!important;box-shadow:none!important}
+.header .nav.open .kd-cats__panel a{display:flex!important;align-items:center!important;
+ min-height:48px!important;padding:10px 14px!important;border-radius:10px!important;
+ font-size:16px!important;font-weight:600!important;color:#F5EFE0!important;
+ -webkit-text-fill-color:#F5EFE0!important;text-decoration:none!important}
+.header .nav [hidden],.header .nav.open [hidden]{display:none!important}
+
+/* Hero : menm konpozisyon tout ekran, video antye san koupe, teks lizib. */
+.hero{min-height:min(86svh,820px)!important;display:flex!important;align-items:center!important;
+ padding:clamp(2.4rem,7vw,5rem) 0!important}
+.hero__video,.hero__poster{object-fit:contain!important;object-position:center!important}
+.hero__inner{width:100%!important;max-width:900px!important;margin-inline:auto!important;text-align:center!important}
+.hero h1{font-size:clamp(2rem,7.2vw,5.2rem)!important;line-height:1.08!important}
+.hero__sub{font-size:clamp(16px,2.6vw,1.15rem)!important;margin-inline:auto!important}
+.hero__cta,.kd-premium__cta{display:flex!important;flex-wrap:wrap!important;gap:12px!important;justify-content:center!important}
+.hero__cta .btn,.kd-premium__cta .btn{flex:1 1 160px!important;max-width:320px!important;justify-content:center!important;text-align:center!important}
+
+/* Gri yo : menm kat, menm lod. Kolòn yo adapte ak laje a selman,
+   pou kat yo pa vin twò piti pou li sou portable. */
+.kd-categories-grid{display:grid!important;gap:clamp(.7rem,2vw,1rem)!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.grid--3{display:grid!important;gap:clamp(.9rem,2.4vw,1.4rem)!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.kd-stats{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:.9rem!important}
+.kd-journey{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:.9rem!important}
+.kd-trust-bar__inner{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:1rem 1.4rem!important;align-items:center!important}
+.kd-footer-grid{display:grid!important;grid-template-columns:1.4fr 1fr 1fr 1.2fr!important;
+ gap:clamp(1.1rem,3vw,2rem)!important}
+.kd-footer-pay,.kd-footer-social,.kd-footer-bar{flex-wrap:wrap!important;max-width:100%!important}
+.modal{padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right))
+ max(12px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))!important}
+.modal .modal__box{width:min(680px,100%)!important;max-width:100%!important;
+ max-height:calc(100vh - 24px)!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important}
+.drawer__box{width:min(400px,100%)!important;max-width:100%!important;
+ height:100vh!important;height:100dvh!important;padding-bottom:env(safe-area-inset-bottom)}
+.wa-support{bottom:calc(18px + env(safe-area-inset-bottom))!important;
+ right:calc(18px + env(safe-area-inset-right))!important}
+
+/* Tablet : menm aparans, 2 kolòn kat sèvis, kategori 3, footer 2. */
+@media(max-width:1023px){
+ .grid--3{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .kd-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .kd-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .kd-journey{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .kd-trust-bar__inner{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+/* Portable : menm aparans PC a, echèl adapte. Kategori 2 kolòn tankou yon
+   gri, kat sèvis 1 kolòn pou pri/bouton rete lizib, footer 2 kolòn. */
+@media(max-width:767px){
+ .kd-categories-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .kd-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .kd-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .kd-journey{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .section{padding:clamp(2.6rem,9vw,3.6rem) 0!important}
+ .hero__cta .btn,.kd-premium__cta .btn{max-width:none!important}
+}
+@media(max-width:560px){
+ .grid--3{grid-template-columns:1fr!important}
+ .kd-trust-bar__inner{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.8rem!important}
+ .kd-trust-item{font-size:15px!important;gap:.5rem!important}
+}
+/* Ti ekran 320-374 : anyen pa koupe, logo ak bouton rete nan plas yo. */
+@media(max-width:374px){
+ .container{width:calc(100% - 24px)!important}
+ .header__inner{column-gap:6px!important}
+ .header__left{gap:5px!important}
+ .header__left .burger,.header__left #accountIcon{width:42px!important;min-width:42px!important}
+ .header__actions #cartBtn{min-width:46px!important;padding:0 6px!important}
+ .header .logo__img,.logo__img{height:56px!important;max-width:38vw!important}
+ .kd-categories-grid{gap:.6rem!important}
+ .kd-footer-grid{gap:1rem!important}
+ .hero h1{font-size:2rem!important}
+ .kd-topbanner__text{letter-spacing:.04em!important}
+}
+/* Gwo ekran : menm konpozisyon, kontni santre san lonje. */
+@media(min-width:1600px){.container{width:min(1400px,100% - 80px)!important}}
+/* Portable kouche / ti wotè : hero pa pran tout ekran an. */
+@media(max-height:500px) and (orientation:landscape){
+ .hero{min-height:auto!important;padding:2.2rem 0!important}
+ .header .nav.open{padding-top:4.2rem!important}
+ .modal .modal__box{max-height:calc(100dvh - 16px)!important}
+}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
+@supports not (height:100dvh){.header .nav.open,.drawer__box{height:100vh!important}}
+@supports not (min-height:1svh){.hero{min-height:min(86vh,820px)!important}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ html{scroll-behavior:auto!important}
+}
+</style>
+</body></html>
