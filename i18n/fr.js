@@ -222,7 +222,7 @@ window.KD_I18N.fr={
  "MonCash · HTG": "MonCash · HTG",
  "NatCash · HTG": "NatCash · HTG",
  "Visa / Mastercard · USD": "Visa / Mastercard · USD",
- "Confirmer la commande (en attente de paiement)": "Confirmer la commande (en attente de paiement)",
+ "Payer": "Payer",
  "Paiement en ligne pas encore actif sur cette version : la commande est enregistrée « en attente de paiement » (unpaid / awaiting payment), sans aucun débit. MonCash/NatCash en HTG, carte en USD quand le paiement sera branché côté serveur. Ne partagez jamais PIN, numéro de carte complet, CVV ou OTP.": "Paiement en ligne pas encore actif sur cette version : la commande est enregistrée « en attente de paiement » (unpaid / awaiting payment), sans aucun débit. MonCash/NatCash en HTG, carte en USD quand le paiement sera branché côté serveur. Ne partagez jamais PIN, numéro de carte complet, CVV ou OTP.",
  "Commande publicité": "Commande publicité",
  "Numéro WhatsApp *": "Numéro WhatsApp *",

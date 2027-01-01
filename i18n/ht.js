@@ -222,7 +222,7 @@ window.KD_I18N.ht={
  "MonCash · HTG": "MonCash · HTG",
  "NatCash · HTG": "NatCash · HTG",
  "Visa / Mastercard · USD": "Visa / Mastercard · USD",
- "Confirmer la commande (en attente de paiement)": "Konfime kòmand la (k ap tann peman)",
+ "Payer": "Peye",
  "Paiement en ligne pas encore actif sur cette version : la commande est enregistrée « en attente de paiement » (unpaid / awaiting payment), sans aucun débit. MonCash/NatCash en HTG, carte en USD quand le paiement sera branché côté serveur. Ne partagez jamais PIN, numéro de carte complet, CVV ou OTP.": "Peman sou entènèt poko aktif sou vèsyon sa a : kòmand la anrejistre « k ap tann peman » (unpaid / awaiting payment), san okenn debi. MonCash/NatCash an HTG, kat an USD lè peman an ap branche bò sèvè. Pa janm pataje PIN, nimewo kat konplè, CVV oswa OTP.",
  "Commande publicité": "Kòmand piblisite",
  "Numéro WhatsApp *": "Nimewo WhatsApp *",

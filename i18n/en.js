@@ -222,7 +222,7 @@ window.KD_I18N.en={
  "MonCash · HTG": "MonCash · HTG",
  "NatCash · HTG": "NatCash · HTG",
  "Visa / Mastercard · USD": "Visa / Mastercard · USD",
- "Confirmer la commande (en attente de paiement)": "Confirm order (awaiting payment)",
+ "Payer": "Pay",
  "Paiement en ligne pas encore actif sur cette version : la commande est enregistrée « en attente de paiement » (unpaid / awaiting payment), sans aucun débit. MonCash/NatCash en HTG, carte en USD quand le paiement sera branché côté serveur. Ne partagez jamais PIN, numéro de carte complet, CVV ou OTP.": "Online payment is not yet active on this version: the order is recorded as “awaiting payment” (unpaid / awaiting payment), with no charge. MonCash/NatCash in HTG, card in USD once payment is connected on the server side. Never share your PIN, full card number, CVV or OTP.",
  "Commande publicité": "Advertising order",
  "Numéro WhatsApp *": "WhatsApp number *",
