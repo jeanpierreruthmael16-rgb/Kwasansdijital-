@@ -642,7 +642,7 @@ img{max-width:100%}
 <label>Nom complet *<input name="name" required></label>
 <label>Numéro WhatsApp *<input name="phone" type="tel" required placeholder="+509 …"></label>
 <label>Email<input name="email" type="email"></label>
-<fieldset><legend>Objectifs publicitaires (plusieurs choix possibles)</legend>
+<fieldset class="kd-ad-objectives"><legend>Objectifs publicitaires (plusieurs choix possibles)</legend>
 <label><input type="checkbox" name="objective" value="Plus de vues"> Plus de vues</label>
 <label><input type="checkbox" name="objective" value="Plus de likes"> Plus de likes et d'engagement</label>
 <label id="followersWrap"><input type="checkbox" name="objective" value="Plus d'abonnés"> <span id="followersLabel">Plus d'abonnés Facebook / Instagram</span></label></fieldset>
@@ -3174,5 +3174,12 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 /* Menu drawer : Categories et Best-seller sans cadre/carre autour. */
 .header .nav.open .kd-cats__btn{border:0!important;border-radius:0!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important}
 .header .nav.open .kd-cats__btn:hover,.header .nav.open .kd-cats__btn:focus-visible{border:0!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important}
+</style>
+<style id="kd-objectifs-kazye-2026-12-31">
+/* Objectifs publicitaires : kazye a bo kote teks la, format nomal pwop aliyen. */
+#adForm .kd-ad-objectives{display:grid;gap:2px}
+#adForm .kd-ad-objectives label{display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:10px;min-height:40px;padding:4px 0;margin:0;text-align:left;cursor:pointer}
+#adForm .kd-ad-objectives input[type="checkbox"]{width:18px;height:18px;min-width:18px;flex:0 0 18px;margin:0;padding:0;vertical-align:middle}
+#adForm .kd-ad-objectives label span{display:inline}
 </style>
 </body></html>
