@@ -379,8 +379,13 @@ img{max-width:100%}
 <a href="#best-seller"><strong>Tous les best-sellers</strong></a>
 </div></div>
 <a href="#services" data-i18n="Òf">Òf</a><a href="#faq" data-i18n="Blog">Blog</a>
-<button type="button" class="nav__auth nav__auth--primary" id="navAuthBtn" aria-haspopup="dialog" data-i18n="Commencer">Commencer</button>
-<!-- menu: Commencer seul; clic = volets Se connecter / Inscription; deconnexion seulement dans le dashboard apres connexion -->
+<div class="kd-cats kd-commencer"><button type="button" class="nav__auth nav__auth--primary" id="navAuthBtn" aria-expanded="false" aria-haspopup="true" aria-controls="kdCommencerPanel" data-i18n="Commencer">Commencer</button>
+<div class="kd-cats__panel kd-commencer__panel" id="kdCommencerPanel" hidden>
+<button type="button" class="kd-commencer__item" id="navRegisterBtn" data-i18n="Inscription">Inscription</button>
+<button type="button" class="kd-commencer__item" id="navLoginBtn" data-i18n="Se connecter">Se connecter</button>
+<button type="button" class="kd-commencer__item" id="navLogoutBtn" data-i18n="Se déconnecter" hidden>Se déconnecter</button>
+</div></div>
+<!-- menu: Commencer deplie dans le menu Inscription / Se connecter (comme Categories); connecte = Se deconnecter, non connecte = Se connecter -->
 </nav>
 <div class="header__actions"><button class="btn btn--ghost icon-btn" id="cartBtn" aria-label="Ouvrir le panier">🛒 <span class="badge" id="cartCount">0</span></button></div><div class="header__lang"><span class="kd-lang" data-no-i18n><span class="kd-lang__globe" aria-hidden="true">◎</span><select id="langSelect" aria-label="Langue"><option value="fr">Français</option><option value="en">English</option><option value="es">Español</option><option value="ht">Kreyòl ayisyen</option><option value="pt">Português</option></select><span class="kd-lang__arrow" aria-hidden="true">⌄</span></span></div></div></header>
 
@@ -1926,7 +1931,7 @@ if(grid&&typeof PRODUCTS!=="undefined"&&typeof cardHTML==="function"){
  grid.innerHTML=BEST_IDS.map(function(id){return PRODUCTS.filter(function(x){return x.id===id&&!x.hidden})[0]}).filter(Boolean).map(cardHTML).join("");
 }
 function logged(){try{return !!localStorage.getItem("kd_user")}catch(e){return false}}
-function syncAuthBtn(){var b=document.getElementById("navAuthBtn");if(b)b.hidden=logged()}
+function syncAuthBtn(){var b=document.getElementById("navAuthBtn");if(b)b.hidden=false}
 function openAuth(which){
  var nav=document.getElementById("nav"),burger=document.getElementById("burger");
  if(nav)nav.classList.remove("open");if(burger)burger.setAttribute("aria-expanded","false");
@@ -1938,7 +1943,7 @@ function openAuth(which){
 }
 document.addEventListener("click",function(e){
  if(!e.target.closest)return;
- if(e.target.closest("#navAuthBtn")){e.preventDefault();openAuth("login");return}
+ /* Commencer deplie Inscription/Se connecter dans le menu (script final), pas de modale directe */
  var tab=e.target.closest("[data-kd-auth-tab]");
  if(tab){e.preventDefault();openAuth(tab.getAttribute("data-kd-auth-tab"));}
 },true);
@@ -2904,7 +2909,7 @@ a.kd-trust-item:hover span{text-decoration:underline}
 var nav=document.getElementById("nav"),burger=document.getElementById("burger");
 if(!nav||!burger)return;
 function logged(){try{return !!localStorage.getItem("kd_user")}catch(e){return false}}
-function syncLogout(){var o=document.getElementById("navLogoutBtn"),a=document.getElementById("navAuthBtn"),on=logged();if(o)o.hidden=!on;if(a)a.hidden=on}
+function syncLogout(){var o=document.getElementById("navLogoutBtn"),a=document.getElementById("navAuthBtn"),l=document.getElementById("navLoginBtn"),r=document.getElementById("navRegisterBtn"),on=logged();if(o)o.hidden=!on;if(a)a.hidden=false;if(l)l.hidden=on;if(r)r.hidden=on}
 function close(){nav.classList.remove("open");burger.setAttribute("aria-expanded","false")}
 syncLogout();setInterval(syncLogout,1200);
 document.addEventListener("click",function(e){
@@ -3204,4 +3209,52 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 .hero__inner{background:transparent!important;background-image:none!important;border:none!important;border-radius:0!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .hero h1,.hero__sub,.hero .kd-footer-slogan{text-shadow:0 2px 6px rgba(0,0,0,.95),0 4px 18px rgba(0,0,0,.9),0 0 34px rgba(0,0,0,.75)!important}
 .hero h1 .grad{text-shadow:0 2px 6px rgba(0,0,0,.95),0 4px 18px rgba(0,0,0,.9),0 0 34px rgba(0,0,0,.75)!important}
-</style></body></html>
+</style>
+<style id="kd-menu-commencer-deplie-2027-01-01">
+/* Rutho 2027-01-01 : Commencer deplie ANNDAN menu a Inscription / Se connecter,
+   menm jan ak Categories ki depliye sevis yo. Konekte = Se deconnecter paret,
+   pa konekte = Se connecter paret. */
+.header .nav .kd-commencer{width:100%}
+.header .nav .kd-commencer #navAuthBtn{width:100%!important}
+.header .nav .kd-commencer__panel{position:static!important;width:100%!important;min-width:0!important;max-height:none!important;margin:6px 0 4px!important;padding:6px!important;background:#141414!important;border:1px solid #2A2A2A!important;border-radius:12px!important;box-shadow:none!important}
+.header .nav .kd-commencer__panel[hidden]{display:none!important}
+.header .nav .kd-commencer__item{display:flex!important;align-items:center!important;width:100%!important;min-height:48px!important;padding:10px 14px!important;border:0!important;border-radius:10px!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important;font:inherit!important;font-size:16px!important;font-weight:600!important;text-align:left!important;color:#F5EFE0!important;-webkit-text-fill-color:#F5EFE0!important;cursor:pointer}
+.header .nav .kd-commencer__item:hover,.header .nav .kd-commencer__item:focus-visible{background:#0B0B0B!important;color:#E8C97A!important;-webkit-text-fill-color:#E8C97A!important;outline:none!important}
+.header .nav .kd-commencer__item[hidden]{display:none!important}
+</style>
+<script id="kd-menu-commencer-deplie-js-2027-01-01">
+(function(){"use strict";
+var btn=document.getElementById("navAuthBtn"),panel=document.getElementById("kdCommencerPanel");
+if(!btn||!panel)return;
+function logged(){try{return !!localStorage.getItem("kd_user")}catch(e){return false}}
+function sync(){
+ var on=logged();
+ btn.hidden=false;
+ var l=document.getElementById("navLoginBtn"),r=document.getElementById("navRegisterBtn"),o=document.getElementById("navLogoutBtn");
+ if(l)l.hidden=on;
+ if(r)r.hidden=on;
+ if(o)o.hidden=!on;
+}
+function closePanel(){panel.hidden=true;btn.setAttribute("aria-expanded","false")}
+btn.addEventListener("click",function(e){
+ e.preventDefault();e.stopPropagation();
+ sync();
+ var open=panel.hidden;
+ /* femen lot panèl menu yo, menm jan ak Categories/Best-seller */
+ ["kdCatsPanel","kdBestPanel"].forEach(function(id){var p=document.getElementById(id);if(p)p.hidden=true});
+ ["kdCatsBtn","kdBestBtn"].forEach(function(id){var b=document.getElementById(id);if(b)b.setAttribute("aria-expanded","false")});
+ panel.hidden=!open;
+ btn.setAttribute("aria-expanded",open?"true":"false");
+});
+panel.addEventListener("click",function(e){
+ /* Inscription/Se connecter louvri fomile yo (script auth existant);
+    Se deconnecter dekonekte (script existant). Apre klik, panèl la femen. */
+ if(e.target.closest&&e.target.closest(".kd-commencer__item"))setTimeout(function(){closePanel();sync()},0);
+});
+document.addEventListener("click",function(e){
+ if(!panel.hidden&&!(e.target.closest&&e.target.closest(".kd-commencer")))closePanel();
+});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closePanel()});
+sync();setInterval(sync,1200);
+})();
+</script></body></html>
