@@ -646,7 +646,7 @@ img{max-width:100%}
 <label><input type="checkbox" name="objective" value="Plus de vues"> Plus de vues</label>
 <label><input type="checkbox" name="objective" value="Plus de likes"> Plus de likes et d'engagement</label>
 <label id="followersWrap"><input type="checkbox" name="objective" value="Plus d'abonnés"> <span id="followersLabel">Plus d'abonnés Facebook / Instagram</span></label></fieldset>
-<fieldset><legend>Accès à votre page</legend><p class="muted small">Pour lancer votre publicité, donnez accès à votre page à notre compte. Cliquez sur le bouton ci-dessous pour ouvrir notre compte Facebook et nous donner accès. Si vous ne savez pas comment faire, cliquez sur le bouton Support et nous vous guiderons.</p><a class="btn btn--outline" style="width:100%;text-align:center" target="_blank" rel="noopener" href="https://www.facebook.com/profile.php?id=61577210061258&mibextid=ZbWKwL">Donner accès à ma page</a><a class="btn btn--primary" style="width:100%;text-align:center" target="_blank" rel="noopener" href="https://wa.me/50940593573?text=Bonjour%20Kwasans%20Dijital%2C%20je%20ne%20sais%20pas%20comment%20donner%20acc%C3%A8s%20%C3%A0%20ma%20page%2C%20pouvez-vous%20me%20guider%20%3F">Support — je ne sais pas comment faire</a></fieldset>
+<fieldset id="adPageAccess" hidden><legend>Accès à votre page</legend><p class="muted small">Pour lancer votre publicité, donnez accès à votre page à notre compte. Cliquez sur le bouton ci-dessous pour ouvrir notre compte Facebook et nous donner accès. Si vous ne savez pas comment faire, cliquez sur le bouton Support et nous vous guiderons.</p><a class="btn btn--outline" style="width:100%;text-align:center" target="_blank" rel="noopener" href="https://www.facebook.com/profile.php?id=61577210061258&mibextid=ZbWKwL">Donner accès à ma page</a><a class="btn btn--primary" style="width:100%;text-align:center" target="_blank" rel="noopener" href="https://wa.me/50940593573?text=Bonjour%20Kwasans%20Dijital%2C%20je%20ne%20sais%20pas%20comment%20donner%20acc%C3%A8s%20%C3%A0%20ma%20page%2C%20pouvez-vous%20me%20guider%20%3F">Support — je ne sais pas comment faire</a></fieldset>
 <label>URL de la publication *<input name="url" type="url" required placeholder="https://…"></label>
 <label>Pays ciblé<input name="country" placeholder="Haïti"></label>
 <label>Département, ville, commune ou zone géographique exacte<input name="area" placeholder="Ex. Ouest, Port-au-Prince, Delmas"></label>
@@ -804,6 +804,7 @@ function openAdForm(prod){const tiktok=prod.cat==="promo-tiktok";
  $("#adModalTitle").textContent=tiktok?"Commande publicité TikTok":"Commande publicité Facebook & Instagram";
  $("#adPlanInfo").innerHTML=kdEscHtml(prod.name)+" — "+kdEscHtml(prod.desc)+`<span class="kd-detail-price"><span class="kd-price-line"><span class="price price--htg">${prod.htgRange}</span><s class="kd-price-old">${kdFmtHtg(kdPromoHtg(prod)*1.5)}</s></span></span>`;
  $("#followersLabel").textContent=tiktok?"Plus d'abonnés TikTok":"Plus d'abonnés Facebook / Instagram";
+ const _acc=$("#adPageAccess");if(_acc)_acc.hidden=tiktok;
  $("#adDuration").value="7"; updatePackages();
  $("#adModal").hidden=false}
 $("#closeAd").onclick=()=>$("#adModal").hidden=true;
