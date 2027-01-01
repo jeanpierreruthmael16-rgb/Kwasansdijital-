@@ -1,4 +1,13 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /admin
+Disallow: /index-backup-
+Disallow: /i18n-backup-
+Disallow: /backup-
+Disallow: /private-files/
+Disallow: /sql/
+Disallow: /tools/
+Disallow: /uploads/
 
 Sitemap: https://jeanpierreruthmael16-rgb.github.io/Kwasansdijital-/sitemap.xml
