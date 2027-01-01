@@ -3518,4 +3518,94 @@ input[type="checkbox"],input[type="radio"]{width:18px!important;height:18px!impo
  .hero__cta .btn,.kd-premium__cta .btn{width:min(100%,300px)!important}
 }
 </style>
+
+<style id="kd-adapte-tout-2027-01-01">
+/* Adapte PC / tout telefon / tout navigatè: Windows, macOS, Linux, Android, iOS.
+   Menm kontni, menm lòd, echèl adapte; tèks lizib, pa gen debòdman orizontal.
+   Bouton WhatsApp pa touche. */
+/* Baz tout sistèm: polis sistèm chak OS si Google Fonts pa chaje. */
+html{-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;text-size-adjust:100%;overflow-x:hidden;scrollbar-gutter:stable}
+@supports(overflow:clip){html,body{overflow-x:clip}}
+body{overflow-x:hidden;max-width:100%;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Liberation Sans","DejaVu Sans",sans-serif!important;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+h1,h2,h3,h4{font-family:Sora,Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,"Liberation Sans",sans-serif!important;overflow-wrap:break-word}
+p,li,td,th,label,small,span,a{overflow-wrap:break-word}
+a[href^="mailto:"],a[href^="tel:"],.kd-footer-grid a{overflow-wrap:anywhere}
+img,video,svg,canvas,iframe{max-width:100%}
+img,video{-webkit-user-select:none;user-select:none}
+button,a,input,select,textarea,label{-webkit-tap-highlight-color:transparent}
+button,.btn,a,input,select,textarea{touch-action:manipulation}
+:focus-visible{outline:3px solid #e8c97a!important;outline-offset:2px}
+/* Header sticky: Safari ansyen + fallback san blur. */
+.header{position:-webkit-sticky!important;position:sticky!important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .header{background:#0B0B0B!important}
+ .drawer,.modal__box{background:#141414!important}
+}
+.header{-webkit-backdrop-filter:blur(14px)}
+/* Ansyen navigatè san color-mix (Chrome/Edge/Firefox/Safari ansyen): koulè solid. */
+@supports not (color:color-mix(in srgb,red 50%,blue)){
+ body{background:#0B0B0B!important;color:#F5EFE0!important}
+ .header,.footer{background:#0B0B0B!important}
+ .product,.kd-cat-card,.step,.review-card,.kd-stat-card,.faq-list details,.modal__box,.drawer,.form,.svc-form,.cart-item{background-color:#141414!important;color:#F5EFE0!important}
+ .btn--primary{background:#D4A95A!important;color:#171204!important}
+ .btn--outline,.btn--ghost{background:#141414!important;color:#F5EFE0!important;border:1px solid #D4A95A!important}
+ .muted,.small{color:#D8D0BC!important}
+ input,select,textarea{background:#141414!important;color:#F5EFE0!important;border:1px solid #3a3a3a!important}
+}
+/* Wotè ekran: vh anvan, dvh apre (iOS/Android ba adrès), modal/drawer pa koupe. */
+.modal__box{max-height:calc(100vh - 16px)!important;max-height:calc(100dvh - 16px)!important;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.drawer,.header .nav.open{max-height:100vh!important;max-height:100dvh!important;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.hero{min-height:0}
+/* Gri yo: kolòn yo pa janm fòse debòdman (minmax 0). */
+.grid--3,.kd-categories-grid,.kd-footer-grid,.kd-stats,.kd-journey,.kd-trust-bar__inner{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.kd-categories-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.grid--3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.product,.kd-cat-card,.kd-stat-card{min-width:0}
+/* Touch: pa gen hover ki kole sou telefòn/tablet. */
+@media(hover:none){.btn:hover,.product:hover,.kd-cat-card:hover{transform:none!important}}
+/* Trè piti ekran / pliable / ansyen Android. */
+@media(max-width:359px){
+ .container{width:calc(100% - 24px)!important}
+ body{font-size:15px}
+ .hero h1{font-size:1.7rem!important}
+ .kd-categories-grid,.grid--3{grid-template-columns:minmax(0,1fr)!important}
+ .kd-footer-grid{grid-template-columns:minmax(0,1fr)!important}
+ .header .kd-lang select{max-width:52px!important}
+}
+/* Telefòn estanda Android/iOS. */
+@media(min-width:360px) and (max-width:767px){
+ .kd-categories-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .grid--3{grid-template-columns:minmax(0,1fr)!important}
+ .kd-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(min-width:561px) and (max-width:767px){.grid--3{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+/* Tablet iPad / Android tablet. */
+@media(min-width:768px) and (max-width:1023px){
+ .kd-categories-grid,.grid--3{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .kd-footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+/* Laptop / MacBook / PC Windows / Linux. */
+@media(min-width:1024px){
+ .kd-categories-grid,.grid--3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .kd-footer-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
+/* Gwo ekran / TV: kontni santre, pa etire. */
+@media(min-width:1600px){.container{width:min(1400px,100% - 80px)!important}}
+@media(min-width:2560px){.container{width:min(1500px,100% - 120px)!important}body{font-size:17px}}
+/* Telefòn an peyizaj (wotè kout). */
+@media(max-height:500px) and (orientation:landscape){
+ .hero{padding:1.2rem 0!important}
+ .hero h1{font-size:clamp(1.5rem,5vh,2.2rem)!important}
+ .modal__box{max-height:calc(100dvh - 8px)!important}
+}
+/* Windows High Contrast / forced colors: bouton yo rete vizib. */
+@media(forced-colors:active){
+ .btn,button,input,select,textarea{border:1px solid ButtonText!important}
+ :focus-visible{outline:3px solid Highlight!important}
+}
+/* Kontras ranfòse. */
+@media(prefers-contrast:more){.muted,.small{color:#F5EFE0!important}}
+/* Enpresyon pwòp. */
+@media print{.header,.kd-topbanner{display:none!important}body{background:#fff!important;color:#000!important}}
+</style>
 </body></html>
